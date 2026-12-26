@@ -35,7 +35,7 @@
             "@composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
-            "@php -r \"exit(str_contains(file_get_contents('.env'), 'APP_KEY=base64:') ? 0 : 1);\" || @php artisan key:generate",
+            "@php -r \"str_contains(file_get_contents('.env'), 'APP_KEY=base64:') || passthru(escapeshellarg(PHP_BINARY).' artisan key:generate');\"",
             "@php artisan migrate --force",
             "npm ci",
             "npm run build"

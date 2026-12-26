@@ -189,6 +189,14 @@ test('the workflows only call scripts that exist, and only main publishes', func
         ->and(contentsOf('.github/workflows/ci.yml'))->not->toContain('pages');
 });
 
+test('composer only swaps @php at the start of a script line', function (): void {
+    foreach (json_decode(contentsOf('composer.json'), true, 512, JSON_THROW_ON_ERROR)['scripts'] as $lines) {
+        foreach ((array) $lines as $line) {
+            expect(mb_strrpos($line, '@php') ?: 0)->toBe(0, $line);
+        }
+    }
+});
+
 test('the page has no broken link and asks nothing from outside', function (): void {
     $page = contentsOf('site/index.html');
     foreach (pageAddresses() as $address) {
