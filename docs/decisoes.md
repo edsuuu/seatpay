@@ -154,3 +154,10 @@ O plano não mudou: as 9 tarefas viraram 5 etapas, na ordem das dependências. O
 - **Só o Firefox repete teste no CI.** Opções: `failOnFlakyTests`, que reprova a execução inteira quando a segunda tentativa passa, ou repetir só no Firefox. Ficou a segunda, porque o clique perdido é do Firefox do Playwright (ver [T8.md](decisions/T8.md)) e reprovaria mudança de quem não tem culpa. Chromium e WebKit não repetem mais. Custo: teste intermitente só no Firefox passa e aparece como `flaky` no relatório.
 - **Fotos versionadas só em 375 e 1440 px.** Eram 35 MB, e viraram 11 MB. O CI continua tirando as seis larguras, no artefato `photos`, e o `.gitignore` segura as outras quatro. O histórico do Git não encolhe, porque não foi reescrito.
 - **Commit feito pelo próprio GitHub é aceito na conferência do histórico.** Juntar um pull request pela página grava o endereço do próprio GitHub como autor do envio, e o job `release` reprovaria todo pull request e a `main` depois da junção.
+
+## Suíte inteira em MySQL e PostgreSQL (26/12/2026)
+
+- **A suíte entra no job que já tinha os bancos.** Opções: um job novo só para o MySQL, ou trocar o passo que rodava só o `SchemaTest`. Ficou a segunda: o serviço já estava de pé e o mesmo passo cobre os três bancos. O job passou de `race` para `suite and race`.
+- **`migrate:status` depois da suíte.** O `.env.testing` aponta para o SQLite de memória. Se um dia as variáveis do job deixarem de valer, a suíte passaria no banco errado sem ninguém ver; com esse passo, o job falha.
+- **A corrida mista não exige mais um pagamento no meio da disputa.** Opções: repetir o teste quando falhar, ou mudar o que ele cobra. Ficou a segunda. Cada pedido muda a conta, e pagar o valor antigo é recusado de propósito, então zero pagamento é um resultado certo. O teste passou a pagar o que restou depois da disputa e a exigir conta zerada e mesa fechada.
+- **Carbon 3.17.0**, por causa do aviso GHSA-3hfg-7jjg-93f8, que reprovava o job `audit`.

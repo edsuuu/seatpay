@@ -6,7 +6,7 @@ Conferida em 26/12/2026, na branch `work/build`, commit `59618e6`. Os critérios
 
 **Depois da revisão independente** entraram ajustes pequenos (lista em [decisoes.md](decisoes.md), "Ajustes antes de publicar"). Eles estão na seção "Ajustes antes de publicar", com a execução do CI que os provou. As tabelas abaixo são da conferência no commit `59618e6`.
 
-**Resumo:** os 37 critérios passaram no que dava para testar. Continuam **não testados** o celular de verdade, a câmera lendo o QR, o Safari do iPhone, o leitor de tela, a impressão em papel e a suíte completa em MySQL.
+**Resumo:** os 37 critérios passaram no que dava para testar. Continuam **não testados** o celular de verdade, a câmera lendo o QR, o Safari do iPhone, o leitor de tela e a impressão em papel. A suíte completa em MySQL, que faltava, passou em 26/12/2026: ver "Suíte inteira nos três bancos".
 
 ## Comandos
 
@@ -46,6 +46,21 @@ Execução [51930797254](https://github.com/edsuuu/seatpay/actions/runs/51930797
 | Remover um aparelho troca o código da mesa (critérios 4 e 25) | `ManualCloseTest`, "removing a device changes the code": o código antigo é recusado, o novo entra e quem estava continua pedindo |
 | O nome do item não quebra no meio da palavra em 320 px (critério 32) | `cashier.spec`, "no word of an item name breaks on the smallest phone", nos três motores; fotos do caixa, do cliente e da página em 320 px olhadas |
 | Só o Firefox repete teste | `playwright.config.ts` |
+
+## Suíte inteira nos três bancos
+
+Execução [51971349097](https://github.com/edsuuu/seatpay/actions/runs/51971349097), em 26/12/2026. O job `suite and race` roda `vendor/bin/pest --configuration=phpunit.xml`, depois `composer race` e `composer leftovers`.
+
+| Banco | Suíte | Corrida |
+|---|---|---|
+| SQLite | 318 passaram | 15 passaram |
+| PostgreSQL 18 | 317 passaram, 1 pulado, 193 s | 15 passaram |
+| MySQL 8.4 | 317 passaram, 1 pulado, 61 s | 15 passaram |
+
+- **O teste pulado** é o das cenas do navegador, que só existem em SQLite.
+- **A suíte rodou mesmo no servidor:** `php artisan migrate:status`, logo depois dela, lista as 21 migrações como executadas no banco do serviço. Se a suíte cair no SQLite de memória, esse passo falha.
+- **O que apareceu:** nenhum defeito do produto em MySQL. Um teste da corrida falhou uma vez, na execução [51970633617](https://github.com/edsuuu/seatpay/actions/runs/51970633617): 40 processos pedindo e pagando a mesma mesa. Ele exigia ao menos um pagamento aprovado no meio da disputa. O produto recusa o pagamento quando a conta mudou desde que a tela mostrou o valor, então pode não sobrar nenhum. Agora o teste cobra o que vale sempre: parada a disputa, um último pagamento zera a conta e fecha a mesa.
+- **O job `audit`** acusou o Carbon 3.16.1 (GHSA-3hfg-7jjg-93f8), aviso novo daquele dia. Subiu para 3.17.0.
 
 ## Critérios
 
@@ -112,7 +127,7 @@ Execução [51930797254](https://github.com/edsuuu/seatpay/actions/runs/51930797
 | 32 | CI 51924364206, `screens.spec` nos três motores: 74 telas, seis larguras, dois temas, com e sem movimento. Fluxos por teclado em `journey`, `bill` e `station`. Nada disso rodou neste Mac | passou no CI; celular de verdade **não testado** |
 | 33 | `ProductionTest`; no clone, `APP_ENV=production` respondeu 500 com o motivo no log e, com `SEATPAY_DEMO=true`, subiu; faixa vista no canhoto e no recibo | passou |
 | 34 | Clone limpo, só com o README: roteiro inteiro por HTTP, do login ao fechamento. Primeiro falhou, veja o defeito 1 | passou depois do conserto |
-| 35 | `check`, `race` e `release` no clone, `race:pg` na pasta de trabalho, navegador e MySQL só no CI 51924364206 | passou, com o navegador no CI no lugar do Mac |
+| 35 | `check`, `race` e `release` no clone, `race:pg` na pasta de trabalho, navegador e MySQL só no CI 51924364206; suíte inteira em PostgreSQL e MySQL no CI 51971349097 | passou, com o navegador no CI no lugar do Mac |
 | 36 | `composer release`, 36 testes; leitura dos arquivos | passou |
 | 37 | `site.spec` e `site/home` na matriz do CI 51924364206; fotos da página vistas nas seis larguras; vídeo de 45 s visto em quadros | passou |
 

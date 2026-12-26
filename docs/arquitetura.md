@@ -16,7 +16,7 @@ Versões conferidas em 23 e 24/12/2026 no Packagist e no npm, travadas sem `^` n
 | Vite e `laravel-vite-plugin` | 8.4.5 e 3.2.2 | build |
 | SQLite | 3.54 | desenvolvimento e testes locais |
 | PostgreSQL | 18.7 | corrida neste Mac, com os binários de `@embedded-postgres/darwin-arm64` 18.7.0-beta.19 (MIT, só em `tools/pg/`), iniciados por PHP; no CI, serviço PostgreSQL 18 |
-| MySQL | 8.4 | só no CI: a corrida e as restrições do banco passam nele desde a execução 51915284491; a suíte inteira nunca rodou em MySQL |
+| MySQL | 8.4 | só no CI: a corrida e as restrições do banco passam nele desde a execução 51915284491, e a suíte inteira desde a 51971349097 |
 | Pest, Larastan, Pint | 5.5.0, 3.16.0, 1.33.0 | teste, análise e estilo |
 | Playwright | 1.66.1 | teste de navegador, prints e vídeo, no Chromium, no Firefox e no WebKit. A pasta de navegadores desta máquina já tem `chromium-1260`, `firefox-1589`, `webkit-2413` e `ffmpeg-1013`. No CI: `npx playwright install --with-deps` |
 | `@axe-core/playwright` | 4.14.1 (MPL-2.0), só nos testes | contraste e regras AA medidos na tela pronta |
@@ -347,7 +347,7 @@ Só em `127.0.0.1`.
 
 O servidor de desenvolvimento e o do teste sobem com `PHP_CLI_SERVER_WORKERS=4` e `--no-reload`, para que duas telas consultando não esperem uma pela outra. SQLite em WAL, `busy_timeout` 5000 e `transaction_mode` `IMMEDIATE` em `config/database.php`. Bancos de teste, para duas tarefas rodarem na mesma pasta sem uma apagar as tabelas da outra: `composer check` usa `:memory:` (fixo no `.env.testing`) e não escreve na árvore (`pint --test`); o teste de navegador usa `storage/framework/testing/e2e-<E2E_PORT>.sqlite`; a corrida usa `storage/framework/testing/race.sqlite` ou o PostgreSQL da 4361. Ficam em `storage/framework/testing/`, fora do Git, porque `/private/tmp` não existe no Linux do CI.
 
-Em produção: PostgreSQL 18 é o recomendado. Em MySQL 8.4 as migrações, as restrições e a corrida passam no CI, com o nível de isolamento `READ COMMITTED`; a suíte inteira nunca rodou lá. HTTPS, `php artisan schedule:work` ou cron para a conciliação. Não precisa de fila.
+Em produção: PostgreSQL 18 é o recomendado. Em MySQL 8.4 a suíte inteira e a corrida passam no CI, com o nível de isolamento `READ COMMITTED`. HTTPS, `php artisan schedule:work` ou cron para a conciliação. Não precisa de fila.
 
 - **Proxies confiáveis**: atrás de proxy ou balanceador HTTPS, definir `TRUSTED_PROXIES` (lido em `bootstrap/app.php`, com `trustProxies`). Sem isso, todo cliente chega com o endereço do proxy, e o limite de erros do código vira um limite da casa inteira.
 - **Provedor**: a v1 só tem o simulado. Com `APP_ENV=production` ela só sobe com `SEATPAY_DEMO=true`, e nesse modo nenhum dinheiro é recebido de verdade.

@@ -65,8 +65,8 @@ jobs:
       - run: npm audit --omit=dev
 
   # Bancos descartáveis e sem senha: não há segredo para guardar.
-  race:
-    name: race (${{ matrix.database }})
+  database:
+    name: suite and race (${{ matrix.database }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -119,7 +119,11 @@ jobs:
             echo "DB_DATABASE=seatpay"
             echo "DB_USERNAME=${{ matrix.username }}"
           } >> "$GITHUB_ENV"
-      - run: vendor/bin/pest --configuration=phpunit.xml tests/Feature/SchemaTest.php
+      # A suíte inteira, e não só o esquema: cada banco ordena, compara texto e trava do seu jeito.
+      - run: vendor/bin/pest --configuration=phpunit.xml
+      # Só há tabela no servidor se a suíte rodou nele, e não na memória do SQLite.
+      - run: php artisan migrate:status
+        if: matrix.connection != 'sqlite'
       - run: composer race
       - run: composer leftovers
 
