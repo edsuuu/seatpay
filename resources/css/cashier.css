@@ -78,10 +78,14 @@
     font-weight: 700;
 }
 
+/* Colunas de largura escrita: no WebKit, a tabela automática sobrepunha os valores em 1920 px. */
 @media (min-width: 768px) {
-    .ledger tbody th,
-    .ledger .ledger-people {
-        min-width: 7rem;
+    .ledger table {
+        table-layout: fixed;
+    }
+
+    .ledger thead th:nth-child(n + 3) {
+        width: 8rem;
     }
 }
 
@@ -157,7 +161,7 @@
     }
 }
 
-/* Com a comanda ao lado, a tabela cede as pessoas e o que está em andamento, que a comanda já mostra. */
+/* Com a comanda ao lado, a tabela estreita fica com mesa, total e falta: o resto a comanda já mostra. */
 @media (min-width: 1024px) {
     .has-detail {
         grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
@@ -165,12 +169,16 @@
 }
 
 @media (min-width: 1024px) and (max-width: 1439.98px) {
-    .has-detail .ledger :is(th, td):is(:nth-child(2), :nth-child(5)) {
+    .has-detail .ledger :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(5)) {
         display: none;
     }
 
-    .has-detail .ledger tbody th {
-        min-width: 5rem;
+    .has-detail .ledger thead th:nth-child(n + 3) {
+        width: 7.125rem;
+    }
+
+    .has-detail .ledger :is(th, td):nth-child(n + 3) {
+        padding-inline: .25rem;
     }
 }
 

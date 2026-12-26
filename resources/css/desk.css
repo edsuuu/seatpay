@@ -28,7 +28,7 @@ body {
 
 /* O nome da mesa é digitado pela casa e mora numa tira estreita. */
 .staff :is(.desk, .detail) .tab-title {
-    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
 }
 
 .sheet {

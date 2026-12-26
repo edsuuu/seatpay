@@ -15,9 +15,11 @@
     scroll-padding-inline: 1rem;
 }
 
+/* Pelo teclado o trilho anda solto: no Firefox, o encaixe devolvia cada passo da seta para o começo. */
 .rail:focus-visible {
     outline: 3px solid var(--on-wall);
     outline-offset: -3px;
+    scroll-snap-type: none;
 }
 
 .rail ol {
