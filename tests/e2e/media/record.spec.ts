@@ -53,7 +53,7 @@ test('stills and film of a table, on the sample night', async ({ browser }, test
         await guest.page.close();
     }
 
-    const kitchenPage = await studio.page(1600, 900);
+    const kitchenPage = await studio.page(1600, 640);
     await new Door(kitchenPage).enter('cozinha@seatpay.test');
     const kitchen = new StationScreen(kitchenPage);
     await kitchen.start('Mesa 1');
@@ -149,7 +149,7 @@ test('first fold of the page, as the visitor sees it', async ({ browser }) => {
     const studio = new Studio(browser, '');
     const page = await studio.page(1440, 900);
     await page.goto('http://127.0.0.1:4367/');
-    await expect(page.locator('.hero .stub').first()).toHaveCSS('rotate', '-3deg');
+    await expect(page.getByRole('button', { name: 'Pausar o rasgo' })).toBeDisabled();
     await page.screenshot({ path: 'docs/evidence/design/site/first-fold-1440x900.webp', type: 'webp', quality: 85 });
     await studio.close();
 });

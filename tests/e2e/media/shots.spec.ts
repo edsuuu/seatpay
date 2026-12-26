@@ -18,7 +18,7 @@ for (const [group, screens] of Object.entries(groups)) {
                     await Matrix.wear(page, { width, theme, motion: 'reduce' });
                     await page.evaluate(() => window.scrollTo(0, 0));
                     const path = join('docs/evidence/design', group, `${screen.name}-${String(width).padStart(4, '0')}-${theme}.webp`);
-                    await page.screenshot({ path, fullPage: true, type: 'webp', quality: 40 });
+                    await page.screenshot({ path, fullPage: true, type: 'webp', quality: 25 });
                 }
             }
         });
