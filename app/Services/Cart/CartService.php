@@ -93,16 +93,16 @@ final readonly class CartService
     /**
      * As linhas como a tela mostra. O preço é o de agora; a linha que deixou de valer traz o motivo.
      *
-     * @return array<int, array{id: int, name: string, options: string, note: ?string, quantity: int, total: ?string, problem: ?string}>
+     * @return array<int, array{id: int, name: string, options: string, note: ?string, quantity: int, total_cents: int, total: ?string, problem: ?string}>
      */
     public function preview(Guest $guest): array
     {
         $preview = [];
         foreach ($this->lines($guest) as $line) {
-            $total = null;
+            $totalCents = 0;
             $problem = null;
             try {
-                $total = Money::format($line->menuItem->unitPriceCents($line->option_ids) * $line->quantity);
+                $totalCents = $line->menuItem->unitPriceCents($line->option_ids) * $line->quantity;
             } catch (BusinessRuleException $exception) {
                 $problem = $exception->getMessage();
             }
@@ -113,7 +113,8 @@ final readonly class CartService
                 'options' => implode(', ', $line->menuItem->optionNames($line->option_ids)),
                 'note' => $line->note,
                 'quantity' => $line->quantity,
-                'total' => $total,
+                'total_cents' => $totalCents,
+                'total' => is_null($problem) ? Money::format($totalCents) : null,
                 'problem' => $problem,
             ];
         }

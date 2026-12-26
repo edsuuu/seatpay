@@ -1,3 +1,3 @@
 <x-layouts.guest title="Recibo">
-    <x-provisional />
+    <livewire:guest.tab :qr-token="request()->route('qrToken')" />
 </x-layouts.guest>
