@@ -63,7 +63,7 @@ final readonly class RaceScenario
             'evening' => $this->number % 4 === 0 ? $this->closeDayManyTimes($this->run(...)) : $this->serveTables(),
             'naive-pay' => $this->naivePay(),
             'naive-night' => $this->night(fn (): string => $this->naivePay()),
-            'naive-evening' => $this->number % 4 === 0 ? $this->closeDayManyTimes(fn (): string => $this->naiveCloseDay()) : $this->serveTables(),
+            'naive-evening' => $this->number % 4 === 0 ? $this->closeDayManyTimes(fn (): string => $this->naiveCloseDay()) : $this->serveTablesLater(),
         };
     }
 
@@ -240,6 +240,16 @@ final readonly class RaceScenario
     }
 
     /**
+     * O salão espera os caixas conferirem e abre as mesas durante a pausa deles: a contraprova não depende de sorte.
+     */
+    private function serveTablesLater(): string
+    {
+        usleep(300_000);
+
+        return $this->serveTables();
+    }
+
+    /**
      * @param  Closure(string): string  $close
      */
     private function closeDayManyTimes(Closure $close): string
@@ -289,7 +299,7 @@ final readonly class RaceScenario
         if ($sessions->isEmpty()) {
             return 'refused';
         }
-        usleep(20_000);
+        usleep(500_000);
 
         try {
             DB::transaction(function () use ($sessions): void {
