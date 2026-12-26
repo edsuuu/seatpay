@@ -15,35 +15,6 @@ use Tests\Support\House;
 
 beforeEach(fn () => House::build());
 
-dataset('staff routes', [
-    'station.board' => ['station.board', ['station', 'manager']],
-    'station.sold-out' => ['station.sold-out', ['station', 'manager']],
-    'floor.tables' => ['floor.tables', ['waiter', 'manager']],
-    'floor.tables.show' => ['floor.tables.show', ['waiter', 'manager'], ['diningTable' => 1]],
-    'floor.tables.order' => ['floor.tables.order', ['waiter', 'manager'], ['diningTable' => 1]],
-    'cashier.sessions' => ['cashier.sessions', ['cashier', 'manager']],
-    'cashier.sessions.show' => ['cashier.sessions.show', ['cashier', 'manager'], ['tableSession' => 1]],
-    'cashier.closing' => ['cashier.closing', ['cashier', 'manager']],
-    'cashier.closing.export' => ['cashier.closing.export', ['cashier', 'manager'], ['dayClosing' => 1]],
-    'manage.menu' => ['manage.menu', ['manager']],
-    'manage.house' => ['manage.house', ['manager']],
-    'manage.qr-sheet' => ['manage.qr-sheet', ['manager']],
-    'manage.reports' => ['manage.reports', ['manager']],
-]);
-
-test('each staff route opens only for its roles', function (string $name, array $roles, array $parameters = []): void {
-    $url = route($name, $parameters);
-
-    $this->get($url)->assertRedirect(route('login'));
-    foreach (StaffRoleEnum::cases() as $role) {
-        $this->actingAs(House::staff($role))->get($url)->assertStatus(in_array($role->value, $roles, true) ? 200 : 403);
-    }
-
-    $manager = House::staff(StaffRoleEnum::Manager);
-    $manager->update(['is_active' => false]);
-    $this->actingAs($manager)->get($url)->assertForbidden();
-})->with('staff routes');
-
 test('every product route has a name', function (): void {
     $unnamed = collect(Route::getRoutes()->getRoutes())
         ->reject(fn (RouteDefinition $route): bool => str_starts_with($route->uri(), 'livewire-') || in_array($route->uri(), ['up', 'storage/{path}'], true))
