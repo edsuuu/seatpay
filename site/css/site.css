@@ -307,6 +307,15 @@ figcaption {
     border-color: var(--on-wall);
 }
 
+/* No celular a tela de computador caberia inteira, mas ilegível: aparece o canto de cima. */
+@media (max-width: 699px) {
+    .screen img {
+        aspect-ratio: 1;
+        object-fit: cover;
+        object-position: 0 0;
+    }
+}
+
 .is-bleeding {
     display: block;
     margin-top: 2.5rem;
@@ -378,6 +387,14 @@ figcaption {
     min-width: 0;
     font: 700 1.0625rem / 1.35 var(--font-text);
     overflow-wrap: anywhere;
+}
+
+.install code span {
+    white-space: nowrap;
+}
+
+.text .mark {
+    font-size: 1.75rem;
 }
 
 .install .line {
