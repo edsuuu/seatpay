@@ -30,7 +30,8 @@ final readonly class TableSessionService
     ) {}
 
     /**
-     * Dois garçons ao mesmo tempo: quem decide é a coluna única open_table_id.
+     * Dois garçons ao mesmo tempo: quem decide é a coluna única open_table_id. No MySQL, a mesa que acabou de
+     * vagar pode pôr os dois em deadlock; o que cai tenta de novo e encontra a mesa aberta.
      *
      * @throws BusinessRuleException
      * @throws RandomException
@@ -46,7 +47,7 @@ final readonly class TableSessionService
                 'status' => SessionStatusEnum::Open,
                 'pin' => TablePin::generate(),
                 'opened_by' => $openedBy->id,
-            ]));
+            ]), attempts: 5);
         } catch (UniqueConstraintViolationException $exception) {
             throw new BusinessRuleException("{$table->name} já está aberta.", previous: $exception);
         }
