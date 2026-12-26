@@ -3,6 +3,7 @@ import { Camera } from './camera';
 import { Watcher } from './watcher';
 
 type Fixtures = {
+    watcher: Watcher;
     camera: Camera;
     device: (width: number) => Promise<Page>;
     signIn: (email: string) => Promise<Page>;
@@ -11,11 +12,13 @@ type Fixtures = {
 export const SAMPLE_PASSWORD = 'boteco-de-teste';
 
 export const test = base.extend<Fixtures>({
-    camera: async ({}, use, testInfo) => {
-        await use(new Camera(testInfo));
+    watcher: async ({}, use) => {
+        await use(new Watcher());
     },
-    device: async ({ browser }, use) => {
-        const watcher = new Watcher();
+    camera: async ({ watcher }, use, testInfo) => {
+        await use(new Camera(testInfo, watcher));
+    },
+    device: async ({ browser, watcher }, use) => {
         const contexts: BrowserContext[] = [];
 
         await use(async (width) => {

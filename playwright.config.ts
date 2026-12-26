@@ -4,7 +4,6 @@ import { defineConfig } from '@playwright/test';
 
 const port = process.env.E2E_PORT ?? '4362';
 
-// O Firefox escreve na pasta pessoal; esta fica dentro do projeto e fora do Git.
 const firefoxHome = fileURLToPath(new URL('storage/framework/testing/firefox-home', import.meta.url));
 for (const folder of ['Downloads', 'Library/Application Support', 'Library/Caches']) {
     mkdirSync(`${firefoxHome}/${folder}`, { recursive: true });

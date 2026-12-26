@@ -2,9 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main, work/build]
+    branches: [work/build]
     paths-ignore: ['docs/**']
-  pull_request:
 
 permissions:
   contents: read
