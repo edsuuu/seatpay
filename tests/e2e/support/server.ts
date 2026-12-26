@@ -18,7 +18,12 @@ class TestServer {
 
         try {
             writeFileSync(this.environment.database, '');
-            this.artisan('migrate:fresh', '--force', '--seed');
+            if (process.env.E2E_NIGHT === undefined) {
+                this.artisan('migrate:fresh', '--force', '--seed');
+            } else {
+                this.artisan('migrate:fresh', '--force');
+                this.artisan('seatpay:demo', '--night');
+            }
             this.process = spawn('php', ['-S', `127.0.0.1:${this.environment.port}`, '../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php'], {
                 cwd: join(this.environment.root, 'public'),
                 env: this.environment.variables(),

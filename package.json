@@ -5,7 +5,8 @@
     "scripts": {
         "build": "vite build",
         "e2e": "vite build && playwright test",
-        "shots": "vite build && playwright test --project=shots"
+        "shots": "vite build && playwright test --project=shots",
+        "record": "vite build && E2E_PORT=4369 E2E_NIGHT=1 playwright test --project=record"
     },
     "devDependencies": {
         "@axe-core/playwright": "4.14.1",
