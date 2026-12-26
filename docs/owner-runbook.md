@@ -1,17 +1,16 @@
 # Roteiro do dono
 
-O que só quem é dono do repositório pode fazer. Nada disto foi feito durante a construção.
+O que depende de quem é dono do repositório.
 
-## 1. Juntar a branch
+## 1. Repositório e CI
 
-1. Abra o pull request de `work/build` para `main` e confira se a última execução do CI está verde.
-2. Depois de juntar, troque o gatilho de `.github/workflows/ci.yml` para `branches: [main]` e acrescente `pull_request`. Hoje ele só roda na `work/build`.
+O repositório é público, autorizado pelo dono em 26/12/2026. Mudança entra por pull request para a `main`, e o CI roda em cada pull request e a cada push na `main`. Push na `main` que só muda documento não roda.
 
-## 2. Ligar a página
+## 2. Página
 
-1. Em Settings, Pages, escolha **GitHub Actions** como origem. O `pages.yml` só dispara na `main`, com mudança em `site/`.
-2. Depois da primeira publicação, abra `https://edsuuu.github.io/seatpay/` no celular e no computador.
-3. Ponha o endereço no campo "Website" do repositório e, se quiser, no README.
+1. Em Settings, Pages, a origem é **GitHub Actions**. O `pages.yml` publica quando a `main` muda em `site/`, e também à mão, em Actions, Pages, Run workflow.
+2. Depois de uma publicação, abra `https://edsuuu.github.io/seatpay/` no celular e no computador.
+3. O endereço vai no campo "Website" do repositório.
 
 ## 3. Celular de verdade
 
@@ -36,3 +35,10 @@ A cópia do código Pix pelo botão exige HTTPS ou `127.0.0.1`. Pela rede local 
 ## 5. Antes de receber dinheiro de verdade
 
 A v1 não faz isso. O caminho é escrever um provedor que implemente `app/Gateways/Payments/PaymentGatewayInterface.php`, com conta e chaves suas, e repetir a corrida e os testes de aviso com o ambiente de testes dele.
+
+Antes de ligar esse provedor, mude também a conciliação. Hoje `PaymentService::reconcile` (`app/Services/Payments/PaymentService.php`) relê só os pagamentos pendentes e em estorno. Se o provedor aprovar um Pix que aqui já foi recusado, vencido ou cancelado, e o aviso se perder, ninguém descobre: o cliente pagou e o dinheiro não volta.
+
+1. Em `reconcile`, releia também os pagamentos `declined`, `expired` e `canceled` cujo `updated_at` é das últimas 24 horas. O `sync` já sabe o que fazer com eles: a aprovação tardia vira estorno sozinha.
+2. O número que `reconcile` devolve continua contando só os pendentes e em estorno.
+3. Teste: aprove no provedor um pagamento vencido, não entregue o aviso, rode `php artisan seatpay:reconcile` e confira que ele termina `refunded`. Um encerrado há mais de 24 horas não é relido.
+4. Confira no contrato do provedor por quanto tempo ele ainda pode aprovar um Pix encerrado. Se passar de 24 horas, aumente a janela.

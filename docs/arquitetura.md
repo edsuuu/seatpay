@@ -354,9 +354,9 @@ Em produção: PostgreSQL 18 é o recomendado. Em MySQL 8.4 as migrações, as r
 
 ## Direção visual
 
-**A identidade é a ficha `seatpay` de `../programa/DESIGN.md`**, mantida por outro time: a linha do projeto na tabela da seção 2 (a página), as duas linhas do projeto na tabela "Telas de produto", a ficha da seção 3 (tokens claro e escuro, medidas, esboço em 1440 e 375 px, componentes com estados, movimento e a tela do produto), as regras comuns do começo da seção 3 e a regra de prova da seção 4.
+**A identidade nasceu de uma ficha de design**, escrita por outro time antes do código, com os tokens claro e escuro, as medidas, os componentes com estados, o movimento e a forma da página. Ela não está no repositório. O que vale é o que ficou no código: cores, fontes e movimento em `resources/css/tokens.css`; comanda, canhoto, carimbo e rasgo em `resources/css/tab.css`; e os componentes em `resources/views/components`, que `/design-system` mostra em ambiente local.
 
-Este documento não repete nem troca nada do que a ficha diz: cor, fonte, tamanho, raio, medida, esboço e curva de movimento se leem lá. Não há tabela de tokens aqui. Se a tela pedir outra coisa, corrige-se a ficha com o coordenador do programa, e depois a tela. Se a ficha mudar antes da T2, vale a ficha.
+Não há tabela de tokens aqui, para não haver duas fontes: cor, fonte, medida e curva de movimento se leem nesses arquivos. Em resumo: comandas de papel claro sobre parede vermelha, título em Alfa Slab One, texto em Courier Prime, situação em carimbo e o pé que se rasga em canhotos.
 
 O que a ficha fixa e que a primeira versão deste plano fazia diferente:
 
@@ -370,7 +370,7 @@ O que a ficha fixa e que a primeira versão deste plano fazia diferente:
 
 ### O que a ficha não cobre
 
-São acréscimos deste plano, feitos só com os componentes, as cores, as fontes, as medidas e o movimento da ficha. A T2 confirma cada um na tela, anota em `docs/decisions/T2.md` e avisa o coordenador para entrarem na ficha.
+São acréscimos deste plano, feitos só com os componentes, as cores, as fontes, as medidas e o movimento da ficha. A T2 confirmou cada um na tela e anotou em `docs/decisions/T2.md`.
 
 - **Entrada**: o código e o apelido são dois campos no alto da comanda, antes dos itens. Sem comanda aberta, no lugar deles vem o aviso para chamar o garçom.
 - **Cardápio**: um trecho da própria comanda, abaixo dos itens pedidos, num `<details>` nativo ("pedir"): aberto enquanto a comanda está vazia, fechado depois do primeiro pedido. Cada linha do cardápio tem a forma do item da ficha; as opções abrem na própria linha; o que foi escolhido entra na comanda como linha "a enviar", com o botão de enviar. Sem JavaScript o cardápio continua legível.
@@ -387,5 +387,5 @@ São acréscimos deste plano, feitos só com os componentes, as cores, as fontes
 - **Comanda no computador**: a comanda do cliente e as comandas de detalhe usam a largura de comanda da ficha, centradas; em 320 px ocupam a largura toda.
 - **Ícones**: só Lucide, copiados de `lucide-static` como componentes Blade.
 - **Folha de QR**: impressa em A4, sempre no claro, uma etiqueta por mesa com o QR e o endereço escrito embaixo, como a ficha pede para o QR.
-- **A página (`site/`)**: forma, navegação, ordem das seções e fechamento são os da linha do projeto na seção 2 do `DESIGN.md`. A comanda da dobra é HTML vivo com o CSS do produto (decisão 24); o rasgo roda uma vez, numa área própria, com pausar e repetir, e para quando a pessoa interage. Dentro da ordem da ficha: os prints do celular entram em "pedir pelo QR", o vídeo em "dividir a conta", o print do trilho em "a cozinha e o trilho dela", o da grade em "o salão", o da tabela em "o caixa", e o comando de instalar com o link para os limites conhecidos em "instalar", sem bloco de terminal solto.
+- **A página (`site/`)**: forma, navegação, ordem das seções e fechamento são os da ficha, descritos no critério 37 de `docs/objetivo.md`. A comanda da dobra é HTML vivo com o CSS do produto (decisão 24); o rasgo roda uma vez, numa área própria, com pausar e repetir, e para quando a pessoa interage. Dentro da ordem da ficha: os prints do celular entram em "pedir pelo QR", o vídeo em "dividir a conta", o print do trilho em "a cozinha e o trilho dela", o da grade em "o salão", o da tabela em "o caixa", e o comando de instalar com o link para os limites conhecidos em "instalar", sem bloco de terminal solto.
 - **`/design-system`**: página só local, pedida pela skill `front-end-design-system`, com os componentes da ficha em todos os estados. Não é tela do produto e fica fora da matriz.

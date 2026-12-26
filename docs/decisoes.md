@@ -141,7 +141,7 @@ O plano não mudou: as 9 tarefas viraram 5 etapas, na ordem das dependências. O
 | 4 | T5, T6 e T7, postos da equipe |
 | 5 | T8 e T9, jornada, repositório, página e QA |
 
-- **Navegador só no GitHub Actions.** Opções: Chromium local com um worker (o plano), ou tudo no CI. Ficou o CI, porque o navegador local já travou este Mac duas vezes. `npm run e2e`, `shots` e `record` não rodam aqui; as provas `BUILD npm run e2e` e `SCREEN` do plano passam a ser um push da `work/build`, `gh run watch`, `gh run download` e as fotos olhadas. Custo: minutos do repositório privado, então um push por etapa, mais os de conserto.
+- **Navegador só no GitHub Actions.** Opções: Chromium local com um worker (o plano), ou tudo no CI. Ficou o CI, porque o navegador local já travou este Mac duas vezes. `npm run e2e`, `shots` e `record` não rodam aqui; as provas `BUILD npm run e2e` e `SCREEN` do plano passam a ser um push da `work/build`, `gh run watch`, `gh run download` e as fotos olhadas. Custo: minutos do repositório, privado naquela data, então um push por etapa, mais os de conserto.
 - **Push só da `work/build`, sem force.** O plano dizia "sem push". Com o push, PostgreSQL e MySQL de serviço e a matriz de navegador passam a rodar de verdade; o resultado vai para `docs/validacao.md` com o número da execução. Sem execução, continua "não testado".
 - **Fila `vez pesado 1`**, no lugar de `pesado 3`. As vagas `vez seatpay 1` e `vez tela 1` do plano deixam de ter uso, porque build de teste e navegador saíram do Mac.
 - **T2 antes da T4 na mesma etapa, T3 sozinha.** Opções: T2 com T3 (paralelas no plano) ou T2 com T4 (mesma área de tela). Ficou a segunda: a etapa 2 não toca em tela e a 3 não toca em dinheiro, e cada uma se prova sozinha.
