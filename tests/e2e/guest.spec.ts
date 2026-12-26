@@ -1,6 +1,7 @@
 import { Environment } from './support/environment';
 import type { Way } from './support/hand';
 import { Salon } from './support/salon';
+import { Stage } from './support/stage';
 import { StationScreen } from './support/station';
 import { expect, test } from './support/test';
 
@@ -45,6 +46,14 @@ test('without JavaScript the menu can still be read', async ({ browser }) => {
     await expect(page.getByText('R$ 28,00')).toBeVisible();
     await expect(page.locator('noscript .notice')).toBeVisible();
     await context.close();
+});
+
+test('on a wide screen the menu stays open and does not promise to close', async ({ device, watcher }) => {
+    const page = await device(1024);
+    await new Stage(watcher).open(page, 'freshTab');
+
+    await expect(page.locator('details.menu')).toHaveAttribute('open');
+    expect(await page.locator('.menu > summary').evaluate((summary) => getComputedStyle(summary, '::after').content)).toBe('none');
 });
 
 test('the theme follows the system and reduced motion shows the final state', async ({ device }) => {
