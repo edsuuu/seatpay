@@ -88,6 +88,17 @@
     white-space: nowrap;
 }
 
+/* Abaixo de 375 px o preço desce uma linha: o nome fica com a largura toda e não quebra no meio da palavra. */
+@media (max-width: 374.98px) {
+    .line:has(> .line-name + * + .line-price) {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .line-name + * + .line-price {
+        grid-column: 2 / -1;
+    }
+}
+
 .line-more {
     display: flex;
     flex-wrap: wrap;

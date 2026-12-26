@@ -70,6 +70,27 @@ test('the table fits a small phone, and the tab stands beside it on a wide scree
     await expect(page.getByTestId('session').first()).toBeHidden();
 });
 
+test('no word of an item name breaks on the smallest phone', async ({ device, watcher }) => {
+    for (const scene of ['cashierLong', 'longText']) {
+        const page = await device(320);
+        await new Stage(watcher).open(page, scene);
+        const names = page.getByTestId('tab-item').locator('.line-name');
+        await expect(names.first()).toBeVisible();
+        const broken = await names.evaluateAll((elements) => elements.flatMap((element) => {
+            const text = element.firstChild as Text;
+
+            return [...text.data.matchAll(/\S+/g)].filter((word) => {
+                const range = document.createRange();
+                range.setStart(text, word.index);
+                range.setEnd(text, word.index + word[0].length);
+
+                return range.getClientRects().length > 1;
+            }).map((word) => word[0]);
+        }));
+        expect(broken, scene).toEqual([]);
+    }
+});
+
 test('the day closes into a tape with a safe file', async ({ device, watcher }) => {
     const page = await device(375);
     await new Stage(watcher).open(page, 'closingReady');
