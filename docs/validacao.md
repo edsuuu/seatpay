@@ -60,7 +60,7 @@ Execução [51971349097](https://github.com/edsuuu/seatpay/actions/runs/51971349
 - **O teste pulado** é o das cenas do navegador, que só existem em SQLite.
 - **A suíte rodou mesmo no servidor:** `php artisan migrate:status`, logo depois dela, lista as 21 migrações como executadas no banco do serviço. Se a suíte cair no SQLite de memória, esse passo falha.
 - **O que apareceu:** nenhum defeito do produto em MySQL. Um teste da corrida falhou uma vez, na execução [51970633617](https://github.com/edsuuu/seatpay/actions/runs/51970633617): 40 processos pedindo e pagando a mesma mesa. Ele exigia ao menos um pagamento aprovado no meio da disputa. O produto recusa o pagamento quando a conta mudou desde que a tela mostrou o valor, então pode não sobrar nenhum. Agora o teste cobra o que vale sempre: parada a disputa, um último pagamento zera a conta e fecha a mesa.
-- **O job `audit`** acusou o Carbon 3.16.1 (GHSA-3hfg-7jjg-93f8), aviso novo daquele dia. Subiu para 3.17.0.
+- **O job `audit`** acusou o Carbon 3.16.1 (GHSA-3hfg-7jjg-93f8 e GHSA-5cvh-686p-h46c), avisos novos daquele dia. Subiu para 3.17.0.
 
 ## Critérios
 
