@@ -38,6 +38,7 @@ test('a new code, a removed device and an order without owner', async ({ signIn,
     await waiter.getByRole('link', { name: 'Lançar pedido' }).click();
     const dish = waiter.locator('details.dish').filter({ hasText: 'Chope' });
     await dish.locator('> summary').click();
+    await waiter.waitForLoadState();
     await dish.getByLabel('500 ml').check();
     await dish.getByLabel('Quantos').fill('2');
     await dish.getByRole('button', { name: 'Pôr na comanda' }).click();

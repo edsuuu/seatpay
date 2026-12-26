@@ -11,6 +11,7 @@ export class Hand {
 
     async press(target: Locator, key = 'Enter'): Promise<void> {
         await expect(target).toBeVisible();
+        await target.page().waitForLoadState();
         if (this.way === 'touch') {
             await target.click();
 

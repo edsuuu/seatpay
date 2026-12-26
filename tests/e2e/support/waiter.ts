@@ -21,6 +21,7 @@ export class Waiter {
         await this.page.goto('/salao');
         await this.table(name).getByRole('link').click();
         await expect(this.page.getByRole('link', { name: 'Voltar para as mesas' })).toBeVisible();
+        await this.page.waitForLoadState();
     }
 
     async address(): Promise<string> {

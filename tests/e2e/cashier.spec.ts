@@ -8,6 +8,7 @@ const openTab = async (cashier: Page, tableName: string): Promise<void> => {
     await cashier.goto('/caixa');
     await cashier.getByTestId('session').getByRole('link', { name: tableName, exact: true }).click();
     await expect(cashier.getByRole('heading', { name: tableName, exact: true })).toBeVisible();
+    await cashier.waitForLoadState();
 };
 
 test('the cashier cancels a pix left behind, receives in cash, refunds and closes', async ({ signIn, device }) => {

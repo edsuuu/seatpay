@@ -37,7 +37,8 @@ test('what the station marks as sold out shows up on the phone within five secon
     const [ana] = await new Salon(await signIn('garcom@seatpay.test'), device).seat(['Ana'], 'touch');
     const bar = await signIn('bar@seatpay.test');
     await bar.getByRole('link', { name: /^Esgotados/ }).click();
-
+    await expect(bar.getByRole('button', { name: 'Esgotou: Suco de laranja' })).toBeVisible();
+    await bar.waitForLoadState();
     await bar.getByRole('button', { name: 'Esgotou: Suco de laranja' }).click();
     const juice = ana.page.locator('.dish').filter({ hasText: 'Suco de laranja' });
     await expect(juice).toContainText('esgotado', { timeout: 5_000 });

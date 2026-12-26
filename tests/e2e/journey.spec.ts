@@ -66,6 +66,7 @@ test('journey: from the QR address to the paid tab', async ({ signIn, device, ca
     const popup = caio.page.waitForEvent('popup');
     await caio.page.getByRole('link', { name: 'Abrir o Pix simulado' }).click();
     const simulator = await popup;
+    await simulator.waitForLoadState();
     await simulator.getByRole('button', { name: 'Pagar no simulador' }).click();
     await expect(simulator.getByText('Pode voltar para a comanda.')).toBeVisible();
     await camera.shoot(simulator, 'simulator');
