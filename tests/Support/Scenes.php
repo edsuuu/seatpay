@@ -1,0 +1,359 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Support;
+
+use App\Domain\PaymentTarget;
+use App\Gateways\Payments\FakeGateway;
+use App\Models\BillShare;
+use App\Models\DiningTable;
+use App\Models\Guest;
+use App\Models\MenuItem;
+use App\Models\Order;
+use App\Models\Payment;
+use App\Models\TableSession;
+use App\Services\Bill\BillService;
+use App\Services\Cart\CartService;
+use App\Services\Kitchen\KitchenService;
+use Illuminate\Cookie\CookieValuePrefix;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+/**
+ * Cada cena monta uma mesa nova, pelos serviços de verdade, e devolve o endereço e o cookie de quem olha.
+ */
+final class Scenes
+{
+    private const string LONG_NOTE = 'Sem cebola, sem tomate, pão bem tostado, molho à parte num potinho e, se der, corta no meio porque vamos dividir com a criança da mesa.';
+
+    private DiningTable $table;
+
+    private int $number;
+
+    public function __construct()
+    {
+        MenuItem::query()->update(['is_active' => true, 'is_available' => true]);
+        $this->number = DiningTable::query()->count() + 1;
+        $this->table = DiningTable::query()->create(['name' => "Mesa {$this->number}", 'qr_token' => Str::random(32)]);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function closedTable(): array
+    {
+        MenuItem::query()->where('name', 'Caipirinha')->update(['is_available' => false]);
+
+        return $this->show(null);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function freeTable(): array
+    {
+        return $this->show(null);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function entry(): array
+    {
+        House::open($this->number);
+
+        return $this->show(null);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function emptyMenu(): array
+    {
+        MenuItem::query()->update(['is_active' => false]);
+
+        return $this->freshTab();
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function freshTab(): array
+    {
+        return $this->show(House::secret(House::open($this->number), 'Ana'));
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function toSend(): array
+    {
+        [$secret, $ana] = $this->party();
+        $cart = app(CartService::class);
+        $cart->add($ana, House::item('Sanduíche de pernil')->id, [House::option('Ciabatta'), House::option('Queijo')], self::LONG_NOTE, 1);
+        $cart->add($ana, House::item('Suco de laranja')->id, [], '', 2);
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function soldOutInCart(): array
+    {
+        $scene = $this->toSend();
+        MenuItem::query()->where('name', 'Suco de laranja')->update(['is_available' => false]);
+
+        return $scene;
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function ordered(): array
+    {
+        return $this->show($this->party()[0]);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function split(): array
+    {
+        [$secret, , , $session] = $this->party();
+        app(BillService::class)->split($session->id, 3);
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function splitInProgress(): array
+    {
+        [$secret, $ana, $caio, $session] = $this->party();
+        app(BillService::class)->split($session->id, 3);
+        $shares = BillShare::query()->whereRelation('billSplit', 'table_session_id', $session->id)->orderBy('id')->get();
+        House::approve(House::pix($caio, PaymentTarget::share($shares[0]->id)));
+        House::pix(House::guest($session, 'Rui'), PaymentTarget::share($shares[1]->id));
+        House::order($ana, ['Caipirinha' => 1]);
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function splitInTwenty(): array
+    {
+        [$secret, , , $session] = $this->party();
+        app(BillService::class)->split($session->id, 20);
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function paying(): array
+    {
+        [$secret, $ana] = $this->party();
+        House::pix($ana, PaymentTarget::stub($ana->id));
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function someoneElsePaying(): array
+    {
+        [$secret, , $caio] = $this->party();
+        House::pix($caio);
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function declined(): array
+    {
+        [$secret, $ana] = $this->party();
+        app(FakeGateway::class)->decline((string) House::pix($ana, PaymentTarget::stub($ana->id))->provider_charge_id);
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function expired(): array
+    {
+        [$secret, $ana] = $this->party();
+        $payment = House::pix($ana, PaymentTarget::stub($ana->id));
+        $payment->update(['expires_at' => now()->subMinute()]);
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function partlyPaid(): array
+    {
+        [$secret, $ana, $caio] = $this->party();
+        House::approve(House::pix($ana, PaymentTarget::stub($ana->id)));
+        House::pix($caio, PaymentTarget::stub($caio->id));
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function paid(): array
+    {
+        [$secret, $ana, $caio] = $this->party();
+        House::approve(House::pix($ana, PaymentTarget::stub($ana->id)));
+        House::approve(House::pix($caio));
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function receipt(): array
+    {
+        $scene = $this->paid();
+
+        return [...$scene, 'path' => "{$scene['path']}/recibo"];
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function longText(): array
+    {
+        $session = House::open($this->number);
+        $this->table->update(['name' => 'Varanda dos fundos, perto da jabuticabeira']);
+        $secret = House::secret($session, 'Maximiliana da Praia');
+        $guest = House::guestOf($secret);
+        $friend = House::guest($session, 'Wwwwwwwwwwwwwwwwwwww');
+        app(CartService::class)->add($guest, House::item('Sanduíche de pernil')->id, [House::option('Ciabatta'), House::option('Cebola na chapa'), House::option('Abacaxi')], self::LONG_NOTE, 20);
+        House::order($guest, ['Bolinho de feijoada' => 20]);
+        House::order($friend, ['Batata frita' => 20]);
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function fortyLines(): array
+    {
+        [$secret, $ana, $caio] = $this->party();
+        foreach (range(1, 9) as $round) {
+            House::order($ana, ['Suco de laranja' => 1, 'Batata frita' => 2]);
+            House::order($caio, ['Caipirinha' => 1, 'Bolinho de feijoada' => 1]);
+        }
+
+        return $this->show($secret);
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function login(): array
+    {
+        return ['path' => '/entrar', 'cookie' => null];
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function simulator(): array
+    {
+        return $this->simulatorOf($this->myCharge());
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    public function simulatorExpired(): array
+    {
+        $payment = $this->myCharge();
+        DB::table('fake_charges')->where('id', $payment->provider_charge_id)->update(['expires_at' => now()->subMinute()]);
+
+        return $this->simulatorOf($payment);
+    }
+
+    /**
+     * Ana e Caio na mesa, com itens em quatro situações e um pedido do garçom, sem dono.
+     *
+     * @return array{string, Guest, Guest, TableSession}
+     */
+    private function party(): array
+    {
+        $session = House::open($this->number);
+        $secret = House::secret($session, 'Ana');
+        $ana = House::guestOf($secret);
+        $caio = House::guest($session, 'Caio');
+
+        app(CartService::class)->add($ana, House::item('Sanduíche de pernil')->id, [House::option('Francês')], '', 1);
+        $food = House::order($ana, []);
+        $drinks = House::order($caio, ['Caipirinha' => 2]);
+        House::order($caio, ['Bolinho de feijoada' => 1]);
+        $water = House::orderForTable($session, ['Suco de laranja' => 1]);
+
+        $this->move($food, 'kitchen', 1);
+        $this->move($drinks, 'bar', 2);
+        $this->move($water, 'bar', 3);
+
+        return [$secret, $ana, $caio, $session];
+    }
+
+    private function move(Order $order, string $station, int $steps): void
+    {
+        $kitchen = app(KitchenService::class);
+        $stationId = House::station($station)->id;
+        $kitchen->start($order->id, $stationId);
+        if ($steps > 1) {
+            $kitchen->ready($order->id, $stationId);
+        }
+        if ($steps > 2) {
+            $kitchen->deliver($order->id, 1);
+        }
+    }
+
+    private function myCharge(): Payment
+    {
+        [, $ana] = $this->party();
+
+        return House::pix($ana, PaymentTarget::stub($ana->id));
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    private function simulatorOf(Payment $payment): array
+    {
+        return ['path' => route('simulator.pix', (string) $payment->provider_charge_id, false), 'cookie' => null];
+    }
+
+    /**
+     * @return array{path: string, cookie: ?string}
+     */
+    private function show(?string $secret): array
+    {
+        $name = (string) config('seatpay.guest_cookie');
+
+        return [
+            'path' => route('table.show', $this->table->qr_token, false),
+            'cookie' => is_null($secret) ? null : Crypt::encryptString(CookieValuePrefix::create($name, Crypt::getKey()).$secret),
+        ];
+    }
+}

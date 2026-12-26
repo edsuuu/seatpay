@@ -1,0 +1,49 @@
+import type { Page } from '@playwright/test';
+import { Environment } from './environment';
+import type { Watcher } from './watcher';
+
+export type Step = { fill?: [string, string]; click?: string; check?: string; open?: string; offline?: true; see?: string };
+
+export type Screen = { name: string; scene: string; steps?: Step[] };
+
+export class Stage {
+    private readonly environment = new Environment(process.env.E2E_PORT ?? '4362');
+    private readonly watcher: Watcher;
+
+    constructor(watcher: Watcher) {
+        this.watcher = watcher;
+    }
+
+    async open(page: Page, scene: string): Promise<void> {
+        const { path, cookie } = this.environment.scene(scene);
+        if (cookie !== null) {
+            await page.context().addCookies([{ name: 'seatpay_guest', value: encodeURIComponent(cookie), url: `http://127.0.0.1:${this.environment.port}` }]);
+        }
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+    }
+
+    async play(page: Page, steps: Step[] = []): Promise<void> {
+        for (const step of steps) {
+            if (step.fill !== undefined) {
+                await page.getByLabel(step.fill[0], { exact: true }).fill(step.fill[1]);
+            }
+            if (step.open !== undefined) {
+                await page.locator('summary').filter({ hasText: step.open }).first().click();
+            }
+            if (step.check !== undefined) {
+                await page.getByLabel(step.check).check();
+            }
+            if (step.click !== undefined) {
+                await page.getByRole('button', { name: step.click }).first().click();
+            }
+            if (step.offline === true) {
+                this.watcher.expectOffline();
+                await page.context().setOffline(true);
+            }
+            if (step.see !== undefined) {
+                await page.getByText(step.see).first().waitFor({ state: 'visible' });
+            }
+        }
+    }
+}

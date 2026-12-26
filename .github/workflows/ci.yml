@@ -108,6 +108,16 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm run e2e -- --project=${{ matrix.engine }}
+      - name: Photos of every screen
+        if: matrix.engine == 'chromium' && !cancelled()
+        run: npx playwright test --project=shots --output=test-results/shots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.engine == 'chromium' && !cancelled()
+        with:
+          name: photos
+          path: docs/evidence/design
+          if-no-files-found: ignore
+          retention-days: 7
       - run: composer leftovers
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

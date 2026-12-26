@@ -1,19 +1,14 @@
 import { type ChildProcess, execFileSync, spawn } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { Environment } from './environment.ts';
 
 class TestServer {
-    private readonly root = fileURLToPath(new URL('../../../', import.meta.url));
-    private readonly appKey = `base64:${randomBytes(32).toString('base64')}`;
-    private readonly port: string;
-    private readonly database: string;
+    private readonly environment: Environment;
     private process?: ChildProcess;
 
     constructor(port: string) {
-        this.port = port;
-        this.database = join(this.root, `storage/framework/testing/e2e-${port}.sqlite`);
+        this.environment = new Environment(port);
     }
 
     run(): void {
@@ -22,11 +17,11 @@ class TestServer {
         }
 
         try {
-            writeFileSync(this.database, '');
+            writeFileSync(this.environment.database, '');
             this.artisan('migrate:fresh', '--force', '--seed');
-            this.process = spawn('php', ['-S', `127.0.0.1:${this.port}`, '../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php'], {
-                cwd: join(this.root, 'public'),
-                env: this.env(),
+            this.process = spawn('php', ['-S', `127.0.0.1:${this.environment.port}`, '../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php'], {
+                cwd: join(this.environment.root, 'public'),
+                env: this.environment.variables(),
                 stdio: 'inherit',
                 detached: true,
             });
@@ -38,27 +33,13 @@ class TestServer {
     }
 
     private artisan(...command: string[]): void {
-        execFileSync('php', ['artisan', ...command], { cwd: this.root, env: this.env(), stdio: 'inherit' });
-    }
-
-    private env(): NodeJS.ProcessEnv {
-        return {
-            ...process.env,
-            APP_ENV: 'testing',
-            APP_KEY: this.appKey,
-            APP_URL: `http://127.0.0.1:${this.port}`,
-            DB_CONNECTION: 'sqlite',
-            DB_DATABASE: this.database,
-            SESSION_DRIVER: 'file',
-            CACHE_STORE: 'file',
-            PHP_CLI_SERVER_WORKERS: '4',
-        };
+        execFileSync('php', ['artisan', ...command], { cwd: this.environment.root, env: this.environment.variables(), stdio: 'inherit' });
     }
 
     private stop(exitCode: number): void {
         this.stopWorkers();
         for (const suffix of ['', '-wal', '-shm']) {
-            rmSync(this.database + suffix, { force: true });
+            rmSync(this.environment.database + suffix, { force: true });
         }
         process.exit(exitCode);
     }

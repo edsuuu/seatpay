@@ -4,9 +4,11 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "e2e": "vite build && playwright test"
+        "e2e": "vite build && playwright test",
+        "shots": "vite build && playwright test --project=shots"
     },
     "devDependencies": {
+        "@axe-core/playwright": "4.14.1",
         "@playwright/test": "1.66.1",
         "@tailwindcss/vite": "4.3.5",
         "laravel-vite-plugin": "3.2.2",

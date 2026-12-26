@@ -1,8 +1,10 @@
+import { randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from '@playwright/test';
 
 const port = process.env.E2E_PORT ?? '4362';
+process.env.E2E_APP_KEY ??= `base64:${randomBytes(32).toString('base64')}`;
 
 const firefoxHome = fileURLToPath(new URL('storage/framework/testing/firefox-home', import.meta.url));
 for (const folder of ['Downloads', 'Library/Application Support', 'Library/Caches']) {
@@ -11,6 +13,7 @@ for (const folder of ['Downloads', 'Library/Application Support', 'Library/Cache
 
 export default defineConfig({
     testDir: 'tests/e2e',
+    testIgnore: 'media/**',
     outputDir: 'test-results',
     workers: 1,
     timeout: 120_000,
@@ -34,6 +37,7 @@ export default defineConfig({
             },
         },
         { name: 'webkit', use: { browserName: 'webkit' } },
+        { name: 'shots', testDir: 'tests/e2e/media', testIgnore: [], use: { browserName: 'chromium' } },
     ],
     webServer: {
         command: `node tests/e2e/support/server.ts ${port}`,

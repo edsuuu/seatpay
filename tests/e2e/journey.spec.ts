@@ -1,48 +1,18 @@
-import type { Page } from '@playwright/test';
+import { GuestDevice } from './support/guest-device';
+import { Hand } from './support/hand';
 import { expect, test } from './support/test';
 import { Watcher } from './support/watcher';
-
-class GuestDevice {
-    readonly page: Page;
-
-    constructor(page: Page) {
-        this.page = page;
-    }
-
-    async join(address: string, pin: string, nickname: string): Promise<void> {
-        await this.page.goto(address);
-        await this.page.getByLabel('Código da mesa').fill(pin);
-        await this.page.getByLabel('Seu apelido').fill(nickname);
-        await this.page.getByRole('button', { name: 'Entrar na comanda' }).click();
-        await expect(this.page.getByText(`Você é ${nickname}`)).toBeVisible();
-    }
-
-    async choose(item: string, options: string[], quantity = 1): Promise<void> {
-        const dish = this.page.getByRole('form', { name: item });
-        for (const option of options) {
-            await dish.getByLabel(option).check();
-        }
-        await dish.getByLabel('Quantos').fill(String(quantity));
-        await dish.getByRole('button', { name: 'Pôr na comanda' }).click();
-        await expect(this.page.getByTestId('cart-line').filter({ hasText: item })).toBeVisible();
-    }
-
-    async send(): Promise<void> {
-        await this.page.getByRole('button', { name: 'Enviar pedido' }).click();
-        await expect(this.page.getByTestId('cart-line')).toHaveCount(0);
-    }
-
-    async expectStatus(item: string, status: string): Promise<void> {
-        await expect(this.page.getByTestId('tab-item').filter({ hasText: item }).getByTestId('status')).toHaveText(status);
-    }
-}
 
 test('journey: from the QR address to the paid tab', async ({ signIn, device, camera }) => {
     const waiter = await signIn('garcom@seatpay.test');
     const kitchen = await signIn('cozinha@seatpay.test');
     const bar = await signIn('bar@seatpay.test');
-    const table = waiter.getByTestId('table').filter({ hasText: 'Mesa 1' });
-    const address = (await table.getByRole('link', { name: 'Endereço do QR' }).getAttribute('href')) ?? '';
+    const free = waiter.getByTestId('table').filter({ has: waiter.getByRole('button', { name: 'Abrir mesa' }) }).first();
+    const address = (await free.getByRole('link', { name: 'Endereço do QR' }).getAttribute('href')) ?? '';
+    const table = waiter.getByTestId('table').filter({ has: waiter.locator(`a[href="${address}"]`) });
+    const tableName = (await table.getByRole('heading').textContent()) ?? '';
+    const kitchenTicket = kitchen.getByTestId('ticket').filter({ has: kitchen.getByRole('heading', { name: tableName, exact: true }) });
+    const barTicket = bar.getByTestId('ticket').filter({ has: bar.getByRole('heading', { name: tableName, exact: true }) });
 
     const visitor = await device(375);
     await visitor.goto(address);
@@ -55,8 +25,8 @@ test('journey: from the QR address to the paid tab', async ({ signIn, device, ca
     const pin = (await table.getByTestId('pin').textContent()) ?? '';
     expect(pin).toMatch(/^\d{4}$/);
 
-    const ana = new GuestDevice(visitor);
-    const caio = new GuestDevice(await device(375));
+    const ana = new GuestDevice(visitor, new Hand('touch'));
+    const caio = new GuestDevice(await device(375), new Hand('touch'));
     await ana.join(address, pin, 'Ana');
     await caio.join(address, pin, 'Caio');
 
@@ -68,29 +38,30 @@ test('journey: from the QR address to the paid tab', async ({ signIn, device, ca
     await expect(ana.page.getByTestId('total')).toHaveText('R$ 75,00');
     await camera.shoot(ana.page, 'ordered');
 
-    await expect(kitchen.getByTestId('ticket')).toHaveCount(1);
-    await expect(kitchen.getByTestId('ticket')).toContainText('1 Sanduíche de pernil');
-    await expect(kitchen.getByTestId('ticket')).not.toContainText('Chope');
-    await expect(bar.getByTestId('ticket')).toContainText('2 Chope');
-    await kitchen.getByRole('button', { name: 'Começar' }).click();
-    await ana.expectStatus('Sanduíche de pernil', 'preparando');
+    await expect(kitchenTicket).toHaveCount(1);
+    await expect(kitchenTicket).toContainText('1 Sanduíche de pernil');
+    await expect(kitchenTicket).not.toContainText('Chope');
+    await expect(barTicket).toContainText('2 Chope');
+    await kitchenTicket.getByRole('button', { name: 'Começar' }).click();
+    await expect(ana.item('Sanduíche de pernil').getByTestId('status')).toHaveText('preparando');
     await camera.shoot(kitchen, 'kitchen');
-    await kitchen.getByRole('button', { name: 'Pronto' }).click();
-    await expect(kitchen.getByText('Nenhum pedido esperando.')).toBeVisible();
-    await bar.getByRole('button', { name: 'Começar' }).click();
-    await bar.getByRole('button', { name: 'Pronto' }).click();
-    await caio.expectStatus('Chope', 'pronto');
+    await kitchenTicket.getByRole('button', { name: 'Pronto' }).click();
+    await expect(kitchenTicket).toHaveCount(0);
+    await barTicket.getByRole('button', { name: 'Começar' }).click();
+    await barTicket.getByRole('button', { name: 'Pronto' }).click();
+    await expect(caio.item('Chope').getByTestId('status')).toHaveText('pronto');
 
-    await expect(waiter.getByTestId('to-deliver')).toHaveCount(2);
+    await expect(waiter.getByTestId('to-deliver').filter({ hasText: `${tableName},` })).toHaveCount(2);
     await camera.shoot(waiter, 'floor-ready');
-    await waiter.getByRole('button', { name: 'Entregue: Sanduíche de pernil, Mesa 1' }).click();
-    await waiter.getByRole('button', { name: 'Entregue: Chope, Mesa 1' }).click();
-    await caio.expectStatus('Chope', 'entregue');
+    await waiter.getByRole('button', { name: `Entregue: Sanduíche de pernil, ${tableName}`, exact: true }).click();
+    await waiter.getByRole('button', { name: `Entregue: Chope, ${tableName}`, exact: true }).click();
+    await expect(caio.item('Chope').getByTestId('status')).toHaveText('entregue');
 
-    await caio.page.getByRole('button', { name: 'Pagar a mesa toda, R$ 75,00' }).click();
+    await caio.hand.mark(caio.stub('Caio').getByLabel('Levar o resto da mesa'));
+    await caio.pay('Caio', 'Pagar R$ 75,00');
     await expect(caio.page.getByText('Pagamento simulado: nada é cobrado de verdade.')).toBeVisible();
     await expect(caio.page.getByRole('img', { name: 'QR code do Pix simulado' })).toBeVisible();
-    await expect(ana.page.getByText('Outra pessoa da mesa está pagando.')).toBeVisible();
+    await expect(ana.item('Chope')).toContainText('Caio está pagando');
     await camera.shoot(caio.page, 'paying');
 
     const popup = caio.page.waitForEvent('popup');
