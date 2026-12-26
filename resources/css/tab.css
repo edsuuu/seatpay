@@ -167,7 +167,9 @@
     border-top: 3px dashed var(--ink);
 }
 
+/* O valor encolhe com o canhoto: dois lado a lado cabem em 375 px mesmo com milhar. */
 .stub {
+    container-type: inline-size;
     position: relative;
     display: grid;
     align-content: start;
@@ -192,7 +194,7 @@
 }
 
 .stub-amount {
-    font: 400 1.5rem / 1 var(--font-title);
+    font: 400 clamp(1.125rem, 14cqi, 1.5rem) / 1 var(--font-title);
     white-space: nowrap;
 }
 

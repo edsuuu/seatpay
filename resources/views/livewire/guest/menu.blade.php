@@ -1,6 +1,6 @@
 <section @class(['sheet', 'order', 'is-right', 'has-teeth']) aria-label="Pedir" wire:poll.4s.visible>
     <details class="menu" wire:ignore.self @if ($startsOpen) open @endif>
-        <summary data-focus="menu">{{ $canOrder ? 'Pedir' : 'Cardápio' }}</summary>
+        <summary data-focus="menu"><h2>{{ $canOrder ? 'Pedir' : 'Cardápio' }}</h2></summary>
         <div class="courses">
             @forelse ($categories as $category)
                 <section class="course" wire:key="category-{{ $category['id'] }}" aria-labelledby="category-{{ $category['id'] }}">

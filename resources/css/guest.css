@@ -91,6 +91,10 @@ body {
     font: 400 2rem / 1 var(--font-title);
 }
 
+.menu > summary h2 {
+    font: inherit;
+}
+
 .menu > summary::after,
 .dish > summary::after {
     content: "+";
@@ -105,6 +109,11 @@ body {
 .menu[open] > summary::after,
 .dish[open] > summary::after {
     content: "\2212";
+}
+
+.dish > summary::after {
+    grid-column: 3;
+    grid-row: 1;
 }
 
 .courses {
@@ -262,6 +271,11 @@ body {
     grid-column: 1 / -1;
 }
 
+.divide-form .button {
+    grid-column: 2;
+    grid-row: 2;
+}
+
 .stub .choice {
     font-size: 1rem;
     line-height: 1.15;
@@ -298,7 +312,7 @@ body {
 }
 
 .amount {
-    font: 400 3.5rem / 1 var(--font-title);
+    font: 400 clamp(2.25rem, 14vw, 3.25rem) / 1 var(--font-title);
     white-space: nowrap;
 }
 
@@ -315,11 +329,13 @@ body {
 
     .open-tab > * {
         grid-column: 1;
+        align-self: start;
     }
 
     .open-tab > .is-right {
         grid-column: 2;
         grid-row: 1 / span 2;
+        align-self: stretch;
         border-left: 3px dashed var(--rule);
     }
 
@@ -349,6 +365,11 @@ body {
     .open-tab.is-pair {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         max-width: 48.75rem;
+    }
+
+    .open-tab.is-pair > .sheet {
+        grid-row: 1 / span 2;
+        align-self: stretch;
     }
 
     .guest:has(.is-centered) {
