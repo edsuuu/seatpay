@@ -14,8 +14,6 @@ use Throwable;
 
 final readonly class SessionLock
 {
-    public function __construct(private BillService $billService) {}
-
     /**
      * Única porta para mudar o dinheiro de uma comanda. O UPDATE é a primeira instrução da transação: no
      * PostgreSQL e no MySQL ele trava a linha até o commit, e no SQLite a transação é IMMEDIATE. Nada de
@@ -48,19 +46,38 @@ final readonly class SessionLock
         });
     }
 
+    /**
+     * Só para o estorno da aprovação tardia, que não mexe em item: trava a comanda aberta ou fechada e nunca a
+     * fecha nem reabre.
+     *
+     * @template TResult
+     *
+     * @param  Closure(): TResult  $work
+     * @return TResult
+     *
+     * @throws Throwable
+     */
+    public function runEvenIfClosed(int $sessionId, Closure $work): mixed
+    {
+        return DB::transaction(function () use ($sessionId, $work): mixed {
+            TableSession::query()->whereKey($sessionId)->increment('bill_version');
+
+            return $work();
+        });
+    }
+
+    /**
+     * O BillService é buscado aqui, e não no construtor, porque ele também usa esta trava.
+     */
     private function closeIfSettled(TableSession $session): void
     {
-        $summary = $this->billService->summary($session);
-        if (! $summary->isSettled()) {
+        if ($session->status !== SessionStatusEnum::Open) {
             return;
         }
 
-        $session->update([
-            'status' => SessionStatusEnum::Closed,
-            'open_table_id' => null,
-            'closed_at' => now(),
-            'total_cents' => $summary->totalCents,
-            'paid_cents' => $summary->paidCents,
-        ]);
+        $summary = app(BillService::class)->summary($session);
+        if ($summary->isSettled()) {
+            $session->close($summary);
+        }
     }
 }

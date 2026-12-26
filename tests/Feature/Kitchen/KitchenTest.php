@@ -59,3 +59,18 @@ test('what is ready shows up for the waiter, who marks it as delivered', functio
         ->call('deliver', $this->order->id, 2)
         ->assertDontSee('Caipirinha');
 });
+
+test('a station marks as sold out only what it makes', function (): void {
+    $kitchen = app(KitchenService::class);
+    $bar = House::station('bar');
+    $fries = House::item('Batata frita');
+    House::item('Caipirinha')->update(['station_id' => House::station('kitchen')->id]);
+
+    expect($kitchen->setAvailability($fries->id, $bar->id, false))->toBeFalse()
+        ->and($kitchen->setAvailability(House::item('Caipirinha')->id, $bar->id, false))->toBeFalse()
+        ->and(House::item('Caipirinha')->is_available)->toBeTrue()
+        ->and($kitchen->setAvailability($fries->id, House::station('kitchen')->id, false))->toBeTrue()
+        ->and($kitchen->setAvailability($fries->id, House::station('kitchen')->id, false))->toBeFalse()
+        ->and($fries->refresh()->is_available)->toBeFalse()
+        ->and($kitchen->setAvailability($fries->id, House::station('kitchen')->id, true))->toBeTrue();
+});

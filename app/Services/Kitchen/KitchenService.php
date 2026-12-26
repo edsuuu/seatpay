@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Kitchen;
 
 use App\Domain\ItemStatusEnum;
+use App\Models\MenuItem;
 use App\Models\OrderItem;
 use App\Models\Station;
 use App\Models\User;
@@ -44,6 +45,22 @@ final readonly class KitchenService
     public function deliver(int $orderId, int $line): bool
     {
         return $this->move(OrderItem::query()->where('order_id', $orderId)->where('line', $line), ItemStatusEnum::Delivered);
+    }
+
+    /**
+     * Esgotado ou de volta ao cardápio. Só mexe em item da estação de quem age: a do item ou, sem ela, a da categoria.
+     */
+    public function setAvailability(int $menuItemId, int $stationId, bool $isAvailable): bool
+    {
+        return MenuItem::query()
+            ->whereKey($menuItemId)
+            ->where('is_available', ! $isAvailable)
+            ->where(fn (Builder $query): Builder => $query
+                ->where('station_id', $stationId)
+                ->orWhere(fn (Builder $query): Builder => $query
+                    ->whereNull('station_id')
+                    ->whereHas('category', fn (Builder $query): Builder => $query->where('station_id', $stationId))))
+            ->update(['is_available' => $isAvailable]) > 0;
     }
 
     /**
