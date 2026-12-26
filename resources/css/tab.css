@@ -1,0 +1,90 @@
+/* A comanda: tira de papel com furo no alto e serrilha no pé. */
+.tab {
+    position: relative;
+    width: 100%;
+    padding: 40px 20px 28px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-bottom: 8px dotted var(--rule);
+    box-shadow: 0 6px 10px -6px rgb(0 0 0 / .45);
+}
+
+.tab::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--rule);
+}
+
+.tab-title {
+    font: 400 clamp(32px, 11vw, 56px) / 1 var(--font-title);
+    overflow-wrap: anywhere;
+}
+
+.lines {
+    border-top: 2px solid var(--ink);
+}
+
+.line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--rule);
+}
+
+.line-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.line-name small {
+    display: block;
+    color: var(--ink-soft);
+}
+
+.line-price {
+    white-space: nowrap;
+}
+
+.line-name .status,
+.line-name .problem {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.mark {
+    min-width: 28px;
+    text-align: center;
+    font: 400 18px / 1 var(--font-title);
+    text-decoration: none;
+}
+
+.stub {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 3px dashed var(--ink);
+}
+
+.stamp {
+    width: fit-content;
+    margin: 16px auto;
+    padding: 6px 18px;
+    border: 4px solid var(--accent);
+    color: var(--accent);
+    font: 400 36px / 1 var(--font-title);
+    text-transform: uppercase;
+    transform: rotate(-6deg);
+}
+
+.stamp-small {
+    margin: 0;
+    padding: 4px 10px;
+    border-width: 2px;
+    font-size: 18px;
+}

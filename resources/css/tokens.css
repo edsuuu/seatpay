@@ -1,0 +1,22 @@
+/* Tokens da ficha seatpay: papel, tinta e vermelho-tomate, nos dois temas. */
+:root {
+    --paper: #FFF6D6;
+    --ink: #1F1A14;
+    --ink-soft: #5A5142;
+    --accent: #BF311C;
+    --on-accent: #FFFFFF;
+    --rule: #D9CFA8;
+    --font-title: "Alfa Slab One", Rockwell, "Roboto Slab", serif;
+    --font-text: "Courier Prime", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #1C1512;
+        --ink: #F6EEDD;
+        --ink-soft: #B9AE9A;
+        --accent: #FF7A61;
+        --on-accent: #2A0D07;
+        --rule: #3B302A;
+    }
+}

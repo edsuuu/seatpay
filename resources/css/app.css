@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./tab.css";
+
+@layer base {
+    body {
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 18px / 1.4 var(--font-text);
+    }
+
+    h2 {
+        margin: 20px 0 8px;
+        font: 400 24px / 1.1 var(--font-title);
+    }
+
+    small {
+        font-size: 16px;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    fieldset {
+        margin: 8px 0;
+    }
+}
+
+@layer components {
+    .guest {
+        display: grid;
+        justify-items: center;
+        min-height: 100dvh;
+        align-content: start;
+    }
+
+    .guest > * {
+        max-width: 390px;
+    }
+
+    @media (min-width: 480px) {
+        .guest {
+            padding: 32px 16px;
+            background: var(--accent);
+        }
+    }
+
+    .post {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 16px;
+        border-bottom: 2px solid var(--ink);
+    }
+
+    .post h1 {
+        font: 400 28px / 1 var(--font-title);
+    }
+
+    .staff {
+        padding: 16px;
+    }
+
+    .staff .tab-title {
+        font-size: 32px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+        gap: 20px;
+    }
+
+    .rail {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 8px 4px 20px;
+        overflow-x: auto;
+        border-top: 6px solid var(--ink);
+    }
+
+    .ticket {
+        flex: 0 0 min(100%, 340px);
+        font-size: 22px;
+    }
+
+    .station-name {
+        margin-top: 0;
+    }
+
+    .soft {
+        color: var(--ink-soft);
+    }
+
+    .late,
+    .notice {
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    .form,
+    .dish,
+    .cart {
+        display: grid;
+        gap: 14px;
+        margin-top: 16px;
+    }
+
+    .dish .line {
+        border: 0;
+        padding: 0;
+    }
+
+    .dish {
+        gap: 8px;
+        padding-bottom: 16px;
+        border-bottom: 1px dashed var(--rule);
+    }
+
+    .dish-foot {
+        display: grid;
+        grid-template-columns: 88px 1fr;
+        gap: 8px 12px;
+    }
+
+    .dish-foot .button {
+        grid-column: 1 / -1;
+    }
+
+    .field {
+        display: grid;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .field input {
+        width: 100%;
+        min-height: 48px;
+        padding: 8px 12px;
+        border: 2px solid var(--ink-soft);
+        background: transparent;
+        color: inherit;
+    }
+
+    .choice {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+    }
+
+    .choice input {
+        width: 22px;
+        height: 22px;
+        accent-color: var(--accent);
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 8px 16px;
+        border: 2px solid var(--ink);
+        color: var(--ink);
+        font-weight: 700;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .button-main {
+        width: 100%;
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .button:disabled {
+        opacity: .6;
+        cursor: progress;
+    }
+
+    summary {
+        min-height: 48px;
+        margin-top: 24px;
+        padding-top: 10px;
+        font: 400 24px / 1.1 var(--font-title);
+        cursor: pointer;
+    }
+
+    .totals div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0;
+    }
+
+    .totals {
+        margin: 12px 0;
+    }
+
+    .qr {
+        width: 240px;
+        max-width: 100%;
+        margin: 12px auto;
+        background: #FFFFFF;
+    }
+
+    .qr svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .amount {
+        margin: 12px 0;
+        font: 400 40px / 1 var(--font-title);
+    }
+
+}
