@@ -1,12 +1,15 @@
+import { Environment } from './support/environment';
 import type { Way } from './support/hand';
 import { Salon } from './support/salon';
+import { StationScreen } from './support/station';
 import { expect, test } from './support/test';
 
 for (const way of ['touch', 'keyboard'] as Way[]) {
     test(`guest orders with options and follows the item, by ${way}`, async ({ signIn, device }) => {
         const waiter = await signIn('garcom@seatpay.test');
-        const kitchen = await signIn('cozinha@seatpay.test');
-        const [ana] = await new Salon(waiter, device).seat(['Ana'], way);
+        const kitchen = new StationScreen(await signIn('cozinha@seatpay.test'));
+        const salon = new Salon(waiter, device);
+        const [ana] = await salon.seat(['Ana'], way);
         await expect(ana.page.locator('details.menu')).toHaveAttribute('open');
 
         await ana.choose('Sanduíche de pernil', ['Ciabatta', 'Queijo'], 2, 'Bem passado');
@@ -25,17 +28,15 @@ for (const way of ['touch', 'keyboard'] as Way[]) {
         await expect(ana.item('Sanduíche de pernil').getByTestId('status')).toHaveText('recebido');
         await expect(ana.stub('Ana').getByTestId('stub-amount')).toHaveText('R$ 39,00');
 
-        const ticket = kitchen.getByTestId('ticket').filter({ hasText: 'Ciabatta' }).last();
-        await ticket.getByRole('button', { name: 'Começar' }).click();
+        await kitchen.start(salon.tableName);
         await expect(ana.item('Sanduíche de pernil').getByTestId('status')).toHaveText('preparando', { timeout: 6_000 });
-        await ticket.getByRole('button', { name: 'Pronto' }).click();
+        await kitchen.finish(salon.tableName);
         await expect(ana.item('Sanduíche de pernil').getByTestId('status')).toHaveText('pronto', { timeout: 6_000 });
     });
 }
 
-test('without JavaScript the menu can still be read', async ({ signIn, browser }) => {
-    const waiter = await signIn('garcom@seatpay.test');
-    const address = (await waiter.getByRole('link', { name: 'Endereço do QR' }).first().getAttribute('href')) ?? '';
+test('without JavaScript the menu can still be read', async ({ browser }) => {
+    const address = new Environment(process.env.E2E_PORT ?? '4362').scene('freeTable').path;
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 900 } });
     const page = await context.newPage();
     await page.goto(address);

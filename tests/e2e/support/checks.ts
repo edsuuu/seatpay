@@ -21,6 +21,13 @@ export class Checks {
                 found.push(`page scrolls sideways: ${document.documentElement.scrollWidth} > ${width}`);
             }
 
+            for (const rail of document.querySelectorAll('.rail')) {
+                const box = rail.getBoundingClientRect();
+                if (box.left < -1 || box.right > width + 1) {
+                    found.push(`rail wider than the page: ${name(rail)}`);
+                }
+            }
+
             const texts: { element: Element; box: DOMRect }[] = [];
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
@@ -34,7 +41,7 @@ export class Checks {
                     if (box.width < 1 || box.height < 1) {
                         continue;
                     }
-                    if (box.left < -1 || box.right > width + 1) {
+                    if ((box.left < -1 || box.right > width + 1) && element.closest('.rail') === null) {
                         found.push(`text cut by the page edge: ${name(element)}`);
                     }
                     if (element.closest('.send') === null) {
@@ -55,7 +62,7 @@ export class Checks {
 
             for (const element of document.querySelectorAll('body *')) {
                 const style = getComputedStyle(element);
-                if (isShown(element) && style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1 && !element.matches('input, main, svg, svg *')) {
+                if (isShown(element) && style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1 && !element.matches('input, select, main, svg, svg *, .rail')) {
                     found.push(`content cut by its box: ${name(element)}`);
                 }
             }

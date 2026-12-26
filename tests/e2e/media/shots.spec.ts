@@ -1,12 +1,8 @@
 import { join } from 'node:path';
-import auth from '../screens/auth.json' with { type: 'json' };
-import guest from '../screens/guest.json' with { type: 'json' };
-import simulator from '../screens/simulator.json' with { type: 'json' };
 import { Matrix } from '../support/matrix';
-import { type Screen, Stage } from '../support/stage';
+import { groups } from '../support/screens';
+import { Stage } from '../support/stage';
 import { test } from '../support/test';
-
-const groups: Record<string, Screen[]> = { guest, auth, simulator };
 
 for (const [group, screens] of Object.entries(groups)) {
     for (const screen of screens) {

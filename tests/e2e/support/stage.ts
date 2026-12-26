@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { Door } from './door';
 import { Environment } from './environment';
 import type { Watcher } from './watcher';
 
@@ -15,9 +16,12 @@ export class Stage {
     }
 
     async open(page: Page, scene: string): Promise<void> {
-        const { path, cookie } = this.environment.scene(scene);
+        const { path, cookie, staff } = this.environment.scene(scene);
         if (cookie !== null) {
             await page.context().addCookies([{ name: 'seatpay_guest', value: encodeURIComponent(cookie), url: `http://127.0.0.1:${this.environment.port}` }]);
+        }
+        if (staff !== undefined) {
+            await new Door(page).enter(staff);
         }
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);

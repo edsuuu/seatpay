@@ -2,6 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export type Scene = { path: string; cookie: string | null; staff?: string; table: string };
+
 export class Environment {
     readonly root = fileURLToPath(new URL('../../../', import.meta.url));
     readonly port: string;
@@ -12,10 +14,10 @@ export class Environment {
         this.database = join(this.root, `storage/framework/testing/e2e-${port}.sqlite`);
     }
 
-    scene(name: string): { path: string; cookie: string | null } {
+    scene(name: string): Scene {
         const output = execFileSync('php', ['tests/e2e/support/scene.php', name], { cwd: this.root, env: this.variables(), encoding: 'utf8' });
 
-        return JSON.parse(output) as { path: string; cookie: string | null };
+        return JSON.parse(output) as Scene;
     }
 
     variables(): NodeJS.ProcessEnv {

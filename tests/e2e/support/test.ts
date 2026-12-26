@@ -1,5 +1,6 @@
 import { type BrowserContext, expect, type Page, test as base } from '@playwright/test';
 import { Camera } from './camera';
+import { Door } from './door';
 import { Watcher } from './watcher';
 
 type Fixtures = {
@@ -8,8 +9,6 @@ type Fixtures = {
     device: (width: number) => Promise<Page>;
     signIn: (email: string) => Promise<Page>;
 };
-
-export const SAMPLE_PASSWORD = 'boteco-de-teste';
 
 export const test = base.extend<Fixtures>({
     watcher: async ({}, use) => {
@@ -35,11 +34,7 @@ export const test = base.extend<Fixtures>({
     signIn: async ({ device }, use) => {
         await use(async (email) => {
             const page = await device(1024);
-            await page.goto('/entrar');
-            await page.getByLabel('E-mail').fill(email);
-            await page.getByLabel('Senha').fill(SAMPLE_PASSWORD);
-            await page.getByRole('button', { name: 'Entrar' }).click();
-            await expect(page.getByRole('button', { name: 'Sair' })).toBeVisible();
+            await new Door(page).enter(email);
 
             return page;
         });

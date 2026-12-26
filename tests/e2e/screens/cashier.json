@@ -1,0 +1,16 @@
+[
+    {"name": "empty", "scene": "emptyCashier"},
+    {"name": "sessions", "scene": "cashierSessions"},
+    {"name": "forty-sessions", "scene": "cashierOfForty"},
+    {"name": "detail", "scene": "cashierDetail"},
+    {"name": "refund-reason", "scene": "cashierDetail", "steps": [{"open": "Estornar"}]},
+    {"name": "split", "scene": "cashierSplit"},
+    {"name": "refunding", "scene": "cashierRefund"},
+    {"name": "long-text", "scene": "cashierLong"},
+    {"name": "paid", "scene": "cashierPaid"},
+    {"name": "closing-empty", "scene": "emptyClosing"},
+    {"name": "closing-blocked", "scene": "closingBlocked"},
+    {"name": "closing-ready", "scene": "closingReady"},
+    {"name": "reports-empty", "scene": "emptyReports"},
+    {"name": "reports", "scene": "reports"}
+]
