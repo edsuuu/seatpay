@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>seatpay: checklist de teste</title>
+<style>
+    @font-face { font-family: "Courier Prime"; src: url("../public/fonts/courier-prime-400.woff2"); }
+    @font-face { font-family: "Courier Prime"; font-weight: 700; src: url("../public/fonts/courier-prime-700.woff2"); }
+    body { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; font: 1.0625rem/1.5 "Courier Prime", monospace; }
+    section { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem 2rem; margin-top: 2.5rem; }
+    h2 { grid-column: 1 / -1; margin: 0; border-bottom: 3px solid; }
+    fieldset { margin: 0; padding: 0; border: 0; }
+    legend { font-weight: 700; }
+    label { display: flex; gap: .75rem; min-height: 44px; padding: .5rem 0; border-bottom: 1px dashed; overflow-wrap: anywhere; }
+    input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; }
+    label:has(:checked) span { opacity: .75; }
+    a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>seatpay: checklist de teste</h1>
+<p>Para uma pessoa conferir à mão, depois de instalar pelo <a href="../README.md">README</a>: um caso feliz, um de falha e um de borda para cada critério de <a href="objetivo.md">objetivo.md</a>. As marcas ficam só neste navegador. O resultado do que as máquinas conferiram está em <a href="validacao.md">validacao.md</a>.</p>
+<section>
+<h2>Cliente no celular</h2>
+<fieldset>
+<legend>Critério 1</legend>
+<label><input type="checkbox" id="c1-0"> <span><b>Feliz.</b> Endereço do QR numa janela anônima mostra a comanda da mesa e o cardápio, sem login.</span></label>
+<label><input type="checkbox" id="c1-1"> <span><b>Falha.</b> Endereço com uma letra trocada não abre mesa nenhuma.</span></label>
+<label><input type="checkbox" id="c1-2"> <span><b>Borda.</b> Em 320 px nada rola de lado, e o item esgotado aparece riscado.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 2</legend>
+<label><input type="checkbox" id="c2-0"> <span><b>Feliz.</b> Com a mesa livre dá para ler o cardápio.</span></label>
+<label><input type="checkbox" id="c2-1"> <span><b>Falha.</b> A tela manda chamar o garçom e não oferece o envio.</span></label>
+<label><input type="checkbox" id="c2-2"> <span><b>Borda.</b> O garçom abre a mesa com a página já aberta no celular: a entrada aparece sem recarregar.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 3</legend>
+<label><input type="checkbox" id="c3-0"> <span><b>Feliz.</b> Código certo e apelido entram.</span></label>
+<label><input type="checkbox" id="c3-1"> <span><b>Falha.</b> Código errado não entra. Apelido repetido é recusado.</span></label>
+<label><input type="checkbox" id="c3-2"> <span><b>Borda.</b> Oito erros travam a entrada até o garçom gerar outro código.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 4</legend>
+<label><input type="checkbox" id="c4-0"> <span><b>Feliz.</b> Cada celular mostra só a própria comanda.</span></label>
+<label><input type="checkbox" id="c4-1"> <span><b>Falha.</b> Copiar o endereço de um pagamento da outra mesa não abre nada.</span></label>
+<label><input type="checkbox" id="c4-2"> <span><b>Borda.</b> Aparelho removido pelo garçom não pede mais.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 5</legend>
+<label><input type="checkbox" id="c5-0"> <span><b>Feliz.</b> Escolher opções muda o preço no botão.</span></label>
+<label><input type="checkbox" id="c5-1"> <span><b>Falha.</b> Item com grupo obrigatório sem escolha não vai para a comanda.</span></label>
+<label><input type="checkbox" id="c5-2"> <span><b>Borda.</b> Não dá para marcar mais extras que o máximo do grupo.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 6</legend>
+<label><input type="checkbox" id="c6-0"> <span><b>Feliz.</b> Enviar cria uma linha por unidade.</span></label>
+<label><input type="checkbox" id="c6-1"> <span><b>Falha.</b> Dois toques rápidos em Enviar criam um pedido só.</span></label>
+<label><input type="checkbox" id="c6-2"> <span><b>Borda.</b> Pôr um item logo depois de enviar não traz de volta o que já foi.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 7</legend>
+<label><input type="checkbox" id="c7-0"> <span><b>Feliz.</b> Item esgotado aparece marcado.</span></label>
+<label><input type="checkbox" id="c7-1"> <span><b>Falha.</b> Esgotar um item que já está no carrinho de alguém: o envio é recusado e diz qual é.</span></label>
+<label><input type="checkbox" id="c7-2"> <span><b>Borda.</b> Tirado o esgotado, o resto do carrinho segue e pode ser enviado.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 8</legend>
+<label><input type="checkbox" id="c8-0"> <span><b>Feliz.</b> Começar e Pronto na cozinha mudam o carimbo no celular em até 5 s.</span></label>
+<label><input type="checkbox" id="c8-1"> <span><b>Falha.</b> Item cancelado aparece como cancelado e sai da soma.</span></label>
+<label><input type="checkbox" id="c8-2"> <span><b>Borda.</b> Duas pessoas com a mesma inicial continuam distinguíveis pelo apelido no canhoto.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 9</legend>
+<label><input type="checkbox" id="c9-0"> <span><b>Feliz.</b> Total, pago, em andamento e falta batem com os itens.</span></label>
+<label><input type="checkbox" id="c9-1"> <span><b>Falha.</b> Com um Pix aberto, o valor sai da falta e vai para em andamento.</span></label>
+<label><input type="checkbox" id="c9-2"> <span><b>Borda.</b> Item lançado pelo garçom aparece no canhoto da mesa, sem dono.</span></label>
+</fieldset>
+</section>
+<section>
+<h2>Pagamento e divisão</h2>
+<fieldset>
+<legend>Critério 10</legend>
+<label><input type="checkbox" id="c10-0"> <span><b>Feliz.</b> Pagar a mesa toda fecha a comanda com o carimbo pago, e a mesa volta a livre.</span></label>
+<label><input type="checkbox" id="c10-1"> <span><b>Falha.</b> Recusar no simulador deixa tudo em aberto de novo.</span></label>
+<label><input type="checkbox" id="c10-2"> <span><b>Borda.</b> Quem não pagou vê a comanda fechar também.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 11</legend>
+<label><input type="checkbox" id="c11-0"> <span><b>Feliz.</b> Tocar num item sem dono passa ele para o seu canhoto.</span></label>
+<label><input type="checkbox" id="c11-1"> <span><b>Falha.</b> Item pago ou em pagamento não troca de dono.</span></label>
+<label><input type="checkbox" id="c11-2"> <span><b>Borda.</b> Dois celulares tocam em Pagar para o mesmo canhoto: só um pagamento nasce.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 12</legend>
+<label><input type="checkbox" id="c12-0"> <span><b>Feliz.</b> R$ 100,00 em 3 dá 33,34, 33,33 e 33,33.</span></label>
+<label><input type="checkbox" id="c12-1"> <span><b>Falha.</b> Dividir em 1 ou em 21 não é aceito.</span></label>
+<label><input type="checkbox" id="c12-2"> <span><b>Borda.</b> Desfazer a divisão só é possível sem parte paga ou em pagamento.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 13</legend>
+<label><input type="checkbox" id="c13-0"> <span><b>Feliz.</b> <code>composer race</code> termina em zero.</span></label>
+<label><input type="checkbox" id="c13-1"> <span><b>Falha.</b> Se terminar diferente de zero, guarde a saída: não junte a mudança.</span></label>
+<label><input type="checkbox" id="c13-2"> <span><b>Borda.</b> Rodar duas vezes seguidas dá o mesmo resultado.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 14</legend>
+<label><input type="checkbox" id="c14-0"> <span><b>Feliz.</b> A corrida inteira passa em SQLite, e no CI em PostgreSQL e MySQL.</span></label>
+<label><input type="checkbox" id="c14-1"> <span><b>Falha.</b> Nenhuma linha da saída fala em pago maior que o total.</span></label>
+<label><input type="checkbox" id="c14-2"> <span><b>Borda.</b> No Mac com Apple Silicon, <code>composer race:pg</code> também passa e fecha o PostgreSQL que abriu.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 15</legend>
+<label><input type="checkbox" id="c15-0"> <span><b>Feliz.</b> A contraprova aparece na lista da corrida e passa.</span></label>
+<label><input type="checkbox" id="c15-1"> <span><b>Falha.</b> Ela passa justamente porque o código sem trava erra.</span></label>
+<label><input type="checkbox" id="c15-2"> <span><b>Borda.</b> Trocar a trava por leitura e gravação faz a corrida falhar.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 16</legend>
+<label><input type="checkbox" id="c16-0"> <span><b>Feliz.</b> Pedir sobremesa enquanto alguém paga a mesa toda mantém a comanda aberta.</span></label>
+<label><input type="checkbox" id="c16-1"> <span><b>Falha.</b> A comanda não ganha o carimbo pago.</span></label>
+<label><input type="checkbox" id="c16-2"> <span><b>Borda.</b> A tela de quem pagou mostra o que ainda falta.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 17</legend>
+<label><input type="checkbox" id="c17-0"> <span><b>Feliz.</b> Aprovar no simulador muda a tela do celular sozinha.</span></label>
+<label><input type="checkbox" id="c17-1"> <span><b>Falha.</b> Aviso com assinatura errada recebe 401 (<code>vendor/bin/pest tests/Feature/Payments</code>).</span></label>
+<label><input type="checkbox" id="c17-2"> <span><b>Borda.</b> Tocar em Pagar de novo no simulador depois de aprovado não muda nada.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 18</legend>
+<label><input type="checkbox" id="c18-0"> <span><b>Feliz.</b> Cancelar o Pix solta o canhoto para outra pessoa.</span></label>
+<label><input type="checkbox" id="c18-1"> <span><b>Falha.</b> Outro cliente não consegue cancelar o Pix de quem iniciou.</span></label>
+<label><input type="checkbox" id="c18-2"> <span><b>Borda.</b> O caixa cancela um Pix parado no celular de alguém.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 19</legend>
+<label><input type="checkbox" id="c19-0"> <span><b>Feliz.</b> O teste da resposta perdida passa em <code>tests/Feature/Payments</code>.</span></label>
+<label><input type="checkbox" id="c19-1"> <span><b>Falha.</b> Não nasce uma segunda cobrança.</span></label>
+<label><input type="checkbox" id="c19-2"> <span><b>Borda.</b> Pagar de novo depois da queda usa a cobrança que já existia.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 20</legend>
+<label><input type="checkbox" id="c20-0"> <span><b>Feliz.</b> Aprovação tardia vira estorno sozinha.</span></label>
+<label><input type="checkbox" id="c20-1"> <span><b>Falha.</b> Com o provedor fora do ar, o estorno continua pendente.</span></label>
+<label><input type="checkbox" id="c20-2"> <span><b>Borda.</b> <code>php artisan seatpay:reconcile</code> repete o estorno pendente.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 21</legend>
+<label><input type="checkbox" id="c21-0"> <span><b>Feliz.</b> Todo valor na tela tem duas casas.</span></label>
+<label><input type="checkbox" id="c21-1"> <span><b>Falha.</b> A gerência não consegue salvar item com preço zero ou negativo.</span></label>
+<label><input type="checkbox" id="c21-2"> <span><b>Borda.</b> O teste de arquitetura recusa <code>float</code> no dinheiro.</span></label>
+</fieldset>
+</section>
+<section>
+<h2>Cozinha, bar e salão</h2>
+<fieldset>
+<legend>Critério 22</legend>
+<label><input type="checkbox" id="c22-0"> <span><b>Feliz.</b> Pedido com prato e bebida aparece dividido entre cozinha e bar.</span></label>
+<label><input type="checkbox" id="c22-1"> <span><b>Falha.</b> A cozinha não vê a bebida.</span></label>
+<label><input type="checkbox" id="c22-2"> <span><b>Borda.</b> Observação comprida cabe na comanda do trilho.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 23</legend>
+<label><input type="checkbox" id="c23-0"> <span><b>Feliz.</b> Pronto na cozinha faz o item aparecer em Para levar.</span></label>
+<label><input type="checkbox" id="c23-1"> <span><b>Falha.</b> O bar não tem como mexer na linha da cozinha.</span></label>
+<label><input type="checkbox" id="c23-2"> <span><b>Borda.</b> Dois toques em Pronto, ou duas telas abertas, mudam uma vez só.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 24</legend>
+<label><input type="checkbox" id="c24-0"> <span><b>Feliz.</b> Esgotar na estação risca o item no celular em até 5 s.</span></label>
+<label><input type="checkbox" id="c24-1"> <span><b>Falha.</b> A cozinha só esgota item da cozinha.</span></label>
+<label><input type="checkbox" id="c24-2"> <span><b>Borda.</b> Voltar o item desfaz a marca no celular.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 25</legend>
+<label><input type="checkbox" id="c25-0"> <span><b>Feliz.</b> Abrir mesa mostra o código, e gerar outro troca o número.</span></label>
+<label><input type="checkbox" id="c25-1"> <span><b>Falha.</b> Cancelar item pede motivo, e item pago não cancela.</span></label>
+<label><input type="checkbox" id="c25-2"> <span><b>Borda.</b> Dois garçons abrem a mesma mesa ao mesmo tempo: existe uma comanda só.</span></label>
+</fieldset>
+</section>
+<section>
+<h2>Caixa e fechamento</h2>
+<fieldset>
+<legend>Critério 26</legend>
+<label><input type="checkbox" id="c26-0"> <span><b>Feliz.</b> Receber em dinheiro ou maquininha baixa a falta.</span></label>
+<label><input type="checkbox" id="c26-1"> <span><b>Falha.</b> Estorno fica em andamento até confirmar, e a comanda não fecha enquanto isso.</span></label>
+<label><input type="checkbox" id="c26-2"> <span><b>Borda.</b> Dois caixas estornam o mesmo pagamento: sai um estorno só.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 27</legend>
+<label><input type="checkbox" id="c27-0"> <span><b>Feliz.</b> Cancelar item livre baixa o total.</span></label>
+<label><input type="checkbox" id="c27-1"> <span><b>Falha.</b> Item pago ou em pagamento é recusado com o motivo.</span></label>
+<label><input type="checkbox" id="c27-2"> <span><b>Borda.</b> Cancelar um item dentro de uma divisão recalcula as partes em aberto.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 28</legend>
+<label><input type="checkbox" id="c28-0"> <span><b>Feliz.</b> Fechar o dia gera a fita e o CSV, e as somas batem.</span></label>
+<label><input type="checkbox" id="c28-1"> <span><b>Falha.</b> Com mesa aberta, a tela diz qual é e não fecha.</span></label>
+<label><input type="checkbox" id="c28-2"> <span><b>Borda.</b> Apelido que começa com <code>=</code> sai no CSV com apóstrofo na frente.</span></label>
+</fieldset>
+</section>
+<section>
+<h2>Gerência e acesso</h2>
+<fieldset>
+<legend>Critério 29</legend>
+<label><input type="checkbox" id="c29-0"> <span><b>Feliz.</b> Criar, editar e arquivar mesa, item, opção, estação e pessoa.</span></label>
+<label><input type="checkbox" id="c29-1"> <span><b>Falha.</b> E-mail repetido na equipe é recusado.</span></label>
+<label><input type="checkbox" id="c29-2"> <span><b>Borda.</b> Trocar o QR de uma mesa faz o endereço antigo parar de abrir.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 30</legend>
+<label><input type="checkbox" id="c30-0"> <span><b>Feliz.</b> Cada pessoa cai na tela do próprio posto.</span></label>
+<label><input type="checkbox" id="c30-1"> <span><b>Falha.</b> O garçom que digita o endereço do caixa é recusado.</span></label>
+<label><input type="checkbox" id="c30-2"> <span><b>Borda.</b> Pessoa desativada com a tela aberta cai no login no toque seguinte.</span></label>
+</fieldset>
+</section>
+<section>
+<h2>Qualidade</h2>
+<fieldset>
+<legend>Critério 31</legend>
+<label><input type="checkbox" id="c31-0"> <span><b>Feliz.</b> Apelido <code>&lt;b&gt;Ana&lt;/b&gt;</code> aparece como texto na cozinha, no salão e no caixa.</span></label>
+<label><input type="checkbox" id="c31-1"> <span><b>Falha.</b> O console não mostra violação de CSP.</span></label>
+<label><input type="checkbox" id="c31-2"> <span><b>Borda.</b> O mesmo vale para a observação do item.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 32</legend>
+<label><input type="checkbox" id="c32-0"> <span><b>Feliz.</b> As telas funcionam em 375 e em 1440 px, claro e escuro.</span></label>
+<label><input type="checkbox" id="c32-1"> <span><b>Falha.</b> Nenhuma tela rola de lado, fora o trilho da cozinha dentro da área dele.</span></label>
+<label><input type="checkbox" id="c32-2"> <span><b>Borda.</b> Dá para pedir e pagar só com o teclado, com o foco sempre visível.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 33</legend>
+<label><input type="checkbox" id="c33-0"> <span><b>Feliz.</b> A faixa de pagamento simulado aparece no canhoto em pagamento e no recibo.</span></label>
+<label><input type="checkbox" id="c33-1"> <span><b>Falha.</b> Com <code>APP_ENV=production</code> e sem <code>SEATPAY_DEMO=true</code>, o sistema não sobe e diz por quê.</span></label>
+<label><input type="checkbox" id="c33-2"> <span><b>Borda.</b> Com <code>SEATPAY_DEMO=true</code> ele sobe.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 34</legend>
+<label><input type="checkbox" id="c34-0"> <span><b>Feliz.</b> Seguir só o README numa pasta limpa leva até o fechamento do dia.</span></label>
+<label><input type="checkbox" id="c34-1"> <span><b>Falha.</b> Rodar <code>seatpay:demo</code> numa base com dados é recusado.</span></label>
+<label><input type="checkbox" id="c34-2"> <span><b>Borda.</b> Rodar <code>composer setup</code> de novo não apaga nada.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 35</legend>
+<label><input type="checkbox" id="c35-0"> <span><b>Feliz.</b> <code>composer check</code>, <code>race</code> e <code>release</code> terminam em zero.</span></label>
+<label><input type="checkbox" id="c35-1"> <span><b>Falha.</b> A execução do CI está verde em todos os jobs.</span></label>
+<label><input type="checkbox" id="c35-2"> <span><b>Borda.</b> <code>composer leftovers</code> não acha nada aberto.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 36</legend>
+<label><input type="checkbox" id="c36-0"> <span><b>Feliz.</b> Licença, NOTICE, guias e modelos de issue existem e os links abrem.</span></label>
+<label><input type="checkbox" id="c36-1"> <span><b>Falha.</b> Nenhum arquivo traz caminho pessoal, e-mail ou segredo.</span></label>
+<label><input type="checkbox" id="c36-2"> <span><b>Borda.</b> O README em inglês diz que o pagamento é simulado.</span></label>
+</fieldset>
+<fieldset>
+<legend>Critério 37</legend>
+<label><input type="checkbox" id="c37-0"> <span><b>Feliz.</b> A primeira dobra da página é uma comanda só, com o pé rasgado em dois canhotos.</span></label>
+<label><input type="checkbox" id="c37-1"> <span><b>Falha.</b> Sem JavaScript tudo continua legível.</span></label>
+<label><input type="checkbox" id="c37-2"> <span><b>Borda.</b> Com movimento reduzido o canhoto já aparece rasgado, sem botões.</span></label>
+</fieldset>
+</section>
+<section>
+<h2>Só com aparelho de verdade</h2>
+<fieldset>
+<legend>Celular</legend>
+<label><input type="checkbox" id="c0-0"> <span><b>Feliz.</b> A câmera de um iPhone e a de um Android leem o QR impresso e abrem a mesa.</span></label>
+<label><input type="checkbox" id="c0-1"> <span><b>Falha.</b> Com a rede do celular desligada e religada, a comanda volta ao estado certo.</span></label>
+<label><input type="checkbox" id="c0-2"> <span><b>Borda.</b> O leitor de tela lê o canhoto, o valor e a situação. O passo a passo está em <a href="owner-runbook.md">owner-runbook.md</a>.</span></label>
+</fieldset>
+</section>
+<script>
+    for (const box of document.querySelectorAll('input')) {
+        box.checked = localStorage.getItem(box.id) === '1';
+        box.addEventListener('change', () => localStorage.setItem(box.id, box.checked ? '1' : '0'));
+    }
+</script>
+</body>
+</html>
