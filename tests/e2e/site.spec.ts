@@ -50,7 +50,7 @@ test('without JavaScript everything can be read, and nothing is asked from outsi
     }
     await expect(page.locator('.closed .stamp')).toHaveCount(2);
     await expect(page.getByRole('button')).toHaveCount(0);
-    expect(requests.filter((url) => !url.startsWith(PAGE) && !url.startsWith('data:'))).toEqual([]);
+    expect(requests.filter((url) => !['null', new URL(PAGE).origin].includes(new URL(url).origin))).toEqual([]);
     await context.close();
 });
 

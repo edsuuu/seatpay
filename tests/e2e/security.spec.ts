@@ -113,7 +113,7 @@ test('markup in the nickname and in the note is only text on every screen', asyn
     await expect(ticket).toContainText(MARKUP);
     await expect(ticket).toContainText(nickname);
     await expect(salon.waiter.page.getByTestId('tab-item').first()).toContainText(MARKUP);
-    await expect(cashier.getByText(nickname).first()).toBeVisible();
+    await expect(cashier.getByText(nickname).filter({ visible: true }).first()).toBeVisible();
 
     for (const page of [ana.page, kitchen, salon.waiter.page, cashier]) {
         await expect(page.locator('img[src="x"], b[onclick]')).toHaveCount(0);
