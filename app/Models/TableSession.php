@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Domain\BillSummary;
 use App\Domain\SessionStatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,8 +17,23 @@ final class TableSession extends Model
 {
     protected $fillable = [
         'dining_table_id', 'open_table_id', 'status', 'pin', 'failed_pin_attempts', 'opened_by', 'closed_by', 'closed_at',
-        'total_cents', 'paid_cents',
+        'total_cents', 'paid_cents', 'day_closing_id',
     ];
+
+    /**
+     * Total e pago são gravados só aqui, uma vez, para o relatório.
+     */
+    public function close(BillSummary $summary, ?int $closedBy = null): void
+    {
+        $this->update([
+            'status' => SessionStatusEnum::Closed,
+            'open_table_id' => null,
+            'closed_by' => $closedBy,
+            'closed_at' => now(),
+            'total_cents' => $summary->totalCents,
+            'paid_cents' => $summary->paidCents,
+        ]);
+    }
 
     /**
      * @return BelongsTo<DiningTable, $this>
@@ -50,6 +66,7 @@ final class TableSession extends Model
     {
         return [
             'status' => SessionStatusEnum::class,
+            'failed_pin_attempts' => 'integer',
             'closed_at' => 'immutable_datetime',
             'total_cents' => 'integer',
             'paid_cents' => 'integer',

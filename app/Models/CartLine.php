@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property int $guest_id
  * @property MenuItem $menuItem
  * @property array<int, int> $option_ids
  */

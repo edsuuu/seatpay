@@ -16,7 +16,7 @@ final class OrderItem extends Model
 {
     protected $fillable = [
         'order_id', 'table_session_id', 'menu_item_id', 'station_id', 'guest_id', 'line', 'name', 'options', 'note',
-        'price_cents', 'status', 'canceled_by', 'cancel_reason', 'payment_id',
+        'price_cents', 'status', 'canceled_by', 'cancel_reason', 'bill_split_id', 'payment_id',
     ];
 
     /**

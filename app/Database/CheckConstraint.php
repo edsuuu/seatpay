@@ -32,4 +32,30 @@ final class CheckConstraint
             DB::statement("CREATE TRIGGER {$trigger} BEFORE {$event} ON {$table} WHEN NOT ({$condition}) BEGIN SELECT RAISE(ABORT, 'CHECK constraint failed: {$constraint}'); END");
         }
     }
+
+    /**
+     * No SQLite, pôr uma chave estrangeira numa tabela a recria e os gatilhos dela somem. Guarde-os antes da
+     * mudança e devolva com restore().
+     *
+     * @return array<string, string> o comando de cada gatilho, pelo nome
+     */
+    public static function triggers(string $table): array
+    {
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            return [];
+        }
+
+        return DB::table('sqlite_master')->where('type', 'trigger')->where('tbl_name', $table)->pluck('sql', 'name')->all();
+    }
+
+    /**
+     * @param  array<string, string>  $triggers
+     */
+    public static function restore(array $triggers): void
+    {
+        foreach ($triggers as $name => $statement) {
+            DB::statement("DROP TRIGGER IF EXISTS {$name}");
+            DB::statement($statement);
+        }
+    }
 }
