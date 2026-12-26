@@ -121,6 +121,9 @@ jobs:
           } >> "$GITHUB_ENV"
       # A suíte inteira, e não só o esquema: cada banco ordena, compara texto e trava do seu jeito.
       - run: vendor/bin/pest --configuration=phpunit.xml
+      # Só há tabela no servidor se a suíte rodou nele, e não na memória do SQLite.
+      - run: php artisan migrate:status
+        if: matrix.connection != 'sqlite'
       - run: composer race
       - run: composer leftovers
 
