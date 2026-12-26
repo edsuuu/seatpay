@@ -93,12 +93,13 @@ final readonly class CartService
     /**
      * As linhas como a tela mostra. O preço é o de agora; a linha que deixou de valer traz o motivo.
      *
+     * @param  Collection<int, CartLine>  $lines
      * @return array<int, array{id: int, name: string, options: string, note: ?string, quantity: int, total_cents: int, total: ?string, problem: ?string}>
      */
-    public function preview(Guest $guest): array
+    public function preview(Collection $lines): array
     {
         $preview = [];
-        foreach ($this->lines($guest) as $line) {
+        foreach ($lines as $line) {
             $totalCents = 0;
             $problem = null;
             try {

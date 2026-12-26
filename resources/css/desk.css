@@ -1,0 +1,157 @@
+/*
+ * O que os postos da equipe têm em comum: papel sobre a parede, como na comanda do cliente.
+ *
+ * .wall-head  o que se escreve direto na parede, em branco
+ * .desk       duas folhas: a tira de 390 px da ficha e o resto; uma embaixo da outra até 1024 px
+ */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+.staff {
+    flex: 1;
+    min-width: 0;
+    background: var(--wall);
+    overflow-x: clip;
+}
+
+.staff h2,
+.staff h3 {
+    margin: 0;
+}
+
+.staff .tab-title {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+}
+
+.sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1.25rem;
+}
+
+.staff > * {
+    width: 100%;
+    max-width: 87.5rem;
+    margin-inline: auto;
+}
+
+.wall-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    padding-block: .25rem 1rem;
+    color: var(--on-wall);
+}
+
+.wall-head h2 {
+    font-size: 2rem;
+}
+
+.wall-head .button {
+    margin-left: auto;
+    border-color: var(--on-wall);
+    background: var(--paper);
+}
+
+.wall-head :focus-visible {
+    outline-color: var(--on-wall);
+}
+
+.station-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+}
+
+.station-links a,
+.back {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+}
+
+.station-links [aria-current] {
+    font-weight: 700;
+    text-decoration-thickness: 3px;
+}
+
+/* O motivo de uma recusa fica à vista mesmo no fim de uma comanda comprida. */
+.staff [role="alert"]:has(.notice) {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.staff > * > [role="alert"]:has(.notice) {
+    margin-bottom: 1rem;
+}
+
+.desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+    max-width: 73.125rem;
+}
+
+.desk.is-single {
+    max-width: 24.375rem;
+}
+
+@media (min-width: 768px) {
+    .staff {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .desk:not(.is-single) {
+        grid-template-columns: 24.375rem minmax(0, 1fr);
+    }
+}
+
+.fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+}
+
+.staff-item .line {
+    border-bottom: 0;
+}
+
+.staff-item {
+    border-bottom: 1px dashed var(--ink-soft);
+}
+
+.staff-item-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: .75rem;
+    padding-bottom: .75rem;
+}
+
+.ask[open] {
+    flex: 1 0 100%;
+    min-width: 0;
+}
+
+.ask-form {
+    display: grid;
+    gap: .75rem;
+    padding-top: .75rem;
+}

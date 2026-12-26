@@ -9,6 +9,9 @@ return [
     // Em produção, o provedor simulado só sobe com isto ligado.
     'demo' => (bool) env('SEATPAY_DEMO', false),
 
+    // O banco guarda em UTC; a fita e o CSV mostram a hora da casa.
+    'timezone' => env('SEATPAY_TIMEZONE', 'America/Sao_Paulo'),
+
     'max_units_per_line' => 20,
     'max_units_per_order' => 50,
 

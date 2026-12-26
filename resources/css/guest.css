@@ -4,6 +4,9 @@
  * No celular, os pedaços se empilham e parecem uma tira só. De 768 px para cima a comanda se desdobra: à esquerda
  * a tira de 390 px da ficha, à direita o resto do mesmo papel, com o picote da dobra no meio.
  */
+@import "./menu.css";
+@import "./bill.css";
+
 body {
     background: var(--wall);
 }
@@ -78,181 +81,14 @@ body {
     text-underline-offset: .25rem;
 }
 
-/* Cardápio: as mesmas linhas da comanda, e cada item abre no lugar. */
 .order {
     gap: 1rem;
-}
-
-.menu > summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 3.5rem;
-    font: 400 2rem / 1 var(--font-title);
-}
-
-.menu > summary h2 {
-    font: inherit;
-}
-
-.menu > summary::after,
-.dish > summary::after {
-    content: "+";
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border: 2px solid var(--ink-soft);
-    font: 700 1.5rem / 1 var(--font-text);
-}
-
-.menu[open] > summary::after,
-.dish[open] > summary::after {
-    content: "\2212";
-}
-
-.dish > summary::after {
-    grid-column: 3;
-    grid-row: 1;
-}
-
-.courses {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    align-items: start;
-    gap: 1.5rem 2rem;
-    padding-top: .5rem;
-}
-
-.course {
-    min-width: 0;
-}
-
-.course h3 {
-    padding-bottom: .5rem;
-}
-
-.dish {
-    border-bottom: 1px dashed var(--ink-soft);
-}
-
-.dish > .line {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: center;
-    border-bottom: 0;
-}
-
-.dish .line-more {
-    grid-column: 1 / -1;
-}
-
-.dish:not(details) > .line {
-    grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.dish.is-sold-out .line-name,
-.dish.is-sold-out .line-price {
-    color: var(--ink-soft);
-    text-decoration: line-through;
-}
-
-.dish-form {
-    display: grid;
-    gap: .75rem;
-    padding: .25rem 0 1.25rem;
-}
-
-.dish-form legend {
-    font-weight: 700;
-}
-
-.dish-form legend small {
-    display: block;
-    color: var(--ink-soft);
-    font-weight: 400;
-}
-
-.choice {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    min-width: 0;
-    min-height: 2.75rem;
-    cursor: pointer;
-}
-
-.choice input {
-    flex: none;
-    width: 1.5rem;
-    height: 1.5rem;
-    accent-color: var(--accent);
-}
-
-.choice .money {
-    margin-left: auto;
-}
-
-.dish-foot {
-    display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    gap: .75rem;
-}
-
-.dish-foot .button {
-    grid-column: 1 / -1;
-}
-
-/* A enviar: o rodapé fica à mão enquanto se escolhe. */
-.cart {
-    display: grid;
-    gap: .75rem;
-}
-
-.cart-tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem;
-    grid-column: 2 / -1;
-}
-
-.cart-tools .button {
-    min-height: 2.75rem;
-    padding: .25rem .625rem;
-}
-
-.send {
-    position: sticky;
-    z-index: 2;
-    bottom: 0;
-    margin-inline: -1.25rem;
-    padding: .75rem 1.25rem;
-    background: var(--paper);
-    border-top: 2px solid var(--ink);
 }
 
 /* O pé: a conta e os canhotos. */
 .foot {
     min-width: 0;
     scroll-margin-top: 1rem;
-}
-
-.totals {
-    display: grid;
-    gap: .375rem;
-}
-
-.totals div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: .75rem;
-}
-
-.totals .is-due {
-    padding-top: .5rem;
-    border-top: 2px solid var(--ink);
-    font: 400 1.5rem / 1.1 var(--font-title);
 }
 
 .divide-form {
@@ -301,14 +137,6 @@ body {
 
 .stub-paying .stub-amount {
     font-size: 2.5rem;
-}
-
-.paid-in-full {
-    display: grid;
-    justify-items: center;
-    gap: 1rem;
-    padding-block: .75rem;
-    text-align: center;
 }
 
 .amount {

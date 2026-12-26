@@ -39,6 +39,19 @@ enum PaymentStatusEnum: string
         return [self::Declined, self::Expired, self::Canceled];
     }
 
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pending => 'esperando o Pix',
+            self::Approved => 'pago',
+            self::Refunding => 'em estorno',
+            self::Declined => 'recusado',
+            self::Expired => 'vencido',
+            self::Canceled => 'cancelado',
+            self::Refunded => 'devolvido',
+        };
+    }
+
     /**
      * Vivo segura as unidades e as partes que reivindicou.
      */

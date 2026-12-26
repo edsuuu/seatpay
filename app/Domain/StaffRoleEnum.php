@@ -10,4 +10,14 @@ enum StaffRoleEnum: string
     case Waiter = 'waiter';
     case Cashier = 'cashier';
     case Station = 'station';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Manager => 'Gerência',
+            self::Waiter => 'Salão',
+            self::Cashier => 'Caixa',
+            self::Station => 'Cozinha ou bar',
+        };
+    }
 }

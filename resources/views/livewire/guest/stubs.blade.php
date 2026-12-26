@@ -10,12 +10,7 @@
         <x-ui.notice :message="$notice" />
 
         @if ($hasBill)
-            <dl class="totals">
-                <div><dt>Total</dt><dd class="money" data-testid="total">{{ $total }}</dd></div>
-                <div><dt>Pago</dt><dd class="money" data-testid="paid">{{ $paid }}</dd></div>
-                <div><dt>Em andamento</dt><dd class="money" data-testid="in-progress">{{ $inProgress }}</dd></div>
-                <div class="is-due"><dt>Falta</dt><dd class="money" data-testid="due">{{ $due }}</dd></div>
-            </dl>
+            <x-ui.totals :$total :$paid :$inProgress :$due />
         @else
             <p>A conta começa no primeiro pedido.</p>
         @endif

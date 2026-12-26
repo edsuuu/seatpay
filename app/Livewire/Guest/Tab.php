@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace App\Livewire\Guest;
 
-use App\Domain\ItemStatusEnum;
 use App\Domain\Money;
-use App\Domain\PaymentStatusEnum;
 use App\Domain\SessionStatusEnum;
+use App\Livewire\Concerns\GroupsItems;
 use App\Livewire\Concerns\GuardsActions;
 use App\Livewire\Concerns\IdentifiesGuest;
 use App\Models\Guest;
-use App\Models\OrderItem;
 use App\Services\Bill\BillService;
 use App\Services\Payments\PaymentService;
 use App\Services\Payments\QrCodeService;
@@ -25,6 +23,7 @@ use Livewire\Component;
 #[On('bill-changed')]
 final class Tab extends Component
 {
+    use GroupsItems;
     use GuardsActions;
     use IdentifiesGuest;
 
@@ -95,14 +94,8 @@ final class Tab extends Component
         $marks = $billService->marks($guest->tableSession);
         $nicknames = $guest->tableSession->guests()->pluck('nickname', 'id');
 
-        $groups = [];
-        foreach ($billService->items($guest->tableSession) as $unit) {
-            $key = implode('-', [$unit->order_id, $unit->line, $unit->status->value, (int) $unit->guest_id, $this->hold($unit), (int) $unit->payment_id]);
-            $groups[$key][] = $unit;
-        }
-
         $rows = [];
-        foreach ($groups as $key => $units) {
+        foreach ($this->itemGroups($guest->tableSession, $billService) as $key => $units) {
             $unit = $units[0];
             $hold = $this->hold($unit);
             $payer = $unit->payment?->guest_id === $guest->id ? 'você' : $nicknames[$unit->payment?->guest_id] ?? 'caixa';
@@ -133,18 +126,6 @@ final class Tab extends Component
         }
 
         return $rows;
-    }
-
-    private function hold(OrderItem $unit): string
-    {
-        return match (true) {
-            $unit->status === ItemStatusEnum::Canceled => 'canceled',
-            ! is_null($unit->bill_split_id) => 'split',
-            $unit->payment?->status === PaymentStatusEnum::Approved => 'paid',
-            $unit->payment?->status === PaymentStatusEnum::Refunding => 'refunding',
-            ! is_null($unit->payment_id) => 'paying',
-            default => '',
-        };
     }
 
     public function render(BillService $billService, TableSessionService $tableSessionService, QrCodeService $qrCodeService): View
