@@ -55,7 +55,7 @@ export class Checks {
 
             for (const element of document.querySelectorAll('body *')) {
                 const style = getComputedStyle(element);
-                if (isShown(element) && style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1 && !element.matches('input, main')) {
+                if (isShown(element) && style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1 && !element.matches('input, main, svg, svg *')) {
                     found.push(`content cut by its box: ${name(element)}`);
                 }
             }

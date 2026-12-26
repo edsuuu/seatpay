@@ -34,6 +34,8 @@ export class Hand {
     async mark(target: Locator): Promise<void> {
         if (this.way === 'touch') {
             await target.check();
+        } else if ((await target.getAttribute('type')) === 'radio') {
+            await this.steer(target);
         } else {
             await this.reach(target);
             await target.page().keyboard.press('Space');
@@ -41,13 +43,25 @@ export class Hand {
         await expect(target).toBeChecked();
     }
 
+    private async steer(radio: Locator): Promise<void> {
+        const keyboard = radio.page().keyboard;
+        await this.tabUntil(radio, (element) => (document.activeElement as HTMLInputElement | null)?.name === (element as HTMLInputElement).name);
+        await keyboard.press('Space');
+        for (let presses = 0; presses < 20 && !(await radio.isChecked()); presses++) {
+            await keyboard.press('ArrowDown');
+        }
+    }
+
     private async reach(target: Locator): Promise<void> {
-        const page = target.page();
+        await this.tabUntil(target, (element) => element === document.activeElement);
+    }
+
+    private async tabUntil(target: Locator, isThere: (element: Element) => boolean): Promise<void> {
         for (let presses = 0; presses < 160; presses++) {
-            if (await target.evaluate((element) => element === document.activeElement)) {
+            if (await target.evaluate(isThere)) {
                 return;
             }
-            await page.keyboard.press('Tab');
+            await target.page().keyboard.press('Tab');
         }
         throw new Error(`the keyboard never reached ${target.toString()}`);
     }

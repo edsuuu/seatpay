@@ -122,8 +122,10 @@ test('paying an amount that changed asks to check the bill', async ({ signIn, de
     await expect(caio.item('Caipirinha').getByRole('button')).toBeVisible({ timeout: 6_000 });
     await expect(ana.stub('Ana').getByTestId('stub-amount')).toHaveText('R$ 22,00');
 
-    await ana.stub('Ana').getByRole('button').evaluate((button) => button.setAttribute('wire:click', 'payMine(100)'));
-    await ana.stub('Ana').getByRole('button').click();
+    await ana.page.evaluate(() => {
+        const { Livewire } = window as unknown as { Livewire: { getByName: (name: string) => { payMine: (cents: number) => void }[] } };
+        Livewire.getByName('guest.stubs')[0].payMine(100);
+    });
 
     await expect(ana.page.getByText('A conta mudou.')).toBeVisible();
     await expect(ana.page.getByTestId('due')).toHaveText('R$ 22,00');
