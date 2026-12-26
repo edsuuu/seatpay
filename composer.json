@@ -36,7 +36,7 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php -r \"exit(str_contains(file_get_contents('.env'), 'APP_KEY=base64:') ? 0 : 1);\" || @php artisan key:generate",
-            "@php artisan migrate --seed --force",
+            "@php artisan migrate --force",
             "npm ci",
             "npm run build"
         ],
@@ -53,6 +53,10 @@
         "race:pg": [
             "Composer\\Config::disableProcessTimeout",
             "@php tools/pg/race.php"
+        ],
+        "release": [
+            "Composer\\Config::disableProcessTimeout",
+            "pest --configuration=phpunit.xml tests/Release"
         ],
         "leftovers": "@php tools/leftovers.php"
     },
