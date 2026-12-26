@@ -1,3 +1,3 @@
 <x-layouts.staff title="Relatórios">
-    <x-provisional />
+    <livewire:manage.reports />
 </x-layouts.staff>

@@ -1,3 +1,3 @@
 <x-layouts.staff title="Fechamento do dia">
-    <x-provisional />
+    <livewire:cashier.day-closing />
 </x-layouts.staff>
