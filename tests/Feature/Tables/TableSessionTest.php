@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Domain\BusinessRuleException;
 use App\Domain\StaffRoleEnum;
-use App\Livewire\Floor\Tables;
+use App\Livewire\Floor\TableDetail;
 use App\Livewire\Guest\Menu;
 use App\Livewire\Guest\Stubs;
 use App\Livewire\Guest\Tab;
@@ -21,8 +21,8 @@ beforeEach(fn () => House::build());
 
 test('the waiter opens a free table and sees the code', function (): void {
     Livewire::actingAs(House::staff(StaffRoleEnum::Waiter))
-        ->test(Tables::class)
-        ->call('open', House::table()->id)
+        ->test(TableDetail::class, ['tableId' => (string) House::table()->id])
+        ->call('open')
         ->assertSee(TableSession::query()->sole()->pin);
 });
 

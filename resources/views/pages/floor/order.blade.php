@@ -1,3 +1,3 @@
 <x-layouts.staff title="Pedido da mesa">
-    <x-provisional />
+    <livewire:floor.order-entry :table-id="request()->route('diningTable')" />
 </x-layouts.staff>
