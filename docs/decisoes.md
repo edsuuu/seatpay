@@ -145,3 +145,12 @@ O plano não mudou: as 9 tarefas viraram 5 etapas, na ordem das dependências. O
 - **Push só da `work/build`, sem force.** O plano dizia "sem push". Com o push, PostgreSQL e MySQL de serviço e a matriz de navegador passam a rodar de verdade; o resultado vai para `docs/validacao.md` com o número da execução. Sem execução, continua "não testado".
 - **Fila `vez pesado 1`**, no lugar de `pesado 3`. As vagas `vez seatpay 1` e `vez tela 1` do plano deixam de ter uso, porque build de teste e navegador saíram do Mac.
 - **T2 antes da T4 na mesma etapa, T3 sozinha.** Opções: T2 com T3 (paralelas no plano) ou T2 com T4 (mesma área de tela). Ficou a segunda: a etapa 2 não toca em tela e a 3 não toca em dinheiro, e cada uma se prova sozinha.
+
+## Ajustes antes de publicar (26/12/2026)
+
+- **Repositório público.** Autorizado pelo dono. A página sai pelo GitHub Pages.
+- **Remover um aparelho troca o código da mesa.** Opções: só revogar, como era, ou revogar e trocar na mesma trava. Ficou a segunda: a pessoa removida tinha visto o código e voltava com outro apelido. Quem continua na mesa vê o código novo na própria tela. Se nada foi removido, o código não muda.
+- **O preço desce uma linha abaixo de 375 px**, na comanda do caixa, do salão e do cliente, que usam a mesma linha. Opções: hifenizar, diminuir a letra ou dar a largura toda ao nome. Ficou a última: o nome não quebra no meio da palavra e a letra continua grande. Um teste mede palavra por palavra em 320 px.
+- **Só o Firefox repete teste no CI.** Opções: `failOnFlakyTests`, que reprova a execução inteira quando a segunda tentativa passa, ou repetir só no Firefox. Ficou a segunda, porque o clique perdido é do Firefox do Playwright (ver [T8.md](decisions/T8.md)) e reprovaria mudança de quem não tem culpa. Chromium e WebKit não repetem mais. Custo: teste intermitente só no Firefox passa e aparece como `flaky` no relatório.
+- **Fotos versionadas só em 375 e 1440 px.** Eram 35 MB, e viraram 11 MB. O CI continua tirando as seis larguras, no artefato `photos`, e o `.gitignore` segura as outras quatro. O histórico do Git não encolhe, porque não foi reescrito.
+- **Commit feito pelo próprio GitHub é aceito na conferência do histórico.** Juntar um pull request pela página grava o endereço do próprio GitHub como autor do envio, e o job `release` reprovaria todo pull request e a `main` depois da junção.
