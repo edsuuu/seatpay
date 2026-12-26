@@ -27,9 +27,7 @@ final class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if (app()->isProduction()) {
-            throw new RuntimeException('sample data has a public password; use seatpay:create-manager in production');
-        }
+        self::refuseProduction();
 
         $kitchen = Station::query()->create(['name' => 'Cozinha', 'slug' => 'kitchen']);
         $bar = Station::query()->create(['name' => 'Bar', 'slug' => 'bar']);
@@ -43,7 +41,17 @@ final class DatabaseSeeder extends Seeder
         }
     }
 
-    private function people(Station $kitchen, Station $bar): void
+    /**
+     * @throws RuntimeException
+     */
+    public static function refuseProduction(): void
+    {
+        if (app()->isProduction()) {
+            throw new RuntimeException('sample data has a public password; use seatpay:create-manager in production');
+        }
+    }
+
+    public function people(Station $kitchen, Station $bar): void
     {
         $people = [
             ['Marta', 'gerente@seatpay.test', StaffRoleEnum::Manager, null],
@@ -87,7 +95,7 @@ final class DatabaseSeeder extends Seeder
     /**
      * @param  array<string, int>  $options  nome => acréscimo em centavos
      */
-    private function group(int $menuItemId, string $name, int $minimum, int $maximum, array $options): void
+    public function group(int $menuItemId, string $name, int $minimum, int $maximum, array $options): void
     {
         $group = OptionGroup::query()->create([
             'menu_item_id' => $menuItemId,

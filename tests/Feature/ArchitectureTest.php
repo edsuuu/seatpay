@@ -21,9 +21,9 @@ arch('domain knows nothing about the framework')->expect('App\Domain')->not->toU
 
 arch('no debugging left behind')->expect(['dd', 'dump', 'ray', 'var_dump'])->not->toBeUsed();
 
-arch('only the simulator screen and the provider binding know the fake gateway')
+arch('only the simulator screen, the demo and the provider binding know the fake gateway')
     ->expect('App\Gateways\Payments\FakeGateway')
-    ->toOnlyBeUsedIn(['App\Livewire\Simulator', 'App\Providers']);
+    ->toOnlyBeUsedIn(['App\Livewire\Simulator', 'App\Console\Commands\Demo', 'App\Providers']);
 
 arch('only the fake gateway reads fake charges')->expect('App\Models\FakeCharge')->toOnlyBeUsedIn('App\Gateways\Payments');
 
