@@ -2,7 +2,7 @@
     <header class="tab-head">
         <h1 class="tab-title">{{ $tableName }}</h1>
         @if ($isInside)
-            <p class="soft">Você é {{ $nickname }}. Código para os amigos: <strong data-testid="pin">{{ $pinForFriends }}</strong></p>
+            <p class="soft">Você é {{ $guestName }}. Código para os amigos: <strong data-testid="pin">{{ $pinForFriends }}</strong></p>
         @endif
     </header>
 

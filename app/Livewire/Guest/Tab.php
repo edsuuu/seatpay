@@ -90,7 +90,7 @@ final class Tab extends Component
 
         return view('livewire.guest.tab', [
             'tableName' => $table->name,
-            'nickname' => $guest?->nickname,
+            'guestName' => $guest?->nickname,
             'pinForFriends' => $guest?->tableSession->pin,
             'isTableOpen' => $table->openSession()->exists(),
             'isInside' => $guest?->tableSession->status === SessionStatusEnum::Open,

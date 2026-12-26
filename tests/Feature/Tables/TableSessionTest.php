@@ -54,6 +54,15 @@ test('the right code lets the guest in and the cookie secret is only stored as a
         ->and(app(TableSessionService::class)->guestAt(House::table(), $secret)?->id)->toBe($guest->id);
 });
 
+test('who is inside sees the own nickname and the code for friends', function (): void {
+    $session = House::open();
+
+    Livewire::withCookie('seatpay_guest', House::secret($session, 'Ana'))
+        ->test(Tab::class, ['qrToken' => House::table()->qr_token])
+        ->assertSee('Você é Ana.')
+        ->assertSee($session->pin);
+});
+
 test('a wrong code does not let anyone in', function (): void {
     $session = House::open();
     $wrongPin = $session->pin === '1234' ? '4321' : '1234';

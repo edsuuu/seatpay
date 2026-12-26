@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./tab.css";
+@import "./tab.css" layer(components);
 
 @layer base {
     body {
@@ -177,6 +177,10 @@
         border-color: var(--accent);
         background: var(--accent);
         color: var(--on-accent);
+    }
+
+    .tab > .button {
+        margin-top: 12px;
     }
 
     .button:disabled {
