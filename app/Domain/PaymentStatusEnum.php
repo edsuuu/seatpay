@@ -28,4 +28,22 @@ enum PaymentStatusEnum: string
             self::Refunded => [self::Approved, self::Refunding],
         };
     }
+
+    /**
+     * Encerrados sem dinheiro recebido: já soltaram o que cobriam.
+     *
+     * @return array<int, self>
+     */
+    public static function unpaid(): array
+    {
+        return [self::Declined, self::Expired, self::Canceled];
+    }
+
+    /**
+     * Vivo segura as unidades e as partes que reivindicou.
+     */
+    public function isLive(): bool
+    {
+        return in_array($this, [self::Pending, self::Approved, self::Refunding], true);
+    }
 }

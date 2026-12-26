@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Domain\BillSummary;
 use App\Domain\BusinessRuleException;
+use App\Domain\EqualSplit;
 use App\Domain\GuestMark;
 use App\Domain\Money;
 use App\Domain\OptionSelection;
@@ -72,3 +73,39 @@ test('bill summary splits every cent between paid, in progress and due', functio
         ->and(BillSummary::fromUnits([])->isSettled())->toBeFalse()
         ->and(BillSummary::fromUnits([['price_cents' => 1, 'payment_status' => PaymentStatusEnum::Approved]])->isSettled())->toBeTrue();
 });
+
+test('stubs, the table stub and the open shares add up to what is due', function (): void {
+    $summary = BillSummary::fromUnits([
+        ['price_cents' => 1000, 'payment_status' => null, 'guest_id' => 7],
+        ['price_cents' => 500, 'payment_status' => null, 'guest_id' => 7],
+        ['price_cents' => 30, 'payment_status' => null, 'guest_id' => null],
+        ['price_cents' => 4, 'payment_status' => null, 'is_share' => true],
+        ['price_cents' => 90, 'payment_status' => PaymentStatusEnum::Approved, 'guest_id' => 8],
+    ]);
+
+    expect($summary->stubs)->toBe([7 => 1500, 0 => 30])
+        ->and($summary->openSharesCents)->toBe(4)
+        ->and($summary->dueCents)->toBe(1534);
+});
+
+test('one hundred reais in three', function (): void {
+    expect(EqualSplit::parts(10000, 3))->toBe([3334, 3333, 3333]);
+});
+
+test('equal split: exact sum, at most one cent apart and no empty part', function (): void {
+    $wrong = [];
+    foreach (range(2, 20) as $parts) {
+        for ($cents = $parts; $cents <= 100_000; $cents++) {
+            $amounts = EqualSplit::parts($cents, $parts);
+            if (count($amounts) !== $parts || array_sum($amounts) !== $cents || max($amounts) - min($amounts) > 1 || min($amounts) < 1) {
+                $wrong[] = "{$cents} in {$parts}";
+            }
+        }
+    }
+
+    expect($wrong)->toBe([]);
+});
+
+test('equal split refuses less than one cent each', function (int $cents, int $parts): void {
+    expect(fn () => EqualSplit::parts($cents, $parts))->toThrow(BusinessRuleException::class, 'pequeno demais');
+})->with([[1, 2], [19, 20], [0, 2], [-5, 2], [5, 0]]);

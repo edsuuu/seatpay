@@ -6,32 +6,45 @@ namespace App\Domain;
 
 final readonly class BillSummary
 {
+    /**
+     * @param  array<int, int>  $stubs  canhotos em aberto, por pessoa; a chave 0 é o da mesa, das unidades sem dono
+     */
     private function __construct(
         public int $totalCents,
         public int $paidCents,
         public int $inProgressCents,
         public int $dueCents,
+        public array $stubs,
+        public int $openSharesCents,
     ) {}
 
     /**
-     * Cada unidade não cancelada, com a situação do pagamento que a segura; sem pagamento, ela falta.
+     * Cada coisa que se paga: unidade fora de divisão ou parte de divisão, com a situação do pagamento que a
+     * segura. Sem pagamento, ela falta. Os canhotos e as partes em aberto somam o que falta.
      *
-     * @param  iterable<array{price_cents: int, payment_status: ?PaymentStatusEnum}>  $units
+     * @param  iterable<array{price_cents: int, payment_status: ?PaymentStatusEnum, guest_id?: ?int, is_share?: bool}>  $units
      */
     public static function fromUnits(iterable $units): self
     {
         $paidCents = 0;
         $inProgressCents = 0;
-        $dueCents = 0;
+        $openSharesCents = 0;
+        $stubs = [];
         foreach ($units as $unit) {
-            match ($unit['payment_status']) {
-                PaymentStatusEnum::Approved => $paidCents += $unit['price_cents'],
-                PaymentStatusEnum::Pending, PaymentStatusEnum::Refunding => $inProgressCents += $unit['price_cents'],
-                default => $dueCents += $unit['price_cents'],
-            };
+            if ($unit['payment_status'] === PaymentStatusEnum::Approved) {
+                $paidCents += $unit['price_cents'];
+            } elseif ($unit['payment_status']?->isLive()) {
+                $inProgressCents += $unit['price_cents'];
+            } elseif ($unit['is_share'] ?? false) {
+                $openSharesCents += $unit['price_cents'];
+            } else {
+                $owner = $unit['guest_id'] ?? 0;
+                $stubs[$owner] = ($stubs[$owner] ?? 0) + $unit['price_cents'];
+            }
         }
+        $dueCents = $openSharesCents + (int) array_sum($stubs);
 
-        return new self($paidCents + $inProgressCents + $dueCents, $paidCents, $inProgressCents, $dueCents);
+        return new self($paidCents + $inProgressCents + $dueCents, $paidCents, $inProgressCents, $dueCents, $stubs, $openSharesCents);
     }
 
     /**
