@@ -98,8 +98,8 @@ test('a device of table 1 can do nothing at table 2', function (): void {
         ->call('send')
         ->assertSee('Entre na comanda');
     Livewire::withCookie('seatpay_guest', $secret)->test(Stubs::class, ['qrToken' => $qrToken])
-        ->assertDontSee('Pagar a mesa toda')
-        ->call('payTable', 2200)
+        ->assertDontSee('A conta')
+        ->call('payRest', 2200)
         ->assertSee('Entre na comanda');
 
     expect(CartLine::query()->count())->toBe(0)

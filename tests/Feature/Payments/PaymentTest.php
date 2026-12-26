@@ -33,8 +33,8 @@ beforeEach(function (): void {
 
 test('paying the whole table closes the tab and frees the table', function (): void {
     Livewire::withCookie('seatpay_guest', $this->secret)->test(Stubs::class, ['qrToken' => House::table()->qr_token])
-        ->assertSee('Pagar a mesa toda, R$ 68,00')
-        ->call('payTable', 6800)
+        ->assertSee('R$ 68,00')
+        ->call('payRest', 6800)
         ->assertSee('Pagamento simulado')
         ->assertSeeHtml('<svg');
 
