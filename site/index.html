@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>seatpay: a mesa pede e paga pelo celular</title>
+    <meta name="description" content="Comanda por QR code com pagamento na mesa, para bar e restaurante. Código aberto em Laravel. O pagamento desta versão é simulado.">
+    <meta property="og:title" content="seatpay: a mesa pede e paga pelo celular">
+    <meta property="og:description" content="Comanda por QR code com pagamento na mesa, para bar e restaurante. Código aberto em Laravel.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://edsuuu.github.io/seatpay/media/cover.jpg">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/courier-prime-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/tab.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/site.js"></script>
+</head>
+<body>
+<header class="top">
+    <p class="brand">seatpay</p>
+    <nav aria-label="Projeto">
+        <a href="#instalar">instalar</a>
+        <a href="https://github.com/edsuuu/seatpay">código</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="mesa" aria-label="A comanda da mesa 12">
+        <div class="pitch">
+            <h1>A mesa pede e paga pelo celular</h1>
+            <p>Comanda por QR code para bar e restaurante. Cada item leva a inicial de quem pediu, e cada pessoa paga o seu canhoto.</p>
+        </div>
+
+        <div class="open-tab foot">
+            <article class="sheet has-hole" aria-label="Comanda de exemplo">
+                <p class="tab-title">Mesa 12</p>
+                <div class="address">
+                    <img src="qr-code.svg" width="240" height="240" alt="QR code que abre o código do projeto no GitHub">
+                    <p>github.com/<wbr>edsuuu/<wbr>seatpay</p>
+                </div>
+                <ul class="lines">
+                    <li class="line"><span>1</span><span class="line-name">Sanduíche de pernil</span><span class="mark is-mine">A</span><span class="line-price">R$&nbsp;32,00</span></li>
+                    <li class="line"><span>1</span><span class="line-name">Suco de laranja</span><span class="mark is-mine">A</span><span class="line-price">R$&nbsp;10,00</span></li>
+                    <li class="line"><span>1</span><span class="line-name">Sanduíche de pernil</span><span class="mark is-free">C</span><span class="line-price">R$&nbsp;32,00</span></li>
+                    <li class="line"><span>1</span><span class="line-name">Suco de laranja</span><span class="mark is-free">C</span><span class="line-price">R$&nbsp;10,00</span></li>
+                </ul>
+                <p class="sum"><span>Total</span><span>R$&nbsp;84,00</span></p>
+            </article>
+            <ul class="stubs is-torn" aria-label="Canhotos">
+                <li class="stub"><h2 class="stub-name">Ana</h2><p class="stub-amount">R$&nbsp;42,00</p><strong class="stamp stamp-small">pago</strong></li>
+                <li class="stub"><h2 class="stub-name">Caio</h2><p class="stub-amount">R$&nbsp;42,00</p><p class="stub-hint">pagando…</p></li>
+            </ul>
+        </div>
+
+        <p class="holder is-left"><strong>Ana,</strong> no celular dela</p>
+        <p class="holder is-right"><strong>Caio,</strong> no celular dele</p>
+        <div class="controls" hidden>
+            <button type="button" data-tear="pause">Pausar o rasgo</button>
+            <button type="button" data-tear="replay">Rasgar de novo</button>
+        </div>
+    </section>
+
+    <section class="post on-wall" id="pedir" aria-labelledby="pedir-titulo">
+        <div class="text">
+            <h2 id="pedir-titulo">Pedir pelo QR</h2>
+            <p>O QR da mesa abre a comanda no navegador, já com o cardápio. Não tem aplicativo para instalar nem conta para criar.</p>
+            <p>Só pede quem está na mesa: o garçom abre a comanda e diz o código de quatro números. Sem ele, o cardápio aparece e o pedido não sai.</p>
+        </div>
+        <ol class="phones">
+            <li>
+                <picture><source srcset="media/entry-dark.webp" media="(prefers-color-scheme: dark)"><img src="media/entry-light.webp" width="780" height="1500" alt="Celular na comanda da mesa, pedindo o código de quatro números e um apelido, com o cardápio logo abaixo"></picture>
+                <p>Entra com o código da mesa e um apelido.</p>
+            </li>
+            <li>
+                <picture><source srcset="media/choosing-dark.webp" media="(prefers-color-scheme: dark)"><img src="media/choosing-light.webp" width="780" height="1500" alt="Um item aberto no cardápio, com as opções de pão e os extras marcados e o botão com o preço somado"></picture>
+                <p>Escolhe o item e as opções, com o preço já somado.</p>
+            </li>
+            <li>
+                <picture><source srcset="media/following-dark.webp" media="(prefers-color-scheme: dark)"><img src="media/following-light.webp" width="780" height="1500" alt="A comanda com os itens de várias pessoas, cada um com a inicial de quem pediu e o carimbo da situação"></picture>
+                <p>Acompanha cada item até chegar, com a inicial de quem pediu.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="post on-paper is-tearing" id="dividir" aria-labelledby="dividir-titulo">
+        <div class="wide-pair">
+            <div class="text">
+                <h2 id="dividir-titulo">Dividir a conta</h2>
+                <p>O pé da comanda traz um canhoto por pessoa, e pagar é o botão do canhoto. Dois celulares podem pagar ao mesmo tempo: o que um está pagando fica travado para o outro.</p>
+                <ul class="lines">
+                    <li class="line"><span class="mark">A</span><span class="line-name"><strong>Cada um o seu.</strong> O canhoto soma os itens da pessoa. Tocar num item de outra pessoa passa ele para o seu.</span></li>
+                    <li class="line"><span class="mark">÷</span><span class="line-name"><strong>Por igual.</strong> De 2 a 20 partes, sem sobrar nem faltar centavo.</span></li>
+                    <li class="line"><span class="mark">+</span><span class="line-name"><strong>O resto da mesa.</strong> Quem paga pode levar junto tudo o que ainda está em aberto.</span></li>
+                </ul>
+                <p>Pediram sobremesa enquanto alguém pagava? A comanda continua aberta e mostra só o que falta.</p>
+            </div>
+            <figure>
+                <video controls muted playsinline preload="none" width="1280" height="800" poster="media/cover.jpg" aria-label="Uma comanda do começo ao fim: o garçom abre a mesa, dois celulares pedem, a cozinha prepara, os dois pagam e a conta chega a zero">
+                    <source src="media/table.mp4" type="video/mp4">
+                    <track kind="captions" src="media/table.vtt" srclang="pt-BR" label="Português" default>
+                </video>
+                <figcaption>Gravado do produto rodando, com a casa de exemplo. O vídeo não tem som.</figcaption>
+            </figure>
+        </div>
+        <div class="split">
+            <p class="split-title">R$&nbsp;100,00 em três partes</p>
+            <ul class="stubs is-torn" aria-label="Três partes de R$ 100,00">
+                <li class="stub"><h3 class="stub-name">Parte 1</h3><p class="stub-amount">R$&nbsp;33,34</p></li>
+                <li class="stub"><h3 class="stub-name">Parte 2</h3><p class="stub-amount">R$&nbsp;33,33</p></li>
+                <li class="stub"><h3 class="stub-name">Parte 3</h3><p class="stub-amount">R$&nbsp;33,33</p></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="post on-wall" id="cozinha" aria-labelledby="cozinha-titulo">
+        <div class="text is-row">
+            <h2 id="cozinha-titulo">A cozinha e o trilho dela</h2>
+            <p>As comandas ficam lado a lado, da mais antiga para a mais nova. Tocar numa delas a desce do trilho, com “Começar” e “Pronto”.</p>
+            <p>Um pedido misto se divide sozinho: a cozinha recebe os pratos e o bar recebe as bebidas. O que a estação marca como esgotado aparece riscado no cardápio de quem está pedindo.</p>
+        </div>
+        <picture class="screen is-bleeding"><source srcset="media/rail-dark.webp" media="(prefers-color-scheme: dark)"><img src="media/rail-light.webp" width="1600" height="900" alt="Tela da cozinha com as comandas penduradas lado a lado, cada uma com mesa, apelido, tempo de espera e itens"></picture>
+    </section>
+
+    <section class="post on-paper has-teeth" id="salao" aria-labelledby="salao-titulo">
+        <div class="wide-pair">
+            <div class="text">
+                <h2 id="salao-titulo">O salão</h2>
+                <p>As mesas numa grade: qual está livre, quem está sentado, o que está pronto para levar e quanto falta pagar.</p>
+                <p>O garçom abre a mesa, gera outro código, lança pedido de quem prefere falar, marca o que entregou e cancela item com motivo.</p>
+            </div>
+            <picture class="screen"><source srcset="media/floor-dark.webp" media="(prefers-color-scheme: dark)"><img src="media/floor-light.webp" width="1280" height="800" alt="Tela do salão com as mesas em grade e a lista do que está pronto para levar"></picture>
+        </div>
+        <div class="wide-pair is-flipped" id="caixa">
+            <div class="text">
+                <h2>O caixa</h2>
+                <p>Uma tabela com as contas abertas: total, pago e quanto falta. Dinheiro e maquininha entram pelo mesmo caminho do Pix, com a mesma trava.</p>
+                <p>Um estorno só solta o que cobria depois que o provedor confirma a devolução. No fim da noite, o fechamento sai numa fita, com um arquivo CSV para a planilha.</p>
+            </div>
+            <picture class="screen"><source srcset="media/cashier-dark.webp" media="(prefers-color-scheme: dark)"><img src="media/cashier-light.webp" width="1280" height="800" alt="Tela do caixa com a tabela de contas abertas e uma comanda aberta ao lado"></picture>
+        </div>
+    </section>
+
+    <section class="post on-wall install" id="instalar" aria-labelledby="instalar-titulo">
+        <article class="tab">
+            <h2 class="tab-title" id="instalar-titulo">Instalar</h2>
+            <p>Precisa de PHP 8.4, Composer 2 e Node 24. O banco é um arquivo SQLite.</p>
+            <ol class="lines">
+                <li class="line"><span>1</span><code>git clone https://github.com/edsuuu/seatpay.git</code></li>
+                <li class="line"><span>2</span><code>cd seatpay</code></li>
+                <li class="line"><span>3</span><code>composer setup</code></li>
+                <li class="line"><span>4</span><code>php artisan seatpay:demo --night</code></li>
+                <li class="line"><span>5</span><code>php artisan serve --port=4360</code></li>
+            </ol>
+            <p>O quarto comando carrega uma casa inventada, com uma noite de movimento e uma mesa aberta, e escreve no terminal como entrar.</p>
+        </article>
+        <div class="text">
+            <h2>Antes de usar</h2>
+            <p><strong>O pagamento é simulado.</strong> Nenhum dinheiro é cobrado nem recebido. Em produção o sistema só sobe com o modo de demonstração ligado de propósito.</p>
+            <p>É uma casa por instalação. Não tem taxa de serviço, nota fiscal, reserva nem entrega.</p>
+            <p class="links">
+                <a href="https://github.com/edsuuu/seatpay#limites-conhecidos">Limites conhecidos</a>
+                <a href="https://github.com/edsuuu/seatpay#readme">Guia de instalação</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="closed on-wall" aria-label="A conta fechada">
+        <div class="open-tab foot">
+            <div class="sheet">
+                <p class="sum"><span>Pago</span><span>R$&nbsp;84,00</span></p>
+                <p class="sum is-due"><span>Falta</span><span>R$&nbsp;0,00</span></p>
+            </div>
+            <ul class="stubs is-torn" aria-label="Canhotos pagos">
+                <li class="stub"><h2 class="stub-name">Ana</h2><p class="stub-amount">R$&nbsp;42,00</p><strong class="stamp">pago</strong></li>
+                <li class="stub"><h2 class="stub-name">Caio</h2><p class="stub-amount">R$&nbsp;42,00</p><strong class="stamp">pago</strong></li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="bottom on-wall">
+    <p>seatpay, código aberto sob a licença MIT.</p>
+    <nav aria-label="Rodapé">
+        <a href="https://github.com/edsuuu/seatpay">código</a>
+        <a href="https://github.com/edsuuu/seatpay/blob/main/LICENSE">licença</a>
+        <a href="#mesa">voltar à mesa</a>
+    </nav>
+</footer>
+</body>
+</html>

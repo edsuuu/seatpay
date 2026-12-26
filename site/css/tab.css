@@ -1,0 +1,251 @@
+/*
+ * A comanda, em CSS puro sobre os tokens. As medidas da ficha estão em rem: 390 px é 24.375rem.
+ *
+ * .tab    uma tira de papel inteira: furo no alto e serrilha no pé
+ * .sheet  um pedaço de uma comanda maior, com .has-hole e .has-teeth onde o papel começa e acaba
+ * .stubs  o pé: preso por picote, ou rasgado com .is-torn
+ */
+.tab,
+.sheet {
+    position: relative;
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.tab,
+.sheet.has-hole {
+    padding-top: 2.75rem;
+}
+
+.tab::before,
+.sheet.has-hole::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: calc(50% - .3125rem);
+    width: .625rem;
+    height: .625rem;
+    border-radius: 50%;
+    background: var(--wall);
+}
+
+.foot {
+    position: relative;
+}
+
+.tab,
+.sheet.has-teeth,
+.foot:not(:has(.is-torn)),
+.is-torn .stub {
+    margin-bottom: .5rem;
+    box-shadow: 0 6px 10px -6px rgb(0 0 0 / .55);
+}
+
+.tab::after,
+.sheet.has-teeth::after,
+.foot:not(:has(.is-torn))::after,
+.is-torn .stub::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    height: .5rem;
+    background: conic-gradient(from -45deg at bottom, var(--paper) 90deg, transparent 0) 50% 0 / 1rem .5rem repeat-x;
+}
+
+.tab-title {
+    font: 400 clamp(2.25rem, 13vw, 3.5rem) / 1 var(--font-title);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.lines {
+    border-top: 2px solid var(--ink);
+}
+
+.line {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: .25rem .625rem;
+    width: 100%;
+    padding: .75rem 0;
+    border-bottom: 1px dashed var(--ink-soft);
+    text-align: left;
+}
+
+.line-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.line-price {
+    min-width: 5rem;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.line-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .375rem .75rem;
+    grid-column: 2 / -1;
+    min-width: 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.line-note {
+    flex-basis: 100%;
+    min-width: 0;
+}
+
+.line-more .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    vertical-align: -.1875rem;
+}
+
+.line.is-canceled .line-name,
+.line.is-canceled .line-price {
+    color: var(--ink-soft);
+    text-decoration: line-through;
+}
+
+/* A inicial de quem pediu. O quadro cheio é seu; o vazado se toca. */
+.mark {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 .375rem;
+    border: 2px solid transparent;
+    font: 400 1.125rem / 1 var(--font-title);
+    text-decoration: none;
+}
+
+.mark.is-mine {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.mark.is-free {
+    border-color: var(--ink-soft);
+}
+
+.stamp {
+    display: inline-block;
+    padding: .5rem 1rem;
+    border: .25rem solid var(--accent);
+    color: var(--accent);
+    font: 400 2rem / 1 var(--font-title);
+    text-transform: uppercase;
+    rotate: -6deg;
+}
+
+.stamp-small {
+    padding: .1875rem .5rem;
+    border-width: 2px;
+    font-size: 1rem;
+    rotate: -3deg;
+}
+
+.stamp-big {
+    font-size: 3.5rem;
+}
+
+.stubs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
+    overflow: clip;
+    background: var(--paper);
+    border-top: 3px dashed var(--ink);
+}
+
+/* O valor encolhe com o canhoto: dois lado a lado cabem em 375 px mesmo com milhar. */
+.stub {
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: .5rem;
+    min-width: 0;
+    margin-left: -3px;
+    padding: 1rem .875rem 1.25rem;
+    border-left: 3px dashed var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.stub-name {
+    font: 400 1.25rem / 1.1 var(--font-title);
+    overflow-wrap: anywhere;
+}
+
+.stub-hint {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.stub-amount {
+    font: 400 clamp(1.125rem, 14cqi, 1.5rem) / 1 var(--font-title);
+    white-space: nowrap;
+}
+
+.foot:has(.is-torn) > .sheet {
+    border-bottom: 3px dotted var(--wall);
+}
+
+/* O rasgo: o picote abre 24 px e cada canhoto gira 3 graus. */
+.stubs.is-torn {
+    gap: 1.5rem;
+    overflow: visible;
+    padding: 1.5rem .625rem 1rem;
+    background: none;
+    border-top: 0;
+}
+
+.is-torn .stub {
+    margin-left: 0;
+    border-left: 0;
+    border-top: 3px dotted var(--wall);
+    rotate: -3deg;
+}
+
+.is-torn .stub:nth-child(even) {
+    rotate: 3deg;
+}
+
+/* Quem paga segura o próprio canhoto na mão: reto e na largura toda. */
+.stubs .stub.is-open-wide {
+    grid-column: 1 / -1;
+    rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .is-torn .stub {
+        transition: rotate var(--tear), translate var(--tear);
+
+        @starting-style {
+            rotate: 0deg;
+            translate: 0 -1.5rem;
+        }
+    }
+
+    .stamp {
+        animation: stamp-down var(--stamp) backwards;
+    }
+
+    @keyframes stamp-down {
+        from {
+            opacity: 0;
+            scale: 1.8;
+        }
+    }
+}

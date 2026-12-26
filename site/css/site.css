@@ -1,0 +1,569 @@
+/*
+ * A página usa o papel do produto: tokens.css e tab.css são cópias (php artisan seatpay:site). Aqui fica só o que é
+ * da página: a parede, o chão de papel e o lugar de cada coisa.
+ */
+@font-face {
+    font-family: "Alfa Slab One";
+    src: url("../fonts/alfa-slab-one-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    src: url("../fonts/courier-prime-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    src: url("../fonts/courier-prime-700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: light dark;
+    scroll-padding-top: 1rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: clip;
+    background: var(--wall);
+    color: var(--on-wall);
+    font: 400 1.125rem / 1.45 var(--font-text);
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2 {
+    font: 400 clamp(2.25rem, 1.6rem + 2.6vw, 4rem) / 1.02 var(--font-title);
+    text-wrap: balance;
+}
+
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.top,
+.bottom,
+.bottom nav,
+.top nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.5rem;
+}
+
+.top {
+    justify-content: space-between;
+    padding: .5rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.brand {
+    font: 400 1.5rem / 1 var(--font-title);
+}
+
+.top a,
+.bottom a,
+.links a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: inherit;
+    font-weight: 700;
+    text-underline-offset: .25rem;
+}
+
+.top a:hover,
+.bottom a:hover,
+.links a:hover {
+    text-decoration-thickness: 3px;
+}
+
+/* A primeira dobra: uma comanda só na parede, e uma pessoa de cada lado do rasgo. */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: start;
+    gap: 1.25rem .5rem;
+    padding-bottom: 3rem;
+}
+
+.pitch {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: .75rem;
+    padding-inline: 1.25rem;
+}
+
+.pitch h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+}
+
+.open-tab {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 24.375rem;
+    margin-inline: auto;
+}
+
+.open-tab > .sheet {
+    display: grid;
+    gap: .875rem;
+}
+
+.open-tab .tab-title {
+    text-align: center;
+}
+
+.open-tab .line {
+    padding-block: .5rem;
+}
+
+.address {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+}
+
+.address img {
+    background: #FFFFFF;
+}
+
+.sum {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font: 400 1.5rem / 1.1 var(--font-title);
+}
+
+.open-tab .stub {
+    min-height: 8.75rem;
+}
+
+.stub .stamp {
+    justify-self: start;
+}
+
+.closed .stamp {
+    font-size: 1.75rem;
+}
+
+.holder {
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+}
+
+.holder strong {
+    display: block;
+    font: 400 1.5rem / 1.1 var(--font-title);
+}
+
+.controls {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1.5rem;
+    padding-inline: 1.25rem;
+}
+
+.controls[hidden] {
+    display: none;
+}
+
+.controls button {
+    min-height: 2.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 700 1rem / 1.2 var(--font-text);
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+    cursor: pointer;
+}
+
+.controls button:disabled {
+    text-decoration: none;
+    cursor: default;
+}
+
+/* Os postos: ora na parede, ora no chão de papel. */
+.post {
+    position: relative;
+    padding: clamp(3.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 5rem);
+}
+
+.on-paper {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.on-paper.has-teeth::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    height: 1rem;
+    background: conic-gradient(from -45deg at bottom, var(--paper) 90deg, transparent 0) 50% 0 / 2rem 1rem repeat-x;
+}
+
+.text {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    min-width: 0;
+    max-width: 38rem;
+    font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem);
+}
+
+.text .lines {
+    font-size: inherit;
+}
+
+.text .line {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: start;
+}
+
+.wide-pair {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.wide-pair + .wide-pair {
+    margin-top: clamp(4rem, 9vw, 8rem);
+}
+
+.screen img,
+figure video {
+    width: 100%;
+}
+
+.screen img,
+figure video {
+    border: 2px solid var(--ink);
+}
+
+figure video {
+    aspect-ratio: 1280 / 800;
+    background: var(--wall);
+}
+
+figcaption {
+    padding-top: .75rem;
+    font-size: 1rem;
+}
+
+/* As telas de celular já são tiras de papel: só faltava pendurar. */
+.phones {
+    display: grid;
+    gap: 3rem;
+    margin-top: 2.5rem;
+}
+
+.phones li {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    max-width: 24.375rem;
+    margin-inline: auto;
+}
+
+.phones img {
+    width: 100%;
+    box-shadow: 0 6px 10px -6px rgb(0 0 0 / .55);
+}
+
+.on-wall .screen img {
+    border-color: var(--on-wall);
+}
+
+.is-bleeding {
+    display: block;
+    margin-top: 2.5rem;
+}
+
+/* O chão da seção acaba rasgado em três partes, do tamanho da página. */
+.is-tearing {
+    padding-bottom: 0;
+    margin-bottom: 1rem;
+}
+
+.split {
+    margin-inline: calc(-1 * clamp(1.25rem, 5vw, 5rem));
+    margin-top: clamp(3rem, 6vw, 5rem);
+    background: var(--wall);
+}
+
+.split-title {
+    padding: 0 1.25rem 1.25rem;
+    border-bottom: 3px dotted var(--wall);
+    background: var(--paper);
+    font: 400 clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem) / 1.1 var(--font-title);
+    text-align: center;
+}
+
+.split .stubs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.5rem, 2vw, 2.5rem);
+    padding: clamp(1.25rem, 2.5vw, 2.5rem) clamp(.5rem, 2vw, 2rem) 1.5rem;
+}
+
+.split .stub {
+    justify-items: center;
+    gap: .75rem;
+    padding: clamp(1rem, 3vw, 2.75rem) .375rem;
+    rotate: -1.5deg;
+}
+
+.split .stub:nth-child(2) {
+    rotate: 1deg;
+}
+
+.split .stub:nth-child(3) {
+    rotate: 2deg;
+}
+
+.split .stub-name {
+    font-size: clamp(1rem, .7rem + 1.3vw, 1.75rem);
+}
+
+.split .stub-amount {
+    font-size: clamp(1rem, 19cqi, 4rem);
+}
+
+.install {
+    display: grid;
+    align-items: start;
+    gap: 3rem;
+}
+
+.install .tab {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 46rem;
+}
+
+.install code {
+    min-width: 0;
+    font: 700 1.0625rem / 1.35 var(--font-text);
+    overflow-wrap: anywhere;
+}
+
+.install .line {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+}
+
+.closed {
+    padding: 1rem 0 4rem;
+}
+
+.bottom {
+    justify-content: space-between;
+    padding: 1rem clamp(1.25rem, 5vw, 5rem) 2rem;
+    border-top: 3px dotted var(--on-wall);
+}
+
+@media (min-width: 700px) {
+    .phones {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.25rem, 3vw, 3.5rem);
+    }
+
+    .phones li:nth-child(2) {
+        margin-top: 3rem;
+    }
+
+    .phones li:nth-child(3) {
+        margin-top: 6rem;
+    }
+
+    .open-tab > .sheet,
+    .install .tab {
+        padding-inline: 1.5rem;
+    }
+}
+
+@media (min-width: 1000px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr) 24.375rem minmax(0, 1fr);
+        grid-template-rows: 1fr auto auto;
+        gap: 0 clamp(2rem, 4vw, 4.5rem);
+        padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+    }
+
+    .open-tab {
+        grid-column: 2;
+        grid-row: 1 / -1;
+    }
+
+    .pitch {
+        grid-column: 1;
+        grid-row: 1;
+        align-content: start;
+        gap: 1.5rem;
+        padding: 2.75rem 0 0;
+    }
+
+    .pitch h1 {
+        font-size: clamp(2.5rem, 4.1vw, 3.75rem);
+    }
+
+    .holder {
+        padding: 0;
+        font-size: 1.25rem;
+    }
+
+    .holder strong {
+        font-size: 2.5rem;
+    }
+
+    .holder.is-left {
+        grid-column: 1;
+        grid-row: 2;
+        text-align: right;
+    }
+
+    .holder.is-right {
+        grid-column: 3;
+        grid-row: 2;
+    }
+
+    .holder {
+        padding-bottom: 5rem;
+    }
+
+    .controls {
+        grid-column: 3;
+        grid-row: 3;
+        justify-content: end;
+        padding: 0;
+    }
+
+    .post#pedir {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .phones {
+        margin-top: 0;
+    }
+
+    .wide-pair {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .wide-pair.is-flipped {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .is-flipped .text {
+        order: 2;
+    }
+
+    .text.is-row {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+        gap: clamp(2rem, 4vw, 4rem);
+        max-width: none;
+    }
+
+    .install {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .install .text {
+        padding-top: 2.75rem;
+    }
+}
+
+@media (min-width: 1800px) {
+    html {
+        font-size: 125%;
+    }
+}
+
+.hero .stub {
+    transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .hero.is-playing .stub {
+        animation: tear-left var(--tear) .9s backwards;
+    }
+
+    .hero.is-playing .stub:nth-child(even) {
+        animation-name: tear-right;
+    }
+
+    .hero.is-playing .stamp,
+    .hero.is-playing .stub-hint {
+        animation: land var(--stamp) 1.7s backwards;
+    }
+}
+
+@keyframes tear-left {
+    from {
+        margin-inline: -.625rem -.75rem;
+        rotate: 0deg;
+        translate: 0 -1.5rem;
+    }
+}
+
+@keyframes tear-right {
+    from {
+        margin-inline: -.75rem -.625rem;
+        rotate: 0deg;
+        translate: 0 -1.5rem;
+    }
+}
+
+@keyframes land {
+    from {
+        opacity: 0;
+        scale: 1.8;
+    }
+}
