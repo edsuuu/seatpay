@@ -1,0 +1,13 @@
+[
+    {"name": "menu-empty", "scene": "emptyMenuEditor"},
+    {"name": "menu", "scene": "menuEditor"},
+    {"name": "menu-sixty-items", "scene": "menuOfSixty"},
+    {"name": "item", "scene": "menuEditor", "steps": [{"click": "Sanduíche de pernil"}, {"see": "Grupo de opções"}]},
+    {"name": "item-refused", "scene": "menuEditor", "steps": [{"click": "Bolinho de feijoada"}, {"fill": ["Preço em reais", "0"]}, {"click": "Salvar item"}, {"see": "maior que zero"}]},
+    {"name": "category", "scene": "menuEditor", "steps": [{"click": "Nova categoria"}, {"see": "Ordem no cardápio"}]},
+    {"name": "house", "scene": "house"},
+    {"name": "table", "scene": "house", "steps": [{"click": "Mesa 1"}, {"see": "Trocar o QR"}]},
+    {"name": "person-refused", "scene": "house", "steps": [{"click": "Nova pessoa"}, {"click": "Salvar pessoa"}, {"see": "Preencha o nome"}]},
+    {"name": "qr-sheet-empty", "scene": "emptyQrSheet"},
+    {"name": "qr-sheet", "scene": "qrSheet"}
+]

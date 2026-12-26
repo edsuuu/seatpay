@@ -1,0 +1,230 @@
+/*
+ * A comanda do cliente, o login e o simulador: papel sobre a parede.
+ *
+ * No celular, os pedaços se empilham e parecem uma tira só. De 768 px para cima a comanda se desdobra: à esquerda
+ * a tira de 390 px da ficha, à direita o resto do mesmo papel, com o picote da dobra no meio.
+ */
+@import "./menu.css";
+@import "./bill.css";
+
+body {
+    background: var(--wall);
+}
+
+.guest {
+    display: grid;
+    align-content: start;
+    min-height: 100dvh;
+    padding-bottom: 2rem;
+    overflow-x: clip;
+}
+
+.open-tab {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+.sheet {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+}
+
+.head {
+    display: grid;
+    gap: .75rem;
+}
+
+.friends summary,
+.divide summary {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-height: 3rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+}
+
+.friends[open],
+.divide[open] {
+    padding-bottom: .75rem;
+}
+
+.pin {
+    font: 400 2rem / 1 var(--font-title);
+    letter-spacing: .08em;
+}
+
+.to-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    min-height: 3rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+}
+
+.claim {
+    cursor: pointer;
+}
+
+.claim .line-name {
+    text-decoration: underline dotted;
+    text-underline-offset: .25rem;
+}
+
+.order {
+    gap: 1rem;
+}
+
+/* O pé: a conta e os canhotos. */
+.foot {
+    min-width: 0;
+    scroll-margin-top: 1rem;
+}
+
+.divide-form {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: end;
+    gap: .75rem;
+}
+
+.divide-form .field {
+    display: contents;
+}
+
+.divide-form label,
+.divide-form .problem {
+    grid-column: 1 / -1;
+}
+
+.divide-form .button {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.stub .choice {
+    font-size: 1rem;
+    line-height: 1.15;
+}
+
+.stub .button {
+    width: 100%;
+    padding-inline: .5rem;
+}
+
+.stub .stamp {
+    justify-self: start;
+}
+
+.stub-paying {
+    display: grid;
+    gap: 1rem;
+}
+
+.stub-paying .simulated {
+    margin-inline: -.875rem;
+}
+
+.stub-paying .stub-amount {
+    font-size: 2.5rem;
+}
+
+.amount {
+    font: 400 clamp(2.25rem, 14vw, 3.25rem) / 1 var(--font-title);
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .guest {
+        padding: 2rem 1rem;
+    }
+
+    .open-tab {
+        grid-template-columns: minmax(20rem, 24.375rem) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        max-width: 73.125rem;
+    }
+
+    .open-tab > * {
+        grid-column: 1;
+        align-self: start;
+    }
+
+    .open-tab > .is-right {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: stretch;
+        border-left: 3px dashed var(--rule);
+    }
+
+    .sheet {
+        padding: 1.5rem;
+    }
+
+    .sheet.has-hole {
+        padding-top: 3rem;
+    }
+
+    .send {
+        margin-inline: -1.5rem;
+        padding-inline: 1.5rem;
+    }
+
+    /* Do outro lado da dobra o cardápio está sempre aberto, então não promete fechar. */
+    .order .menu > summary {
+        pointer-events: none;
+    }
+
+    .menu > summary::after,
+    .menu[open] > summary::after {
+        content: none;
+    }
+
+    /* Comanda sem cardápio: dois pedaços do mesmo tamanho. */
+    .open-tab.is-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 48.75rem;
+    }
+
+    .open-tab.is-pair > .sheet {
+        grid-row: 1 / span 2;
+        align-self: stretch;
+    }
+
+    .guest:has(.is-centered) {
+        align-content: center;
+    }
+}
+
+@media (min-width: 1200px) {
+    .order {
+        padding-inline: 2rem;
+    }
+
+    .send {
+        margin-inline: -2rem;
+        padding-inline: 2rem;
+    }
+}
+
+/* Empilhado, só o último pedaço tem serrilha: o resto é a mesma tira. */
+@media (max-width: 767.98px) {
+    .open-tab > .sheet:not(:last-child) {
+        margin-bottom: 0;
+        box-shadow: none;
+    }
+
+    .open-tab > .sheet:not(:last-child)::after {
+        content: none;
+    }
+}

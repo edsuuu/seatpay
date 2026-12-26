@@ -1,0 +1,8 @@
+[
+    {"name": "empty", "scene": "emptyKitchen"},
+    {"name": "rail", "scene": "kitchenRail"},
+    {"name": "ticket-down", "scene": "kitchenRail", "steps": [{"click": "Mesa"}, {"see": "Começar"}]},
+    {"name": "thirty-tickets", "scene": "kitchenOfThirty"},
+    {"name": "bar-for-manager", "scene": "barForManager"},
+    {"name": "sold-out", "scene": "soldOutList"}
+]

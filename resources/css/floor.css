@@ -1,0 +1,112 @@
+/* Salão: o que levar e as mesas em grade. Mesa aberta é papel; mesa livre é um lugar vazio na parede. */
+@import "./desk.css";
+@import "./menu.css";
+@import "./bill.css";
+
+.staff > .salon {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+    max-width: none;
+}
+
+.to-deliver .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.spots {
+    min-width: 0;
+    color: var(--on-wall);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+    gap: 1.25rem;
+}
+
+.grid > li {
+    display: grid;
+    min-width: 0;
+}
+
+.spot {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: .5rem;
+    min-width: 0;
+    min-height: 9rem;
+    padding: 1.25rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.spot:not(.tab) {
+    margin-bottom: .5rem;
+    border: 3px dashed var(--on-wall);
+}
+
+.spot.tab {
+    padding-top: 2.25rem;
+}
+
+.spot:focus-visible {
+    outline: 3px solid var(--on-wall);
+    outline-offset: 3px;
+}
+
+.spot-name {
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+@media (hover: hover) {
+    .spot:hover .spot-name {
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: .25rem;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .spot {
+        padding-inline: .75rem;
+    }
+
+    .spot-name {
+        font-size: 1.375rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .staff > .salon {
+        grid-template-columns: minmax(20rem, 24.375rem) minmax(0, 1fr);
+    }
+}
+
+.pin-box {
+    display: grid;
+    justify-items: start;
+    gap: .5rem;
+}
+
+.big-pin {
+    font: 400 3.5rem / 1 var(--font-title);
+    letter-spacing: .08em;
+}
+
+.person {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.staff > .order-entry {
+    max-width: 73.125rem;
+}

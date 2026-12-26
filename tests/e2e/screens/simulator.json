@@ -1,0 +1,6 @@
+[
+    { "name": "pending", "scene": "simulator" },
+    { "name": "approved", "scene": "simulator", "steps": [{ "click": "Pagar no simulador" }, { "see": "Pode voltar" }] },
+    { "name": "declined", "scene": "simulator", "steps": [{ "click": "Recusar" }, { "see": "tentar de novo" }] },
+    { "name": "expired", "scene": "simulatorExpired" }
+]

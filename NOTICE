@@ -1,0 +1,20 @@
+seatpay
+Copyright (c) 2026 edsuuu. Licença MIT, no arquivo LICENSE.
+
+Este repositório traz cópias de obras de terceiros:
+
+- Alfa Slab One, fonte. Copyright 2016 The Alfa Slab One Project Authors.
+  SIL Open Font License 1.1. Arquivos em public/fonts/ e site/fonts/, com a
+  licença em OFL.txt ao lado deles.
+- Courier Prime, fonte. Copyright dos autores citados em OFL.txt.
+  SIL Open Font License 1.1. Mesmos lugares.
+- Lucide, ícones. Copyright (c) 2026 Lucide Icons and Contributors.
+  Licença ISC. Arquivos em resources/views/components/icon/, com a licença em
+  LICENSE na mesma pasta.
+
+O QR code em site/qr-code.svg foi gerado com bacon/bacon-qr-code (BSD-2-Clause).
+
+As dependências não são copiadas para cá: o Composer e o npm as baixam, cada uma
+com a sua licença. Entre as usadas só nos testes estão Playwright (Apache-2.0),
+axe-core (MPL-2.0) e os binários do PostgreSQL empacotados por
+@embedded-postgres (MIT, com o PostgreSQL sob a PostgreSQL License).

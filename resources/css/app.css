@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./tab.css" layer(components);
+
+@theme inline {
+    --color-paper: var(--paper);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-accent: var(--accent);
+    --color-on-accent: var(--on-accent);
+    --color-rule: var(--rule);
+    --color-wall: var(--wall);
+    --color-on-wall: var(--on-wall);
+    --font-display: var(--font-title);
+    --font-body: var(--font-text);
+}
+
+@font-face {
+    font-family: "Alfa Slab One";
+    src: url("/fonts/alfa-slab-one-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    src: url("/fonts/courier-prime-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    src: url("/fonts/courier-prime-700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@layer base {
+    html {
+        color-scheme: light dark;
+        scroll-padding-block: 1rem 7rem;
+    }
+
+    /* Em tela grande a comanda cresce inteira, papel e letra juntos. */
+    @media (min-width: 1800px) {
+        html {
+            font-size: 125%;
+        }
+    }
+
+    body {
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 1.125rem / 1.35 var(--font-text);
+    }
+
+    h2,
+    h3 {
+        font: 400 1.5rem / 1.1 var(--font-title);
+        text-wrap: balance;
+    }
+
+    small {
+        font-size: 1rem;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    [tabindex="-1"]:focus {
+        outline: 0;
+    }
+
+    summary {
+        cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+}
+
+@layer components {
+    .icon {
+        flex: none;
+        display: inline-block;
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .money {
+        white-space: nowrap;
+    }
+
+    .soft {
+        color: var(--ink-soft);
+    }
+
+    .late {
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .notice {
+        display: flex;
+        gap: .625rem;
+        padding: .75rem;
+        border: 2px solid var(--accent);
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .notice .icon {
+        color: var(--accent);
+    }
+
+    .connection {
+        position: sticky;
+        z-index: 3;
+        top: 0;
+        padding: .5rem;
+        background: var(--paper);
+        color: var(--ink);
+    }
+
+    .connection:not(:has(p:not([hidden]))) {
+        display: none;
+    }
+
+    .connection .notice {
+        max-width: 42rem;
+        margin-inline: auto;
+    }
+
+    .form {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .field {
+        display: grid;
+        gap: .25rem;
+        min-width: 0;
+    }
+
+    .field input {
+        width: 100%;
+        min-width: 0;
+        min-height: 3rem;
+        padding: .5rem .75rem;
+        border: 2px solid var(--ink-soft);
+        border-radius: 0;
+        background: transparent;
+        color: inherit;
+    }
+
+    .field [aria-invalid] {
+        border-color: var(--accent);
+    }
+
+    .problem {
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        min-width: 2.75rem;
+        min-height: 3rem;
+        padding: .5rem 1rem;
+        border: 2px solid var(--ink-soft);
+        color: var(--ink);
+        font-weight: 700;
+        line-height: 1.15;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .button:active {
+        translate: 0 1px;
+    }
+
+    .button-main {
+        width: 100%;
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .button:disabled {
+        opacity: .6;
+        cursor: progress;
+    }
+
+    @media (hover: hover) {
+        .button:hover {
+            border-color: var(--ink);
+        }
+
+        .button-main:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+    }
+
+    .simulated {
+        display: flex;
+        align-items: center;
+        gap: .625rem;
+        padding: .625rem .875rem;
+        background: var(--accent);
+        color: var(--on-accent);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .qr {
+        display: grid;
+        justify-items: center;
+        gap: .5rem;
+    }
+
+    .qr-code {
+        width: 15rem;
+        max-width: 100%;
+        background: #FFFFFF;
+    }
+
+    .qr-code svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .qr figcaption {
+        max-width: 100%;
+        font-size: 1rem;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .post {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .5rem 1rem;
+        padding: .75rem 1rem;
+        border-bottom: 2px solid var(--ink);
+    }
+
+    .post h1 {
+        margin-right: auto;
+        font: 400 1.75rem / 1 var(--font-title);
+    }
+
+    .post-switch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+    }
+
+    .post-switch a {
+        display: inline-flex;
+        align-items: center;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        text-decoration: underline;
+        text-underline-offset: .25rem;
+    }
+
+    .post-switch [aria-current] {
+        font-weight: 700;
+        text-decoration-thickness: 3px;
+    }
+
+    .staff {
+        padding: 1rem;
+    }
+
+    .staff h2 {
+        margin: 1.25rem 0 .5rem;
+    }
+
+    .staff .tab-title {
+        font-size: 2rem;
+    }
+}

@@ -1,0 +1,274 @@
+/* Caixa: a única tabela do produto, a comanda ao lado e a fita do dia. */
+@import "./desk.css";
+@import "./bill.css";
+@import "./tape.css";
+
+.counter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.counter:not(.has-detail) {
+    max-width: 73.125rem;
+}
+
+.ledger-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.25rem;
+}
+
+.ledger table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ledger th,
+.ledger td {
+    padding: .625rem .5rem;
+    border-bottom: 1px dashed var(--ink-soft);
+}
+
+/* Só o que alguém digitou quebra no meio da palavra: valor e título de coluna guardam a largura deles. */
+.ledger tbody th,
+.ledger .ledger-people {
+    overflow-wrap: anywhere;
+}
+
+.ledger thead th {
+    padding-block: .5rem;
+    border-bottom: 2px solid var(--ink);
+    font-weight: 700;
+    text-align: right;
+    vertical-align: bottom;
+}
+
+.ledger td {
+    text-align: right;
+}
+
+.ledger td[data-label] {
+    white-space: nowrap;
+}
+
+.ledger :is(th, td):first-child,
+.ledger thead th:nth-child(2),
+.ledger .ledger-people {
+    text-align: left;
+}
+
+.ledger tbody th {
+    font: 400 1.25rem / 1.1 var(--font-title);
+}
+
+.ledger tbody a {
+    display: flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+}
+
+.ledger .ledger-due {
+    font-weight: 700;
+}
+
+/* Colunas de largura escrita: no WebKit, a tabela automática sobrepunha os valores em 1920 px. */
+@media (min-width: 768px) {
+    .ledger table {
+        table-layout: fixed;
+    }
+
+    .ledger thead th:first-child {
+        width: 10rem;
+    }
+
+    .ledger thead th:nth-child(n + 3) {
+        width: clamp(8rem, 14vw, 8.75rem);
+    }
+
+    .ledger :is(th, td):nth-child(n + 3) {
+        padding-inline: .25rem;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .ledger :is(th, td):nth-child(5) {
+        display: none;
+    }
+}
+
+.ledger .is-current :is(th, a) {
+    text-decoration-thickness: 4px;
+}
+
+.ledger .is-current th {
+    border-left: .375rem solid var(--accent);
+    padding-left: .75rem;
+}
+
+/* Abaixo de 768 px cada linha vira um bloco: mesa no alto, pessoas embaixo e os quatro valores em duas colunas. */
+@media (max-width: 767.98px) {
+    .ledger thead {
+        display: none;
+    }
+
+    .ledger table,
+    .ledger tbody {
+        display: block;
+    }
+
+    .ledger table {
+        border-top: 2px solid var(--ink);
+    }
+
+    .ledger tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .5rem .75rem;
+        padding-block: .75rem 1rem;
+        border-bottom: 1px dashed var(--ink-soft);
+    }
+
+    .ledger tbody :is(th, td) {
+        padding: 0;
+        border-bottom: 0;
+        text-align: left;
+    }
+
+    .ledger tbody th,
+    .ledger .ledger-people {
+        grid-column: 1 / -1;
+    }
+
+    .ledger tbody th {
+        font-size: 1.5rem;
+    }
+
+    .ledger td[data-label] {
+        white-space: normal;
+    }
+
+    .ledger td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--ink-soft);
+        font-size: 1rem;
+        font-weight: 400;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    .has-detail .ledger {
+        display: none;
+    }
+}
+
+/* Com a comanda ao lado, a tabela estreita fica com mesa, total e falta: o resto a comanda já mostra. */
+@media (min-width: 1024px) {
+    .has-detail {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+    .has-detail .ledger :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(5)) {
+        display: none;
+    }
+}
+
+.detail {
+    width: 100%;
+    max-width: 40rem;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.payment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem .75rem;
+    padding-block: .75rem;
+    border-bottom: 1px dashed var(--ink-soft);
+}
+
+.payment .staff-item-tools {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+}
+
+.payment-more {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: .375rem .75rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.detail .foot > .sheet {
+    border-top: 3px dashed var(--ink);
+}
+
+.receive-all {
+    display: grid;
+    gap: .75rem;
+}
+
+.receive {
+    display: grid;
+    gap: .5rem;
+}
+
+.receive .button {
+    padding-inline: .25rem;
+}
+
+.receive-all .receive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.receive-all .button {
+    min-height: 3.5rem;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.staff > .closing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+    max-width: 40rem;
+}
+
+.closing-last {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.on-wall {
+    color: var(--on-wall);
+}
+
+.blocker {
+    padding-block: .75rem;
+    border-bottom: 1px dashed var(--ink-soft);
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+    .staff > .closing:has(.closing-last) {
+        grid-template-columns: minmax(0, 1fr) 21.25rem;
+        max-width: 62rem;
+    }
+}

@@ -1,0 +1,32 @@
+name: Erro
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+    - type: markdown
+      attributes:
+          value: Não cole dado de cliente nem de equipe. Falha de segurança não vai em issue, veja o SECURITY.md.
+    - type: dropdown
+      attributes:
+          label: Em que tela
+          options: [Comanda do cliente, Cozinha e bar, Salão, Caixa e fechamento, Gerência, Instalação, Página do projeto]
+      validations:
+          required: true
+    - type: textarea
+      attributes:
+          label: O que você fez
+          description: Passos para repetir, de preferência com os dados de seatpay:demo
+      validations:
+          required: true
+    - type: textarea
+      attributes:
+          label: O que aconteceu e o que você esperava
+      validations:
+          required: true
+    - type: input
+      attributes:
+          label: Onde
+          description: Aparelho, navegador, versão do PHP e banco
+    - type: textarea
+      attributes:
+          label: Registro
+          description: Trecho de storage/logs, sem dado de cliente

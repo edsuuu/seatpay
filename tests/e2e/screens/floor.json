@@ -1,0 +1,11 @@
+[
+    {"name": "empty", "scene": "emptyFloor"},
+    {"name": "grid", "scene": "floorGrid"},
+    {"name": "forty-tables", "scene": "floorOfForty"},
+    {"name": "table-free", "scene": "floorFree"},
+    {"name": "table-open", "scene": "floorOpen"},
+    {"name": "table-qr", "scene": "floorOpen", "steps": [{"open": "Mostrar o QR da mesa"}, {"open": "Cancelar um"}]},
+    {"name": "table-long", "scene": "floorLong"},
+    {"name": "order", "scene": "floorOrder"},
+    {"name": "order-refused", "scene": "floorOrder", "steps": [{"open": "Chope"}, {"click": "Pôr na comanda"}, {"see": "Tamanho"}]}
+]

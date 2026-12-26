@@ -1,0 +1,228 @@
+/* Gerência: cardápio, casa, fitas e a folha de QR. O cadastro é uma lista de papéis; o que se edita abre ao lado. */
+@import "./desk.css";
+@import "./bill.css";
+@import "./tape.css";
+
+.office {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.records {
+    min-width: 0;
+}
+
+/* Em colunas, e não em grade: categoria comprida não deixa buraco ao lado da curta. */
+.cards {
+    columns: 20rem;
+    column-gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .cards:has(> :nth-child(2):last-child) {
+        columns: 2;
+    }
+}
+
+.card {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+}
+
+.card-title,
+.record {
+    width: 100%;
+    min-height: 2.75rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.card-title {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .3rem;
+}
+
+.record {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;
+    padding-block: .625rem;
+    border-bottom: 1px dashed var(--ink-soft);
+}
+
+.record .line-name {
+    flex: 1 1 9rem;
+}
+
+.record-detail {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+    .record:hover .line-name {
+        text-decoration: underline;
+        text-underline-offset: .25rem;
+    }
+}
+
+.editor {
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+}
+
+.editor .tab-title {
+    font-size: 2.25rem;
+}
+
+.field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: .5rem .75rem;
+    border: 2px solid var(--ink-soft);
+    border-radius: 0;
+    background: var(--paper);
+    color: inherit;
+    text-overflow: ellipsis;
+}
+
+.group {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    padding-block: 1rem;
+    border-block: 1px dashed var(--ink-soft);
+}
+
+.group legend {
+    float: left;
+    width: 100%;
+    font: 400 1.25rem / 1.1 var(--font-title);
+}
+
+.pair,
+.option {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: .75rem;
+}
+
+.option {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.option .button {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 1023.98px) {
+    .has-editor .records {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .has-editor {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    }
+}
+
+.tapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    align-items: start;
+    gap: 1.5rem 1.25rem;
+}
+
+.tapes .tape {
+    max-width: none;
+}
+
+.reports-empty {
+    display: grid;
+    gap: .75rem;
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+.reports-more {
+    display: flex;
+    margin: 1.5rem auto 0;
+    background: var(--paper);
+}
+
+.labels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+}
+
+/* A etiqueta é papel branco nos dois temas: ela sai da tela para a mesa. */
+.label {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: .5rem;
+    min-width: 0;
+    padding: 1.25rem 1rem;
+    background: #FFFFFF;
+    color: #1C1712;
+    text-align: center;
+    break-inside: avoid;
+}
+
+.label h3 {
+    font-size: 2rem;
+    overflow-wrap: anywhere;
+}
+
+.label .qr {
+    min-width: 0;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+    html {
+        color-scheme: only light;
+        font-size: 11pt;
+    }
+
+    body,
+    .staff {
+        display: block;
+        padding: 0;
+        background: #FFFFFF;
+    }
+
+    .post,
+    .connection,
+    .wall-head {
+        display: none;
+    }
+
+    .labels {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6mm;
+    }
+
+    .label {
+        padding: 6mm 4mm;
+        border: 1px dashed #8A8172;
+    }
+
+    .label .qr-code {
+        width: 55mm;
+    }
+}

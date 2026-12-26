@@ -1,0 +1,165 @@
+/* Cozinha e bar: o trilho. Letra grande, para ler de longe. */
+@import "./desk.css";
+
+.staff > .board {
+    max-width: none;
+}
+
+/* Só o trilho rola de lado, dentro da área dele. */
+.rail {
+    margin-inline: -1rem;
+    padding: 0 1rem 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+}
+
+/* Pelo teclado o trilho anda solto: no Firefox, o encaixe devolvia cada passo da seta para o começo. */
+.rail:focus-visible {
+    outline: 3px solid var(--on-wall);
+    outline-offset: -3px;
+    scroll-snap-type: none;
+}
+
+.rail ol {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    width: max-content;
+    min-width: 100%;
+    border-top: .5rem solid var(--ink);
+}
+
+.ticket {
+    flex: none;
+    width: min(100vw - 2rem, 21.25rem);
+    scroll-snap-align: start;
+    font-size: 1.375rem;
+}
+
+.ticket-table {
+    font-size: 2.25rem;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.ticket-grip {
+    width: 100%;
+    min-height: 2.75rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* A comanda inteira é o alvo do toque enquanto está no trilho. */
+.ticket:not(.is-down) .ticket-grip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.ticket-grip:focus-visible {
+    outline: 0;
+}
+
+.ticket:has(.ticket-grip:focus-visible) {
+    outline: 3px solid var(--on-wall);
+    outline-offset: 3px;
+}
+
+.ticket-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;
+    padding-block: .5rem .75rem;
+}
+
+.ticket .stamp-small {
+    font-size: 1.125rem;
+}
+
+.ticket .line {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ticket .line-name {
+    font-weight: 700;
+}
+
+.ticket-more {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* Tocada, a comanda desce do trilho e cresce. */
+.ticket.is-down {
+    width: min(100vw - 2rem, 30rem);
+    margin-top: 1.5rem;
+    font-size: 1.75rem;
+}
+
+.is-down .ticket-table {
+    font-size: 3rem;
+}
+
+.is-down .ticket-more {
+    font-size: 1.5rem;
+}
+
+.ticket-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    padding-top: 1.25rem;
+}
+
+.ticket-tools .button {
+    min-height: 4rem;
+    padding-inline: .25rem;
+    font-size: 1.375rem;
+}
+
+.ticket-tools .button:disabled {
+    border-color: var(--ink-soft);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: default;
+}
+
+.rail-empty {
+    display: grid;
+    gap: .75rem;
+    max-width: 30rem;
+    margin: 2rem auto .5rem;
+    font-size: 1.375rem;
+}
+
+@media (min-width: 768px) {
+    .rail {
+        margin-inline: -1.5rem;
+        padding-inline: 1.5rem;
+        scroll-padding-inline: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ticket {
+        transition: width var(--tear), margin-top var(--tear), font-size var(--tear);
+    }
+}
+
+.sold-out {
+    max-width: 48.75rem;
+    margin-inline: auto;
+}
+
+.sold-out .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.sold-out .stamp {
+    display: table;
+    margin-top: .25rem;
+}

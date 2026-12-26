@@ -1,0 +1,16 @@
+/* A fita do fechamento, no caixa e nos relatórios: estreita e comprida como papel de calculadora. */
+.tape {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    max-width: 21.25rem;
+}
+
+.tape-title {
+    overflow-wrap: anywhere;
+}
+
+.tape-rest {
+    padding-top: 1rem;
+    border-top: 1px dashed var(--ink-soft);
+}
