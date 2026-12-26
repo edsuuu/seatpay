@@ -1,4 +1,10 @@
-<footer @class(['foot', 'is-right' => ! $isOpen]) id="foot" @if (! is_null($pix)) wire:poll.2s="checkPayment" @elseif ($isOpen) wire:poll.4s @endif>
+<footer @class(['foot', 'is-right' => ! $isOpen]) id="foot">
+    {{-- O Livewire lê o wire:poll uma vez só, ao criar o elemento: ritmo novo pede elemento novo. --}}
+    @if (! is_null($pix))
+        <span hidden wire:key="poll-paying" wire:poll.2s="checkPayment"></span>
+    @elseif ($isOpen)
+        <span hidden wire:key="poll-open" wire:poll.4s></span>
+    @endif
     <section class="sheet" aria-labelledby="bill">
         <h2 id="bill" tabindex="-1" data-focus="foot">A conta</h2>
         <x-ui.notice :message="$notice" />

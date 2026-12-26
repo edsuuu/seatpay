@@ -9,6 +9,7 @@ use App\Livewire\Guest\Stubs;
 use App\Livewire\Guest\Tab;
 use App\Models\BillShare;
 use App\Models\BillSplit;
+use App\Models\FakeCharge;
 use App\Models\Guest;
 use App\Models\OrderItem;
 use App\Models\Payment;
@@ -155,6 +156,18 @@ test('each ending of the last Pix is explained on the own stub', function (Payme
     [PaymentStatusEnum::Canceled, 'cancelado'],
     [PaymentStatusEnum::Refunded, 'devolvido'],
 ]);
+
+test('the paying device asks the provider every two seconds, and learns a refusal without any notice', function (): void {
+    House::order($this->ana, ['Caipirinha' => 1]);
+    $screen = guestScreen(Stubs::class, $this->secret)
+        ->assertSeeHtml('wire:key="poll-open" wire:poll.4s')
+        ->call('payMine', 2200)
+        ->assertSeeHtml('wire:key="poll-paying" wire:poll.2s="checkPayment"');
+    FakeCharge::query()->update(['status' => PaymentStatusEnum::Declined]);
+
+    $screen->call('checkPayment')->assertDispatched('bill-changed')->assertSee('O banco recusou o Pix');
+    expect(House::bill($this->session)->dueCents)->toBe(2200);
+});
 
 test('opening the tab settles an expired Pix without the scheduler', function (): void {
     House::order($this->ana, ['Caipirinha' => 1]);
