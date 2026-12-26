@@ -160,4 +160,4 @@ O plano não mudou: as 9 tarefas viraram 5 etapas, na ordem das dependências. O
 - **A suíte entra no job que já tinha os bancos.** Opções: um job novo só para o MySQL, ou trocar o passo que rodava só o `SchemaTest`. Ficou a segunda: o serviço já estava de pé e o mesmo passo cobre os três bancos. O job passou de `race` para `suite and race`.
 - **`migrate:status` depois da suíte.** O `.env.testing` aponta para o SQLite de memória. Se um dia as variáveis do job deixarem de valer, a suíte passaria no banco errado sem ninguém ver; com esse passo, o job falha.
 - **A corrida mista não exige mais um pagamento no meio da disputa.** Opções: repetir o teste quando falhar, ou mudar o que ele cobra. Ficou a segunda. Cada pedido muda a conta, e pagar o valor antigo é recusado de propósito, então zero pagamento é um resultado certo. O teste passou a pagar o que restou depois da disputa e a exigir conta zerada e mesa fechada.
-- **Carbon 3.17.0**, por causa do aviso GHSA-3hfg-7jjg-93f8, que reprovava o job `audit`.
+- **Carbon 3.17.0**, por causa dos avisos GHSA-3hfg-7jjg-93f8 e GHSA-5cvh-686p-h46c, que reprovavam o job `audit`.
