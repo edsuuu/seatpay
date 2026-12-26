@@ -82,28 +82,37 @@ final readonly class TableSessionService
      */
     public function renewPin(int $sessionId): string
     {
-        return $this->sessionLock->run($sessionId, function (TableSession $session): string {
-            do {
-                $pin = TablePin::generate();
-            } while ($pin === $session->pin);
-            $session->update(['pin' => $pin, 'failed_pin_attempts' => 0]);
-
-            return $pin;
-        });
+        return $this->sessionLock->run($sessionId, $this->changePin(...));
     }
 
     /**
-     * O aparelho removido não vê, não pede e não paga mais. Os itens dele continuam na conta.
+     * @throws RandomException
+     */
+    private function changePin(TableSession $session): string
+    {
+        do {
+            $pin = TablePin::generate();
+        } while ($pin === $session->pin);
+        $session->update(['pin' => $pin, 'failed_pin_attempts' => 0]);
+
+        return $pin;
+    }
+
+    /**
+     * O aparelho removido não vê, não pede e não paga mais, e o código da mesa muda na mesma trava, para ele não
+     * voltar com o que viu. Os itens dele continuam na conta.
      *
      * @throws BusinessRuleException
      * @throws Throwable
      */
     public function removeGuest(int $sessionId, int $guestId): void
     {
-        $this->sessionLock->run($sessionId, fn (TableSession $session): int => $session->guests()
-            ->whereKey($guestId)
-            ->whereNull('revoked_at')
-            ->update(['revoked_at' => now()]));
+        $this->sessionLock->run($sessionId, function (TableSession $session) use ($guestId): void {
+            $revoked = $session->guests()->whereKey($guestId)->whereNull('revoked_at')->update(['revoked_at' => now()]);
+            if ($revoked > 0) {
+                $this->changePin($session);
+            }
+        });
     }
 
     /**

@@ -25,7 +25,7 @@
                     @foreach ($session['people'] as $id => $nickname)
                         <li class="line person" wire:key="guest-{{ $id }}" data-testid="person">
                             <span class="line-name">{{ $nickname }}</span>
-                            <button class="button" type="button" wire:click="removeGuest({{ $session['id'] }}, {{ $id }})" wire:confirm="Remover {{ $nickname }} da comanda? O aparelho deixa de pedir e de pagar; o que já foi pedido continua na conta." aria-label="Remover {{ $nickname }}">Remover</button>
+                            <button class="button" type="button" wire:click="removeGuest({{ $session['id'] }}, {{ $id }})" wire:confirm="Remover {{ $nickname }} da comanda? O aparelho deixa de pedir e de pagar, e o código da mesa muda. O que já foi pedido continua na conta." aria-label="Remover {{ $nickname }}">Remover</button>
                         </li>
                     @endforeach
                 </ul>

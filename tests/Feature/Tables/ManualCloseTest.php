@@ -59,3 +59,18 @@ test('the waiter removes a device of this tab only, and what it ordered stays on
         ->and(fn () => House::pix($this->ana))->toThrow(BusinessRuleException::class, 'saiu da comanda')
         ->and(fn () => House::order($this->ana, ['Caipirinha' => 1]))->toThrow(BusinessRuleException::class, 'saiu da comanda');
 });
+
+test('removing a device changes the code: the old one is refused and the others stay', function (): void {
+    $bia = House::guest($this->session, 'Bia');
+    $oldPin = $this->session->refresh()->pin;
+    $this->tables->removeGuest($this->session->id, House::guest(House::open(2), 'Caio')->id);
+    expect($this->session->refresh()->pin)->toBe($oldPin);
+
+    $this->tables->removeGuest($this->session->id, $this->ana->id);
+    House::order($bia, ['Caipirinha' => 1]);
+
+    expect(fn () => $this->tables->join(House::table(), $oldPin, 'Ana 2'))->toThrow(BusinessRuleException::class, 'Código errado')
+        ->and($this->tables->join(House::table(), $this->session->refresh()->pin, 'Davi'))->toHaveLength(64)
+        ->and($bia->refresh()->revoked_at)->toBeNull()
+        ->and(House::bill($this->session)->dueCents)->toBe(2200);
+});
