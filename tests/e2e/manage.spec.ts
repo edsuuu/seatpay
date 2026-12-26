@@ -15,7 +15,7 @@ test('a new item with options goes from the form to the phone of the guest, and 
     await manager.getByLabel('Preço em reais').fill('18,50');
     await manager.getByRole('button', { name: 'Novo grupo de opções' }).click();
     await manager.getByLabel('Nome do grupo').fill('Recheio');
-    await manager.getByLabel('Opção', { exact: true }).fill('Queijo');
+    await manager.getByLabel('Opção', { exact: true }).fill('Palmito');
     await manager.getByRole('button', { name: 'Salvar item' }).click();
     const record = manager.getByRole('button', { name });
     await expect(record).toContainText('R$ 18,50');
@@ -52,7 +52,7 @@ test('a new person enters on the own post, and stays out once disabled', async (
     await manager.getByRole('button', { name: 'Nova pessoa' }).click();
     await manager.getByLabel('Nome', { exact: true }).fill('Teca');
     await manager.getByLabel('E-mail').fill(email);
-    await manager.getByLabel('Posto').selectOption('cashier');
+    await manager.getByLabel('Posto', { exact: true }).selectOption('cashier');
     await manager.getByLabel(/^Senha/).fill('boteco-de-teste');
     await manager.getByRole('button', { name: 'Salvar pessoa' }).click();
     const record = manager.getByRole('button', { name: /^Teca/ }).last();

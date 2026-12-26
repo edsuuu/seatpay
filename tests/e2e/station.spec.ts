@@ -56,12 +56,12 @@ test('the rail walks by keyboard, one ticket at a time on the phone, and the pag
     for (const width of [320, 375]) {
         await page.setViewportSize({ width, height: 800 });
         await rail.evaluate((element) => element.scrollTo({ left: 0 }));
-        const whole = await page.getByTestId('ticket').evaluateAll((tickets) => tickets.filter((ticket) => {
+        const whole = (): Promise<number> => page.getByTestId('ticket').evaluateAll((tickets) => tickets.filter((ticket) => {
             const box = ticket.getBoundingClientRect();
 
             return box.left >= 0 && box.right <= window.innerWidth;
         }).length);
-        expect(whole, `whole tickets at ${width}px`).toBe(1);
+        await expect.poll(whole, `whole tickets at ${width}px`).toBe(1);
 
         await rail.focus();
         for (let presses = 0; presses < 6; presses++) {

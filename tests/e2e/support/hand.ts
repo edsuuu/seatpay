@@ -62,6 +62,7 @@ export class Hand {
                 return;
             }
             await target.page().keyboard.press('Tab');
+            await target.page().evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
         }
         throw new Error(`the keyboard never reached ${target.toString()}`);
     }

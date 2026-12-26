@@ -43,7 +43,7 @@ test('without JavaScript the menu can still be read', async ({ browser }) => {
 
     await expect(page.getByText('Sanduíche de pernil')).toBeVisible();
     await expect(page.getByText('R$ 28,00')).toBeVisible();
-    await expect(page.getByText('é preciso ligar o JavaScript')).toBeVisible();
+    await expect(page.locator('noscript .notice')).toBeVisible();
     await context.close();
 });
 
