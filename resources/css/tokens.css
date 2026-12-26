@@ -1,4 +1,7 @@
-/* Tokens da ficha seatpay: papel, tinta e vermelho-tomate, nos dois temas. */
+/*
+ * Tokens da ficha seatpay: papel, tinta e vermelho-tomate, nos dois temas.
+ * A parede é a mesma nos dois: a ficha só dá uma, e é ela que mostra onde o papel acaba.
+ */
 :root {
     --paper: #FFF6D6;
     --ink: #1F1A14;
@@ -6,8 +9,12 @@
     --accent: #BF311C;
     --on-accent: #FFFFFF;
     --rule: #D9CFA8;
+    --wall: #BF311C;
+    --on-wall: #FFFFFF;
     --font-title: "Alfa Slab One", Rockwell, "Roboto Slab", serif;
     --font-text: "Courier Prime", "Courier New", monospace;
+    --tear: 300ms cubic-bezier(.3, 0, .2, 1);
+    --stamp: 140ms cubic-bezier(.3, 0, .2, 1);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -1,0 +1,22 @@
+/* Cozinha e bar: o trilho. A forma final é da próxima etapa. */
+.rail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: .5rem .25rem 1.25rem;
+    overflow-x: auto;
+    border-top: 6px solid var(--ink);
+}
+
+.ticket {
+    flex: 0 0 min(100%, 21.25rem);
+    font-size: 1.375rem;
+}
+
+.staff .line {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.staff .line small {
+    display: block;
+}
