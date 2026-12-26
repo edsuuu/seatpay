@@ -84,8 +84,16 @@
         table-layout: fixed;
     }
 
+    .ledger thead th:first-child {
+        width: 10rem;
+    }
+
     .ledger thead th:nth-child(n + 3) {
-        width: 8rem;
+        width: clamp(8rem, 14vw, 8.75rem);
+    }
+
+    .ledger :is(th, td):nth-child(n + 3) {
+        padding-inline: .25rem;
     }
 }
 
@@ -171,14 +179,6 @@
 @media (min-width: 1024px) and (max-width: 1439.98px) {
     .has-detail .ledger :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(5)) {
         display: none;
-    }
-
-    .has-detail .ledger thead th:nth-child(n + 3) {
-        width: 7.125rem;
-    }
-
-    .has-detail .ledger :is(th, td):nth-child(n + 3) {
-        padding-inline: .25rem;
     }
 }
 
