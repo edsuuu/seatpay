@@ -4,6 +4,8 @@ Conferida em 26/12/2026, na branch `work/build`, commit `59618e6`. Os critérios
 
 **Quem conferiu.** O plano pedia um QA que não tivesse escrito o código. Aqui foi o mesmo agente que fez a última etapa, então a independência foi menor. Também não houve navegador neste Mac, por regra: o roteiro foi percorrido por HTTP, usando os botões e os dados que cada tela entregou, e tudo o que é de tela veio do GitHub Actions.
 
+**Depois da revisão independente** entraram ajustes pequenos (lista em [decisoes.md](decisoes.md), "Ajustes antes de publicar"). Eles estão na seção "Ajustes antes de publicar", com a execução do CI que os provou. As tabelas abaixo são da conferência no commit `59618e6`.
+
 **Resumo:** os 37 critérios passaram no que dava para testar. Continuam **não testados** o celular de verdade, a câmera lendo o QR, o Safari do iPhone, o leitor de tela, a impressão em papel e a suíte completa em MySQL.
 
 ## Comandos
@@ -32,6 +34,18 @@ Execução [51924364206](https://github.com/edsuuu/seatpay/actions/runs/51924364
 | record (prints e vídeo) | passou |
 
 Nenhum teste precisou da segunda tentativa. O teste pulado em cada navegador é a leitura do QR por `BarcodeDetector`.
+
+## Ajustes antes de publicar
+
+Na pasta de trabalho, em 26/12/2026: `composer check` com "318 passed (21550 assertions)", `composer race` com "15 passed" e `composer release` com "36 passed", os três com saída 0.
+
+Execução [51930797254](https://github.com/edsuuu/seatpay/actions/runs/51930797254), commit `7591b1b`, todos os jobs verdes: check com 318 testes, corrida em SQLite, PostgreSQL 18 e MySQL 8.4 com 15 cada, e 115 testes com 1 pulado no Chromium, no Firefox e no WebKit. Nenhum precisou da segunda tentativa.
+
+| Ajuste | Prova |
+|---|---|
+| Remover um aparelho troca o código da mesa (critérios 4 e 25) | `ManualCloseTest`, "removing a device changes the code": o código antigo é recusado, o novo entra e quem estava continua pedindo |
+| O nome do item não quebra no meio da palavra em 320 px (critério 32) | `cashier.spec`, "no word of an item name breaks on the smallest phone", nos três motores; fotos do caixa, do cliente e da página em 320 px olhadas |
+| Só o Firefox repete teste | `playwright.config.ts` |
 
 ## Critérios
 
@@ -112,7 +126,7 @@ Nenhum defeito aberto.
 
 ## Fotos
 
-Em [evidence/design](evidence/design): 74 telas, seis larguras e dois temas, tiradas no Chromium do CI. Foram olhadas todas as telas do produto em 375 px no tema claro e em 1440 px no escuro, e a página nas seis larguras e nos dois temas. As outras combinações passaram pela matriz, mas não foram olhadas uma a uma. O teste das fotos reprova e-mail que não seja de exemplo e caminho de pasta pessoal.
+Em [evidence/design](evidence/design): 74 telas em 375 e 1440 px, nos dois temas, tiradas no Chromium do CI. As outras quatro larguras saem no artefato `photos` de cada execução. Foram olhadas todas as telas do produto em 375 px no tema claro e em 1440 px no escuro, e a página nas seis larguras e nos dois temas. As outras combinações passaram pela matriz, mas não foram olhadas uma a uma. O teste das fotos reprova e-mail que não seja de exemplo e caminho de pasta pessoal.
 
 ## Checklist final do plano
 

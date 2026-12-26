@@ -88,7 +88,7 @@ SEATPAY_DEMO=true
 
 ## O que foi testado
 
-Resultado da execução [51924364206](https://github.com/edsuuu/seatpay/actions/runs/51924364206) do GitHub Actions, em Linux:
+Resultado da execução [51930797254](https://github.com/edsuuu/seatpay/actions/runs/51930797254) do GitHub Actions, em Linux:
 
 | O quê | Resultado |
 |---|---|

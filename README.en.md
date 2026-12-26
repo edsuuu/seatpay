@@ -28,7 +28,7 @@ Set `TRUSTED_PROXIES` to the proxy addresses, comma separated. Without it every 
 
 ## What was tested
 
-Results of GitHub Actions run [51924364206](https://github.com/edsuuu/seatpay/actions/runs/51924364206), on Linux:
+Results of GitHub Actions run [51930797254](https://github.com/edsuuu/seatpay/actions/runs/51930797254), on Linux:
 
 - Full suite: passed on SQLite. On PostgreSQL 18 it passed only on the author's machine, with `composer race:pg`. Not tested on MySQL.
 - Race with 40 processes and database constraints: passed on SQLite, PostgreSQL 18 and MySQL 8.4.
