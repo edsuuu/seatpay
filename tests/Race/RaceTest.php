@@ -64,7 +64,6 @@ test('40 processes ordering, paying and repeating notices never charge twice nor
     // Quatro aparelhos para 40 processos: quem acha o carrinho já enviado por outro é recusado e ainda pode pagar.
     $known = ['ordered+paid', 'refused+paid', 'ordered+refused', 'refused+refused', 'paid+ordered', 'paid+refused', 'refused+ordered'];
     expect(array_diff(array_keys($results), $known))->toBe([])
-        ->and(Payment::query()->where('status', PaymentStatusEnum::Approved)->count())->toBeGreaterThan(0)
         ->and(Payment::query()->where('status', '!=', PaymentStatusEnum::Approved)->count())->toBe(0)
         ->and($summary->paidCents)->toBe(approvedCents($session))
         ->and($summary->paidCents + $summary->dueCents)->toBe($summary->totalCents)
@@ -80,6 +79,13 @@ test('40 processes ordering, paying and repeating notices never charge twice nor
     } else {
         expect($summary->dueCents)->toBeGreaterThan(0);
     }
+
+    // Cada pedido muda a conta, e quem ia pagar o valor antigo é recusado: na corrida pode não sobrar um pagamento.
+    // Parada a corrida, um último pagamento tem de zerar a conta, se ela já não fechou.
+    Race::run(1, 'pay', ['session' => $session->id]);
+    expect($session->refresh()->status)->toBe(SessionStatusEnum::Closed)
+        ->and(approvedCents($session))->toBe($session->total_cents)
+        ->and((int) OrderItem::query()->sum('price_cents'))->toBe($session->total_cents);
 });
 
 test('a double tap in 20 processes gives one payment and one charge', function (): void {
