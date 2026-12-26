@@ -153,6 +153,11 @@
 }
 
 .sold-out .line {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
+}
+
+.sold-out .stamp {
+    display: table;
+    margin-top: .25rem;
 }

@@ -31,6 +31,11 @@
 .ledger td {
     padding: .625rem .5rem;
     border-bottom: 1px dashed var(--ink-soft);
+}
+
+/* Só o que alguém digitou quebra no meio da palavra: valor e título de coluna guardam a largura deles. */
+.ledger tbody th,
+.ledger .ledger-people {
     overflow-wrap: anywhere;
 }
 
@@ -163,6 +168,10 @@
     .has-detail .ledger :is(th, td):is(:nth-child(2), :nth-child(5)) {
         display: none;
     }
+
+    .has-detail .ledger tbody th {
+        min-width: 5rem;
+    }
 }
 
 .detail {
@@ -229,7 +238,7 @@
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: 1.5rem;
-    max-width: 62rem;
+    max-width: 40rem;
 }
 
 .closing-last {
@@ -250,7 +259,8 @@
 }
 
 @media (min-width: 768px) {
-    .staff > .closing {
+    .staff > .closing:has(.closing-last) {
         grid-template-columns: minmax(0, 1fr) 21.25rem;
+        max-width: 62rem;
     }
 }

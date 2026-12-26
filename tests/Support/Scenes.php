@@ -404,7 +404,7 @@ final class Scenes
      */
     public function barForManager(): array
     {
-        $this->party();
+        House::orderForTable(House::open($this->number), ['Caipirinha' => 3, 'Suco de laranja' => 1]);
 
         return $this->staffAt('gerente@seatpay.test', 'station.board', ['estacao' => 'bar']);
     }

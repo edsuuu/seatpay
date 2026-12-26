@@ -14,11 +14,15 @@
             <ul class="lines">
                 @foreach ($items as $item)
                     <li class="line" wire:key="item-{{ $item->id }}" data-testid="station-item">
-                        <span class="line-name">{{ $item->name }}</span>
+                        <span class="line-name">
+                            {{ $item->name }}
+                            @if (! $item->is_available)
+                                <x-ui.stamp size="small">esgotado</x-ui.stamp>
+                            @endif
+                        </span>
                         @if ($item->is_available)
                             <button class="button" type="button" wire:key="sell-out-{{ $item->id }}" wire:click="markSoldOut({{ $item->id }})" wire:loading.attr="disabled" data-focus="item-{{ $item->id }}" aria-label="Esgotou: {{ $item->name }}">Esgotou</button>
                         @else
-                            <x-ui.stamp size="small">esgotado</x-ui.stamp>
                             <button class="button" type="button" wire:key="restock-{{ $item->id }}" wire:click="markAvailable({{ $item->id }})" wire:loading.attr="disabled" data-focus="item-{{ $item->id }}" aria-label="Voltou: {{ $item->name }}">Voltou</button>
                         @endif
                     </li>

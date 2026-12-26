@@ -20,6 +20,12 @@
     column-gap: 1.25rem;
 }
 
+@media (min-width: 768px) {
+    .cards:has(> :nth-child(2):last-child) {
+        columns: 2;
+    }
+}
+
 .card {
     break-inside: avoid;
     margin-bottom: 1.5rem;
@@ -141,6 +147,8 @@
 }
 
 .reports-empty {
+    display: grid;
+    gap: .75rem;
     max-width: 30rem;
     margin-inline: auto;
 }
