@@ -23,13 +23,29 @@ final readonly class CartService
      */
     public function add(Guest $guest, int $menuItemId, array $optionIds, string $note, int $quantity): CartLine
     {
+        $line = $this->build($menuItemId, $optionIds, $note, $quantity);
+        $line->guest_id = $guest->id;
+        $line->save();
+
+        return $line;
+    }
+
+    /**
+     * Uma linha conferida, sem gravar: o carrinho do garçom mora na tela dele.
+     *
+     * @param  array<int, int>  $optionIds
+     *
+     * @throws BusinessRuleException
+     */
+    public function build(int $menuItemId, array $optionIds, string $note, int $quantity): CartLine
+    {
         $this->ensureQuantity($quantity);
         $note = mb_trim((string) preg_replace('/[\s\p{C}]+/u', ' ', $note));
         if (mb_strlen($note) > 140) {
             throw new BusinessRuleException('A observação aceita até 140 letras.');
         }
 
-        $menuItem = MenuItem::query()->with('optionGroups.options')->find($menuItemId);
+        $menuItem = MenuItem::query()->with('optionGroups.options', 'category')->find($menuItemId);
         if (is_null($menuItem)) {
             throw new BusinessRuleException('Este item não existe no cardápio.');
         }
@@ -37,13 +53,14 @@ final readonly class CartService
 
         sort($optionIds);
 
-        return CartLine::query()->create([
-            'guest_id' => $guest->id,
+        $line = new CartLine([
             'menu_item_id' => $menuItem->id,
             'option_ids' => $optionIds,
             'note' => $note === '' ? null : $note,
             'quantity' => $quantity,
         ]);
+
+        return $line->setRelation('menuItem', $menuItem);
     }
 
     /**
