@@ -53,7 +53,8 @@ test('40 processes ordering, paying and repeating notices never charge twice nor
     $session->refresh();
     $summary = app(BillService::class)->summary($session);
 
-    $known = ['ordered+paid', 'ordered+refused', 'refused+refused', 'paid+ordered', 'paid+refused', 'refused+ordered'];
+    // Quatro aparelhos para 40 processos: quem acha o carrinho já enviado por outro é recusado e ainda pode pagar.
+    $known = ['ordered+paid', 'refused+paid', 'ordered+refused', 'refused+refused', 'paid+ordered', 'paid+refused', 'refused+ordered'];
     expect(array_diff(array_keys($results), $known))->toBe([])
         ->and(Payment::query()->where('status', PaymentStatusEnum::Approved)->count())->toBeGreaterThan(0)
         ->and(Payment::query()->where('status', '!=', PaymentStatusEnum::Approved)->count())->toBe(0)
