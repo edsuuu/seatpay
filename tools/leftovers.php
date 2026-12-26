@@ -20,7 +20,7 @@ foreach (range(4360, 4369) as $port) {
 
 exec('ps -axo pid=,command=', $processes);
 foreach ($processes as $process) {
-    if (preg_match('#^\s*\d+\s+\S*(php|node)\S*\s.*tests/(Race/worker\.php|e2e/support/server\.ts)#', $process) === 1) {
+    if (preg_match('#^\s*\d+\s+\S*(php|node)\S*\s.*tests/(Race/worker\.php|e2e/support/server\.ts)|/postgres\s.*/private/tmp/seatpay-#', $process) === 1) {
         $found[] = 'processo de pé: '.mb_trim(str_replace($root, '.', $process));
     }
 }

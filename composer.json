@@ -50,6 +50,10 @@
             "Composer\\Config::disableProcessTimeout",
             "pest --configuration=phpunit.race.xml"
         ],
+        "race:pg": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php tools/pg/race.php"
+        ],
         "leftovers": "@php tools/leftovers.php"
     },
     "extra": {
