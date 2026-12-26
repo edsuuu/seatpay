@@ -82,9 +82,9 @@ final class Race
                 $results[] = mb_trim((string) stream_get_contents($pipes[1]));
             }
 
-            if (DB::getDriverName() === 'mysql' && str_contains(implode('', $results), 'Deadlock found')) {
+            if (DB::getDriverName() === 'mysql' && $scenario === 'evening') {
                 fwrite(STDERR, DB::selectOne('SHOW ENGINE INNODB STATUS')->Status);
-                fwrite(STDERR, json_encode(DB::select("EXPLAIN UPDATE table_sessions SET day_closing_id = 1 WHERE status = 'closed' AND day_closing_id IS NULL"), JSON_THROW_ON_ERROR));
+                fwrite(STDERR, json_encode([DB::select('SELECT @@transaction_isolation AS level'), DB::select("EXPLAIN UPDATE table_sessions SET day_closing_id = 1 WHERE status = 'closed' AND day_closing_id IS NULL")], JSON_THROW_ON_ERROR));
             }
 
             return array_count_values($results);

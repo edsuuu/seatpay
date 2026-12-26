@@ -262,7 +262,7 @@ final readonly class RaceScenario
         if ($items->isEmpty()) {
             return 'refused';
         }
-        usleep(20_000);
+        usleep(200_000);
         $payment = Payment::query()->create([
             'table_session_id' => $this->session()->id, 'guest_id' => $this->guest()->id, 'method' => PaymentMethodEnum::Cash,
             'amount_cents' => (int) $items->sum('price_cents'), 'status' => PaymentStatusEnum::Approved,
