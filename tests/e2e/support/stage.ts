@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { Door } from './door';
 import { Environment } from './environment';
 import type { Watcher } from './watcher';
@@ -23,7 +23,10 @@ export class Stage {
         if (staff !== undefined) {
             await new Door(page).enter(staff);
         }
-        await page.goto(path);
+        const response = await page.goto(path);
+        const policy = response?.headers()['content-security-policy'] ?? '';
+        expect(policy, `${scene} sends a policy`).toContain("script-src 'self'");
+        expect(policy, `${scene} keeps scripts closed`).not.toMatch(/unsafe-(eval|inline)/);
         await page.evaluate(() => document.fonts.ready);
     }
 

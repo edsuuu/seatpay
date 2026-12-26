@@ -76,6 +76,21 @@ final class Scenes
     }
 
     /**
+     * Uma mesa livre numa casa sem nada pendente: a fita do próximo fechamento só traz o que o teste fizer.
+     *
+     * @return array{path: string, cookie: ?string}
+     */
+    public function quietHouse(): array
+    {
+        $this->settle();
+        if (TableSession::query()->where('status', SessionStatusEnum::Closed)->whereNull('day_closing_id')->exists()) {
+            app(DayClosingService::class)->close(House::staff(StaffRoleEnum::Cashier));
+        }
+
+        return $this->freeTable();
+    }
+
+    /**
      * @return array{path: string, cookie: ?string}
      */
     public function entry(): array

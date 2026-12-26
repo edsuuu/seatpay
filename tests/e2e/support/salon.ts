@@ -14,8 +14,8 @@ export class Salon {
         this.device = device;
     }
 
-    async seat(nicknames: string[], way: Way): Promise<GuestDevice[]> {
-        const { path, table } = new Environment(process.env.E2E_PORT ?? '4362').scene('freeTable');
+    async seat(nicknames: string[], way: Way, scene = 'freeTable'): Promise<GuestDevice[]> {
+        const { path, table } = new Environment(process.env.E2E_PORT ?? '4362').scene(scene);
         this.tableName = table;
         await this.waiter.visit(table);
         const pin = await this.waiter.open();
