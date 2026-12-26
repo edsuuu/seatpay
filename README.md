@@ -88,11 +88,11 @@ SEATPAY_DEMO=true
 
 ## O que foi testado
 
-Resultado da execução [51915284491](https://github.com/edsuuu/seatpay/actions/runs/51915284491) do GitHub Actions, em Linux:
+Resultado da execução [51924364206](https://github.com/edsuuu/seatpay/actions/runs/51924364206) do GitHub Actions, em Linux:
 
 | O quê | Resultado |
 |---|---|
-| Suíte completa | passou em SQLite; em PostgreSQL e MySQL, **não testado** |
+| Suíte completa | passou em SQLite; em PostgreSQL 18 passou só na máquina de quem fez, com `composer race:pg`; em MySQL, **não testado** |
 | Corrida com 40 processos e restrições do banco | passou em SQLite, PostgreSQL 18 e MySQL 8.4 |
 | Telas em Chromium, Firefox e WebKit, de 320 a 1920 px, nos dois temas, com e sem movimento | passou |
 | QR lido de volta por um navegador | **não testado**: os navegadores do CI não têm o leitor; cada etiqueta é comparada módulo a módulo |
