@@ -38,14 +38,31 @@ final class Pix extends Component
         });
     }
 
+    public function decline(FakeGateway $gateway): void
+    {
+        $this->attempt(function () use ($gateway): void {
+            if (! $gateway->decline($this->chargeId)) {
+                throw new BusinessRuleException('Este Pix já terminou.');
+            }
+        });
+    }
+
     public function render(FakeGateway $gateway): View
     {
         $charge = $gateway->findCharge($this->chargeId) ?? abort(404);
+        [$stamp, $explanation] = match ($charge->status) {
+            PaymentStatusEnum::Approved => ['pago', 'Pode voltar para a comanda.'],
+            PaymentStatusEnum::Declined => ['recusado', 'Volte para a comanda para tentar de novo.'],
+            PaymentStatusEnum::Canceled => ['cancelado', 'Quem pediu este Pix desistiu dele na comanda.'],
+            PaymentStatusEnum::Refunded => ['devolvido', 'O dinheiro simulado voltou para quem pagou.'],
+            default => ['vencido', 'O prazo passou. Volte para a comanda e gere outro.'],
+        };
 
         return view('livewire.simulator.pix', [
             'amount' => Money::format($charge->amountCents),
             'isPending' => $charge->status === PaymentStatusEnum::Pending && $charge->expiresAt->isFuture(),
-            'isApproved' => $charge->status === PaymentStatusEnum::Approved,
+            'stamp' => $stamp,
+            'explanation' => $explanation,
         ]);
     }
 }
