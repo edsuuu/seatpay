@@ -1,0 +1,16 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "e2e": "vite build && playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.66.1",
+        "@tailwindcss/vite": "4.3.5",
+        "laravel-vite-plugin": "3.2.2",
+        "tailwindcss": "4.3.5",
+        "vite": "8.4.5"
+    }
+}
