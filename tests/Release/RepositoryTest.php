@@ -134,7 +134,7 @@ test('the Git history is clean too', function (): void {
     $emails = Process::fromShellCommandline('git log --all --format=%ae%n%ce', base_path())->mustRun()->getOutput();
 
     expect(array_values($found))->toBe([])
-        ->and(array_values(array_filter(array_unique(explode("\n", mb_trim($emails))), fn (string $email): bool => ! str_ends_with($email, 'noreply.github.com'))))->toBe([]);
+        ->and(array_values(array_filter(array_unique(explode("\n", mb_trim($emails))), fn (string $email): bool => preg_match('/@users\.noreply\.github\.com$|^noreply@github\.com$/', $email) !== 1)))->toBe([]);
 });
 
 test('third party work is credited, with its license beside it', function (): void {

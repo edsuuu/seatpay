@@ -50,6 +50,6 @@ Sem filtro, `npm run e2e` passa cada tela por seis larguras, dois temas e com e 
 
 Mudou `tokens.css`, `tab.css` ou uma fonte? Rode `php artisan seatpay:site`, que copia os arquivos para a página.
 
-Commits curtos, um assunto cada: `tipo: descrição` (`feat`, `fix`, `docs`, `test`, `refactor`).
+Commits curtos, um assunto cada: `tipo: descrição` (`feat`, `fix`, `docs`, `test`, `refactor`). Use neles o e-mail privado que o GitHub dá em Settings, Emails: `composer release` reprova e-mail de verdade no histórico.
 
 Ao contribuir você concorda em publicar a sua parte sob a [licença MIT](LICENSE) e em seguir o [código de conduta](CODE_OF_CONDUCT.md).
