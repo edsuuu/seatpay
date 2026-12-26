@@ -25,18 +25,14 @@ final readonly class DayClosingService
      * Marca primeiro, confere depois e soma só o que marcou (decisão 13). Nenhuma leitura vem antes da marcação:
      * a comanda que abre ou fecha depois dela fica para o fechamento seguinte.
      *
-     * No MySQL, o REPEATABLE READ padrão tranca também os intervalos entre as comandas, e a marcação entrava em
-     * deadlock com o salão. READ COMMITTED tranca só as linhas, que é o que o PostgreSQL já faz.
+     * Marcar trava muitas comandas de uma vez, e no MySQL dois caixas juntos podem cair em deadlock. O banco desfaz
+     * um deles inteiro, e aqui ele recomeça do zero, até cinco vezes. Não há rede dentro da transação.
      *
      * @throws BusinessRuleException
      * @throws Throwable
      */
     public function close(User $closedBy): DayClosing
     {
-        if (DB::getDriverName() === 'mysql') {
-            DB::statement('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
-        }
-
         $closing = DB::transaction(function () use ($closedBy): DayClosing {
             $closing = DayClosing::query()->create(['user_id' => $closedBy->id]);
             $marked = TableSession::query()
@@ -54,7 +50,7 @@ final readonly class DayClosingService
             $closing->update($this->totals($closing));
 
             return $closing;
-        });
+        }, attempts: 5);
         Log::channel('seatpay')->info('[INFO] day closed', ['day_closing_id' => $closing->id, 'user_id' => $closedBy->id]);
 
         return $closing;

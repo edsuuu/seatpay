@@ -43,6 +43,9 @@ return [
             'collation' => 'utf8mb4_unicode_ci',
             'strict' => true,
             'engine' => 'InnoDB',
+            // O padrão do MySQL tranca também os intervalos entre as linhas, e fechar o dia seguraria quem abre mesa.
+            // Este é o nível padrão do PostgreSQL: a mesma regra vale nos dois.
+            'isolation_level' => 'READ COMMITTED',
         ],
     ],
 ];
