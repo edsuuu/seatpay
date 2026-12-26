@@ -1,4 +1,4 @@
-@props(['title'])
+@props(['title', 'area'])
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,9 +7,12 @@
     <meta name="color-scheme" content="light dark">
     <title>{{ $title }} · seatpay</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    @vite('resources/css/app.css')
+    <link rel="preload" href="{{ asset('fonts/alfa-slab-one-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/courier-prime-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    @vite(['resources/css/app.css', "resources/css/{$area}.css", 'resources/js/app.js'])
 </head>
 <body>
+    <x-ui.connection />
     {{ $slot }}
 </body>
 </html>

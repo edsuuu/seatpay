@@ -24,6 +24,11 @@ final class User extends Authenticatable
         });
     }
 
+    public function isManager(): bool
+    {
+        return $this->role === StaffRoleEnum::Manager;
+    }
+
     /**
      * @return BelongsTo<Station, $this>
      */

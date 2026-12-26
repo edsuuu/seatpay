@@ -1,5 +1,5 @@
 <div wire:poll.4s>
-    <x-notice :message="$notice" />
+    <x-ui.notice :message="$notice" />
 
     <section aria-labelledby="to-deliver">
         <h2 id="to-deliver">Para levar</h2>

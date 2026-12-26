@@ -1,6 +1,6 @@
 <div wire:poll.3s>
     <h2 class="station-name">{{ $stationName }}</h2>
-    <x-notice :message="$notice" />
+    <x-ui.notice :message="$notice" />
 
     @if ($tickets === [])
         <p>Nenhum pedido esperando.</p>
