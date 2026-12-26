@@ -61,7 +61,12 @@ export class Hand {
             if (await target.evaluate(isThere)) {
                 return;
             }
-            await target.page().keyboard.press('Tab');
+            const isBehind = await target.evaluate((element) => {
+                const position = document.activeElement?.compareDocumentPosition(element) ?? 0;
+
+                return (position & Node.DOCUMENT_POSITION_PRECEDING) !== 0 && (position & Node.DOCUMENT_POSITION_CONTAINS) === 0;
+            });
+            await target.page().keyboard.press(isBehind ? 'Shift+Tab' : 'Tab');
             await target.page().evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
         }
         throw new Error(`the keyboard never reached ${target.toString()}`);

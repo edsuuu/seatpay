@@ -22,6 +22,6 @@ export class Matrix {
     static async wear(page: Page, look: Look): Promise<void> {
         await page.emulateMedia({ colorScheme: look.theme, reducedMotion: look.motion });
         await page.setViewportSize({ width: look.width, height: 900 });
-        await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => null))));
+        await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()));
     }
 }

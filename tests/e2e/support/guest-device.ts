@@ -12,6 +12,7 @@ export class GuestDevice {
 
     async join(address: string, pin: string, nickname: string): Promise<void> {
         await this.page.goto(address);
+        await this.page.evaluate(() => document.fonts.ready.then(() => null));
         await this.hand.write(this.page.getByLabel('Código da mesa'), pin);
         await this.hand.write(this.page.getByLabel('Seu apelido'), nickname);
         await this.hand.press(this.page.getByRole('button', { name: 'Entrar na comanda' }));
