@@ -26,7 +26,6 @@ export default defineConfig({
     workers: 1,
     timeout: 120_000,
     expect: { timeout: 15_000 },
-    retries: process.env.CI === undefined ? 0 : 1,
     forbidOnly: process.env.CI !== undefined,
     reporter: [['list'], ['html', { open: 'never' }]],
     use: {
@@ -40,6 +39,7 @@ export default defineConfig({
         { name: 'chromium', use: { browserName: 'chromium' } },
         {
             name: 'firefox',
+            retries: process.env.CI === undefined ? 0 : 1,
             use: {
                 browserName: 'firefox',
                 launchOptions: { env: { ...process.env, HOME: firefoxHome, CFFIXED_USER_HOME: firefoxHome } as Record<string, string> },
