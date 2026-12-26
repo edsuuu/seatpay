@@ -26,6 +26,9 @@ function screenRoutes(): array
 }
 
 test('every screen route is in a list of the browser matrix, and every scene opens', function (): void {
+    if (DB::getDriverName() !== 'sqlite') {
+        $this->markTestSkipped('as cenas do navegador só existem em SQLite');
+    }
     DB::statement('PRAGMA defer_foreign_keys = ON');
     $scenes = [];
     foreach (glob(base_path('tests/e2e/screens/*.json')) ?: [] as $list) {
