@@ -1,3 +1,3 @@
 <x-layouts.staff title="Esgotados">
-    <x-provisional />
+    <livewire:station.sold-out />
 </x-layouts.staff>

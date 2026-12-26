@@ -6,45 +6,42 @@ namespace App\Livewire\Station;
 
 use App\Domain\ItemStatusEnum;
 use App\Livewire\Concerns\GuardsActions;
+use App\Livewire\Concerns\StandsAtStation;
 use App\Models\OrderItem;
-use App\Models\User;
 use App\Services\Kitchen\KitchenService;
+use App\Services\Queries\FloorQuery;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 final class Board extends Component
 {
     use GuardsActions;
+    use StandsAtStation;
 
     #[Locked]
-    public int $stationId = 0;
-
-    #[Locked]
-    public string $stationName = '';
+    public int $loweredOrderId = 0;
 
     /**
-     * Quem trabalha numa estação só vê a dela; o gerente escolhe pelo endereço (?estacao=bar).
+     * Desce a comanda do trilho; tocar de novo a devolve.
      */
-    public function mount(KitchenService $kitchenService): void
+    public function lower(int $orderId): void
     {
-        $user = Auth::user();
-        abort_unless($user instanceof User, 403);
-
-        $station = $kitchenService->stationFor($user, request()->string('estacao')->toString());
-        $this->stationId = $station->id;
-        $this->stationName = $station->name;
+        $this->loweredOrderId = $this->loweredOrderId === $orderId ? 0 : $orderId;
     }
 
     public function start(int $orderId, KitchenService $kitchenService): void
     {
         $this->attempt(fn (): bool => $kitchenService->start($orderId, $this->stationId));
+        $this->dispatch('focus-on', target: "finish-{$orderId}");
     }
 
     public function ready(int $orderId, KitchenService $kitchenService): void
     {
-        $this->attempt(fn (): bool => $kitchenService->ready($orderId, $this->stationId));
+        if ($this->attempt(fn (): bool => $kitchenService->ready($orderId, $this->stationId))) {
+            $this->loweredOrderId = 0;
+            $this->dispatch('focus-on', target: 'rail');
+        }
     }
 
     /**
@@ -65,20 +62,22 @@ final class Board extends Component
                     'quantity' => $sameLine->count(),
                     'name' => $unit->name,
                     'options' => implode(', ', $unit->options),
-                    'note' => $unit->note,
-                    'statusLabel' => $unit->status->label(),
+                    'note' => (string) $unit->note,
                 ];
             }
 
             $minutes = (int) $order->created_at?->diffInMinutes(now());
+            $canStart = $units->contains(fn (OrderItem $unit): bool => $unit->status === ItemStatusEnum::Received);
             $tickets[] = [
                 'orderId' => (int) $orderId,
                 'table' => $order->tableSession->diningTable->name,
                 'nickname' => $order->guest->nickname ?? 'garçom',
                 'minutes' => $minutes,
                 'isLate' => $minutes >= (int) config('seatpay.late_after_minutes'),
-                'canStart' => $units->contains(fn (OrderItem $unit): bool => $unit->status === ItemStatusEnum::Received),
+                'isDown' => $this->loweredOrderId === (int) $orderId,
+                'canStart' => $canStart,
                 'canFinish' => $units->contains(fn (OrderItem $unit): bool => $unit->status === ItemStatusEnum::Preparing),
+                'statusLabel' => ($canStart ? ItemStatusEnum::Received : ItemStatusEnum::Preparing)->label(),
                 'lines' => $lines,
             ];
         }
@@ -86,10 +85,16 @@ final class Board extends Component
         return $tickets;
     }
 
-    public function render(KitchenService $kitchenService): View
+    public function render(KitchenService $kitchenService, FloorQuery $floorQuery): View
     {
+        $tickets = $this->tickets($kitchenService);
+
         return view('livewire.station.board', [
-            'tickets' => $this->tickets($kitchenService),
+            'tickets' => $tickets,
+            'lateCount' => count(array_filter(array_column($tickets, 'isLate'))),
+            'stations' => $this->stationLinks('station.board', $floorQuery),
+            'soldOutCount' => $floorQuery->stationItems($this->stationId)->where('is_available', false)->count(),
+            'soldOutUrl' => route('station.sold-out', ['estacao' => $this->stationSlug]),
         ]);
     }
 }

@@ -20,8 +20,8 @@ beforeEach(function (): void {
 });
 
 test('each station sees only its own lines', function (): void {
-    Livewire::actingAs($this->kitchenUser)->test(Board::class)->assertSee('2 Batata frita')->assertSee('Mesa 1')->assertSee('Ana')->assertDontSee('Caipirinha');
-    Livewire::actingAs($this->barUser)->test(Board::class)->assertSee('1 Caipirinha')->assertDontSee('Batata frita');
+    Livewire::actingAs($this->kitchenUser)->test(Board::class)->assertSee('2× Batata frita')->assertSee('Mesa 1')->assertSee('Ana')->assertDontSee('Caipirinha');
+    Livewire::actingAs($this->barUser)->test(Board::class)->assertSee('1× Caipirinha')->assertDontSee('Batata frita');
 });
 
 test('the manager picks the station by the address', function (): void {
@@ -55,7 +55,7 @@ test('what is ready shows up for the waiter, who marks it as delivered', functio
     $kitchen->ready($this->order->id, House::station('bar')->id);
 
     Livewire::actingAs(House::staff(StaffRoleEnum::Waiter))->test(Tables::class)
-        ->assertSee('1 Caipirinha')
+        ->assertSee('1× Caipirinha')
         ->call('deliver', $this->order->id, 2)
         ->assertDontSee('Caipirinha');
 });
