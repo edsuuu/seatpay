@@ -29,3 +29,7 @@ Thumbs.db
 /playwright-report
 /storage/phpstan
 /database/*.sqlite*
+/docs/evidence/design/*/*-*-*.webp
+!/docs/evidence/design/*/*-0375-*.webp
+!/docs/evidence/design/*/*-1440-*.webp
+!/docs/evidence/design/site/first-fold-1440x900.webp
