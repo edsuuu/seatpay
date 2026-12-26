@@ -30,10 +30,11 @@ test('every screen route is in a list of the browser matrix, and every scene ope
     $scenes = [];
     foreach (glob(base_path('tests/e2e/screens/*.json')) ?: [] as $list) {
         foreach (json_decode((string) file_get_contents($list), true, 512, JSON_THROW_ON_ERROR) as $screen) {
-            $scenes[$screen['scene'] ?? ''] = true;
+            if (! str_starts_with($screen['scene'], 'http')) {
+                $scenes[$screen['scene']] = true;
+            }
         }
     }
-    unset($scenes['']);
 
     $seen = [];
     foreach (array_keys($scenes) as $scene) {

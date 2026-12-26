@@ -16,6 +16,12 @@ export class Stage {
     }
 
     async open(page: Page, scene: string): Promise<void> {
+        if (scene.startsWith('http')) {
+            await page.goto(scene);
+            await page.evaluate(() => document.fonts.ready);
+
+            return;
+        }
         const { path, cookie, staff } = this.environment.scene(scene);
         if (cookie !== null) {
             await page.context().addCookies([{ name: 'seatpay_guest', value: encodeURIComponent(cookie), url: `http://127.0.0.1:${this.environment.port}` }]);

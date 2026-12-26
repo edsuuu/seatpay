@@ -11,6 +11,14 @@ for (const folder of ['Downloads', 'Library/Application Support', 'Library/Cache
     mkdirSync(`${firefoxHome}/${folder}`, { recursive: true });
 }
 
+const server = {
+    reuseExistingServer: false,
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
+    timeout: 60_000,
+    stdout: 'ignore',
+    stderr: 'pipe',
+} as const;
+
 export default defineConfig({
     testDir: 'tests/e2e',
     testIgnore: 'media/**',
@@ -37,15 +45,11 @@ export default defineConfig({
             },
         },
         { name: 'webkit', use: { browserName: 'webkit' } },
-        { name: 'shots', testDir: 'tests/e2e/media', testIgnore: [], use: { browserName: 'chromium' } },
+        { name: 'shots', testDir: 'tests/e2e/media', testMatch: 'shots.spec.ts', testIgnore: [], use: { browserName: 'chromium' } },
+        { name: 'record', testDir: 'tests/e2e/media', testMatch: 'record.spec.ts', testIgnore: [], timeout: 300_000, use: { browserName: 'chromium' } },
     ],
-    webServer: {
-        command: `node tests/e2e/support/server.ts ${port}`,
-        url: `http://127.0.0.1:${port}/up`,
-        reuseExistingServer: false,
-        gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
-        timeout: 60_000,
-        stdout: 'ignore',
-        stderr: 'pipe',
-    },
+    webServer: [
+        { ...server, command: `node tests/e2e/support/server.ts ${port}`, url: `http://127.0.0.1:${port}/up` },
+        { ...server, command: 'php -S 127.0.0.1:4367 -t site', url: 'http://127.0.0.1:4367/', stderr: 'ignore' },
+    ],
 });
