@@ -98,9 +98,20 @@ class CopyButton {
     }
 }
 
+class PrintButton {
+    constructor() {
+        document.addEventListener('click', (event) => {
+            if (event.target.closest('[data-print]') !== null) {
+                window.print();
+            }
+        });
+    }
+}
+
 document.addEventListener('livewire:init', () => {
     new ConnectionBanner(document.querySelector('.connection'));
     new Focus();
     new Menu();
     new CopyButton();
+    new PrintButton();
 });

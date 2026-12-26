@@ -1,3 +1,3 @@
 <x-layouts.staff title="Casa">
-    <x-provisional />
+    <livewire:manage.house />
 </x-layouts.staff>

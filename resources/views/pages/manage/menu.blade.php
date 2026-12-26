@@ -1,3 +1,3 @@
 <x-layouts.staff title="Cardápio">
-    <x-provisional />
+    <livewire:manage.menu />
 </x-layouts.staff>
