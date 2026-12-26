@@ -2,15 +2,16 @@ name: CI
 
 on:
   push:
-    branches: [work/build]
+    branches: [main]
     paths-ignore: ['docs/**', '*.md']
+  pull_request:
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
