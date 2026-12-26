@@ -349,7 +349,7 @@ figcaption {
 
 .split .stub {
     justify-items: center;
-    gap: .75rem;
+    gap: clamp(.75rem, 2vw, 2rem);
     padding: clamp(1rem, 3vw, 2.75rem) .375rem;
     rotate: -1.5deg;
 }
